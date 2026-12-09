@@ -57,11 +57,11 @@ Instagram (bio) ──► tecubrimos.com ──► portal de cotización (con UT
 1. Crea un repositorio nuevo (por ejemplo `tecubrimos-autopilot`) y sube esta carpeta tal cual (en la web de GitHub: *Add file → Upload files*).
    - **Público** = Actions y Pages gratis e ilimitados. El repositorio no contiene ningún secreto (los tokens van aparte, cifrados).
    - **Privado** = GitHub Pages necesita un plan de pago (GitHub Pro o Team).
-2. *Settings → Pages → Build and deployment → Source:* **GitHub Actions**.
-3. Dominio propio (en este orden):
-   - Primero en GitHub: *Settings → Pages → Custom domain* escribe `tecubrimos.com` y guarda. Recomendado: verifica el dominio en *tu foto → Settings → Pages → Add a domain* para evitar que otro lo use.
-   - Después, en IONOS (*Dominios y SSL → tecubrimos.com → DNS*): borra los registros **A** y **AAAA** de `@` que pone IONOS por defecto y crea cuatro registros **A** para `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153` y `185.199.111.153`, y un **CNAME** `www` → `TU-USUARIO.github.io`.
-   - Cuando GitHub lo permita (puede tardar hasta 24 h), marca **Enforce HTTPS**.
+2. La web se publica en la rama **`gh-pages`**, que crea el flujo **Web y piezas**. Si GitHub no activa Pages solo al ver esa rama, ve a *Settings → Pages → Build and deployment → Source:* **Deploy from a branch** → `gh-pages` / `(root)` → *Save*.
+3. Dominio propio:
+   - En GitHub no hay que escribir nada: la web lleva un archivo `CNAME` con el dominio de `marca.web` (`tecubrimos.com`), y Pages lo configura solo. Recomendado: verifica el dominio en *tu foto → Settings → Pages → Add a domain* para evitar que otro lo use.
+   - En IONOS (*Dominios y SSL → tecubrimos.com → DNS*), ya hecho el 9-12-2026: sin registros **A**/**AAAA** de IONOS en `@`, cuatro registros **A** para `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153` y `185.199.111.153`, y un **CNAME** `www` → `sebastiaperellocoll.github.io`.
+   - Cuando GitHub lo permita (el certificado tarda entre unos minutos y 24 h), marca **Enforce HTTPS** en *Settings → Pages*.
 4. *(Opcional)* Variable `PUBLIC_BASE_URL`: no hace falta crearla, porque el sistema usa `marca.web` de `config/brand.yaml` (`https://tecubrimos.com`). Créala solo si las piezas tienen que servirse desde otra dirección; por ejemplo, `https://TU-USUARIO.github.io/tecubrimos-autopilot` mientras el dominio no esté listo.
 5. Ve a *Actions*, abre **Web y piezas (GitHub Pages)** y pulsa *Run workflow*. En 3-5 minutos tendrás la web y las 60 piezas publicadas en esa URL.
 

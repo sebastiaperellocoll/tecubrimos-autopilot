@@ -1,17 +1,16 @@
-# Genera la web de enlace (link en bio) y todas las imágenes/reels, y los publica en GitHub Pages.
+# Genera la web de enlace (link en bio) y todas las imágenes/reels, y los publica en GitHub Pages
+# a través de la rama gh-pages (con el archivo CNAME del dominio propio).
 # Instagram descarga las piezas desde aquí, así que debe estar desplegado antes de publicar.
 name: Web y piezas (GitHub Pages)
 
 on:
   push:
     branches: [main]
-    paths: ["content/**", "templates/**", "config/**", "brand/**", "site/**", "src/**", "requirements.txt"]
+    paths: ["content/**", "templates/**", "config/**", "brand/**", "site/**", "src/**", "requirements.txt", ".github/workflows/web-y-piezas.yml"]
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages
@@ -57,18 +56,14 @@ jobs:
       - name: Generar web y piezas
         run: PYTHONPATH=src python -m tecubrimos build --out dist --cache .render-cache --strict
 
-      - uses: actions/configure-pages@v5
-
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Publicar en la rama gh-pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          git init -q -b gh-pages
+          git config user.name "tecubrimos-autopilot"
+          git config user.email "tecubrimos-autopilot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Web y piezas (${GITHUB_SHA::7})"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages

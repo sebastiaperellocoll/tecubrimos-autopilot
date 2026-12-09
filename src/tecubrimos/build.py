@@ -10,6 +10,7 @@ import json
 import shutil
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlparse
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
@@ -48,6 +49,10 @@ def build_site(settings: Settings, out: Path) -> Path:
                 shutil.copy2(f, assets / f.name)
     (out / ".nojekyll").write_text("", encoding="utf-8")
     (out / "robots.txt").write_text("User-agent: *\nDisallow: /media/\n", encoding="utf-8")
+    # Dominio propio para GitHub Pages (rama gh-pages): el archivo CNAME lo configura solo.
+    host = urlparse(str(settings.brand.get("marca", {}).get("web") or "")).hostname or ""
+    if host and not host.endswith(".github.io"):
+        (out / "CNAME").write_text(host + "\n", encoding="utf-8")
     return out / "index.html"
 
 
