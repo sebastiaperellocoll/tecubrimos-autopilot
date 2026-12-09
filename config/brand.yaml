@@ -9,10 +9,10 @@ marca:
   nombre_display: "Te Cubrimos"       # en textos y pies legales
   eslogan: "¿Salud, vida o decesos? Te cubrimos."
   descriptor: "Seguros de salud, vida y decesos"
-  promesa: "Comparamos aseguradoras por ti y te acompañamos de verdad, con asesor en Mallorca."
+  promesa: "Comparamos aseguradoras por ti y te acompañamos de verdad, con un asesor que da la cara."
   instagram_usuario: "tecubrimosseguros"   # cuenta creada el 9-12-2026
   # Texto recomendado para la biografía de Instagram (máx. 150 caracteres).
-  bio_instagram: "Salud, vida y decesos: te cubrimos 🧡 Asesor de verdad en Mallorca. Comparamos aseguradoras por ti 👇 Calcula tu precio"
+  bio_instagram: "Salud, vida y decesos: te cubrimos 🧡 Comparamos aseguradoras por ti y te asesoramos de verdad 👇 Calcula tu precio"
   # Dominio de la web de enlace (link en bio): registrado en IONOS el 9-12-2026.
   web: "https://tecubrimos.com"
 
@@ -36,6 +36,8 @@ empresa:
   web: "https://servibroker.es"
   desde: 1996
   oficinas: ["Inca", "Llubí", "Lloseta", "Consell", "Alaró"]
+  # Línea de ubicación al pie de cada publicación (vacía = la lista de oficinas).
+  pie_ubicacion: "Oficinas en Mallorca · atención por teléfono y online"
   aviso_legal_url: "https://servibroker.es/aviso-legal/"
   privacidad_url: "https://servibroker.es/politica-de-privacidad/"
   cookies_url: "https://servibroker.es/politica-de-cookies/"

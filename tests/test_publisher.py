@@ -78,6 +78,6 @@ def test_unreachable_media_is_reported_and_retried_later(settings):
 
 
 def test_dry_run_does_not_touch_state(settings):
-    out = publish_now(settings, "espera-105-dias", dry_run=True)
-    assert out.status == "dry-run" and "105 días" in out.message
+    out = publish_now(settings, "espera-124-dias", dry_run=True)
+    assert out.status == "dry-run" and "124 días" in out.message
     assert not settings.state_file.exists()

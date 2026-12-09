@@ -2,12 +2,12 @@
 # más los de «siempre». Instagram recomienda pocos y relevantes (3-6).
 siempre: ["#tecubrimos"]
 
-salud: ["#segurodesalud", "#saludprivada", "#Mallorca", "#Inca"]
-vida: ["#segurodevida", "#familia", "#Mallorca", "#Inca"]
-decesos: ["#segurodedecesos", "#familia", "#Mallorca", "#Inca"]
-marca: ["#correduriadeseguros", "#seguros", "#Mallorca", "#Inca"]
+salud: ["#segurodesalud", "#saludprivada", "#seguromedico", "#seguros"]
+vida: ["#segurodevida", "#familia", "#proteccionfamiliar", "#seguros"]
+decesos: ["#segurodedecesos", "#familia", "#tranquilidad", "#seguros"]
+marca: ["#correduriadeseguros", "#seguros", "#corredordeseguros", "#asesordeseguros"]
 
-autonomos: ["#autonomos", "#segurodesalud", "#emprendedoresmallorca", "#Mallorca"]
-hipoteca: ["#hipoteca", "#segurodevida", "#vivienda", "#Mallorca"]
-empresas: ["#empresasmallorca", "#segurodesalud", "#beneficiossociales", "#Mallorca"]
-familias: ["#familia", "#segurodesalud", "#crianza", "#Mallorca"]
+autonomos: ["#autonomos", "#segurodesalud", "#emprendedores", "#pymes"]
+hipoteca: ["#hipoteca", "#segurodevida", "#vivienda", "#comprarcasa"]
+empresas: ["#empresas", "#segurodesalud", "#beneficiossociales", "#pymes"]
+familias: ["#familia", "#segurodesalud", "#crianza", "#hijos"]

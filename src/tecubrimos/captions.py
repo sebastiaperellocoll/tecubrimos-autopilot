@@ -33,7 +33,7 @@ def cta_lines(post: Post, brand: dict) -> list[str]:
     cta = producto.get("cta") or "Calcula tu precio"
     emoji = CTA_EMOJI.get(post.producto, "👉")
     lines = [f"{emoji} {cta}: enlace en la bio."]
-    oficinas = " · ".join(empresa.get("oficinas", []))
+    oficinas = empresa.get("pie_ubicacion") or " · ".join(empresa.get("oficinas", []))
     tel = empresa.get("telefono")
     contact = []
     if tel:

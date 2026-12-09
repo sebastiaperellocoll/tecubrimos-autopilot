@@ -20,5 +20,5 @@ def test_all_captions_fit_instagram_limits(settings):
 
 def test_sources_are_listed(settings):
     tags = load_yaml(settings.hashtags_file)
-    post = next(p for p in load_posts(settings.content_file) if p.id == "espera-105-dias")
+    post = next(p for p in load_posts(settings.content_file) if p.id == "espera-124-dias")
     assert "Fuentes: Ministerio de Sanidad" in build_caption(post, settings.brand, tags)

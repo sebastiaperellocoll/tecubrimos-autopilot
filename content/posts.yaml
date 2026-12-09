@@ -130,7 +130,7 @@ publicaciones:
   formato: carrusel
   diapositivas:
     - plantilla: portada
-      etiqueta: "Hola, Mallorca"
+      etiqueta: "¡Hola!"
       titulo: "¿Salud, vida o decesos? *Te cubrimos*."
       subtitulo: "Con alguien de tu lado de verdad: antes, durante y después."
     - plantilla: texto
@@ -146,35 +146,35 @@ publicaciones:
     - plantilla: texto
       etiqueta: "Quiénes somos"
       titulo: "Una marca de *Servibroker Perelló*."
-      cuerpo: "Empresa familiar de Inca desde 1996, con oficinas en Inca, Llubí, Lloseta, Consell y Alaró."
+      cuerpo: "Empresa familiar nacida en Inca (Mallorca) en 1996, con cinco oficinas y atención por teléfono y online."
     - plantilla: cta
       titulo: "¿*Te cubrimos*?"
       texto: "Calcula tu precio en un momento o pide cita con tu asesor."
   texto:
-    gancho: "Hola, Mallorca 🧡 Somos Te Cubrimos: seguros de salud, vida y decesos con alguien de tu lado de verdad."
+    gancho: "¡Hola! 🧡 Somos Te Cubrimos: seguros de salud, vida y decesos con alguien de tu lado de verdad."
     cuerpo: |
       Nuestro nombre es nuestra promesa: buscarte la cobertura que necesitas y estar contigo cuando toque usarla.
 
-      Somos la marca de Servibroker Perelló, empresa familiar de Inca desde 1996. Comparamos entre varias aseguradoras y te acompañamos antes, durante y después.
+      Somos la marca de Servibroker Perelló, empresa familiar de Inca (Mallorca) desde 1996. Comparamos entre varias aseguradoras y te acompañamos antes, durante y después.
 
       Cuéntanos: ¿qué te gustaría que te explicáramos primero? 👇
 
-- id: espera-105-dias
-  titulo: "Dato: 105 días de espera en Baleares"
+- id: espera-124-dias
+  titulo: "Dato: 124 días de espera en España"
   producto: salud
   formato: imagen
-  fuentes: ["Ministerio de Sanidad, SISLE-SNS (datos a 31/12/2025)"]
+  fuentes: ["Ministerio de Sanidad, SISLE-SNS (datos a 30/06/2026)"]
   diapositivas:
     - plantilla: dato
-      etiqueta: "Baleares"
-      cifra: "105"
+      etiqueta: "España"
+      cifra: "124"
       unidad: "días"
-      texto: "es la espera media para una operación no urgente en la sanidad pública de las islas."
-      fuente: "Ministerio de Sanidad, SISLE-SNS, datos a 31/12/2025"
+      texto: "es la espera media para una operación no urgente en la sanidad pública."
+      fuente: "Ministerio de Sanidad, SISLE-SNS, datos a 30/06/2026"
   texto:
-    gancho: "105 días. Es lo que se espera de media en Baleares para una operación no urgente."
+    gancho: "124 días. Es lo que se espera de media en España para una operación no urgente."
     cuerpo: |
-      La sanidad pública es un tesoro y la defendemos. Pero cuando algo duele, tres meses y medio se hacen muy largos.
+      La sanidad pública es un tesoro y la defendemos. Pero cuando algo duele, cuatro meses se hacen muy largos.
 
       Un seguro de salud te da acceso a especialistas y pruebas por la vía privada, sin pasar por esa lista. Y sigues teniendo la pública siempre que quieras.
 
@@ -269,7 +269,7 @@ publicaciones:
       texto: "al año por persona puedes deducirte por tu seguro de salud: tú, tu pareja y tus hijos menores de 25 que vivan contigo."
       fuente: "Art. 30 Ley 35/2006 del IRPF (estimación directa)"
   texto:
-    gancho: "Autónomo en Mallorca: tu seguro de salud puede desgravar hasta 500 € al año por persona."
+    gancho: "Autónomo: tu seguro de salud puede desgravar hasta 500 € al año por persona."
     cuerpo: |
       Si tributas en estimación directa y eres el tomador de la póliza, puedes restar como gasto hasta 500 € al año por ti, por tu cónyuge y por cada hijo menor de 25 que viva contigo (1.500 € si hay discapacidad).
 
@@ -293,7 +293,7 @@ publicaciones:
       cuerpo: "Que nadie tenga que organizarlo ni pagarlo de golpe."
     - plantilla: cta
       titulo: "*Te cubrimos*."
-      texto: "Salud, vida y decesos en Mallorca."
+      texto: "Salud, vida y decesos, con asesor de verdad."
   texto:
     gancho: "Tres preocupaciones, una respuesta: te cubrimos 🧡"
     cuerpo: |
@@ -301,7 +301,7 @@ publicaciones:
 
       Comparamos entre varias aseguradoras y te explicamos cada póliza sin letra pequeña, para que elijas la cobertura que de verdad necesitas.
 
-      Salud, vida y decesos, con asesor de verdad en Mallorca.
+      Salud, vida y decesos, con asesor de verdad.
 
 # ═══════════════════════ SEMANA 2 ═══════════════════════
 
@@ -536,7 +536,7 @@ publicaciones:
     cuerpo: |
       No es pesimismo. Es tranquilidad: saber que, pase lo que pase, la gente que quieres tendrá ayuda.
 
-      Salud, vida y decesos, con asesor de verdad en Mallorca.
+      Salud, vida y decesos, con asesor de verdad.
 
 - id: vida-cuanto-capital
   titulo: "Cuánto capital de vida necesitas"
@@ -599,7 +599,7 @@ publicaciones:
     - plantilla: lista
       titulo: "Pregunta siempre…"
       puntos:
-        - "¿Qué médicos y hospitales de Mallorca entran?"
+        - "¿Qué médicos y hospitales de tu zona entran?"
         - "¿Tiene copago? ¿De cuánto?"
         - "¿Qué carencias tiene?"
         - "¿Incluye dental, parto o reembolso?"
@@ -611,7 +611,7 @@ publicaciones:
   texto:
     gancho: "Antes de contratar un seguro de salud, haz estas 5 preguntas (y que te las respondan claro) ✅"
     cuerpo: |
-      1. Qué médicos y hospitales de Mallorca entran
+      1. Qué médicos y hospitales de tu zona entran
       2. Si tiene copago y de cuánto
       3. Qué carencias tiene
       4. Si incluye dental, parto o reembolso
@@ -779,19 +779,19 @@ publicaciones:
       Con lo de los seguros te ayudamos: te preparamos un resumen de todo lo que tienes y qué cubre.
 
 - id: reel-salud-espera
-  titulo: "Reel: 105 días de espera"
+  titulo: "Reel: 124 días de espera"
   producto: salud
   formato: reel
-  fuentes: ["Ministerio de Sanidad, SISLE-SNS (datos a 31/12/2025)"]
+  fuentes: ["Ministerio de Sanidad, SISLE-SNS (datos a 30/06/2026)"]
   diapositivas:
     - plantilla: portada
-      titulo: "¿*105 días* esperando una operación?"
+      titulo: "¿*124 días* esperando una operación?"
     - plantilla: dato
-      etiqueta: "Baleares"
-      cifra: "105"
+      etiqueta: "España"
+      cifra: "124"
       unidad: "días"
       texto: "de espera media para una operación no urgente."
-      fuente: "Ministerio de Sanidad, datos a 31/12/2025"
+      fuente: "Ministerio de Sanidad, SISLE-SNS, datos a 30/06/2026"
     - plantilla: texto
       fondo: suave
       titulo: "Con un seguro de salud…"
@@ -800,34 +800,32 @@ publicaciones:
       titulo: "Tu salud, sin esperar turno."
       boton: "Calcula tu seguro de salud"
   texto:
-    gancho: "105 días de espera media en Baleares para operarse ⏳"
+    gancho: "124 días de espera media en España para operarse ⏳"
     cuerpo: |
-      Es el dato oficial del Ministerio de Sanidad a final de 2025. Con un seguro de salud accedes a especialistas y pruebas por la vía privada, y sigues teniendo la pública.
+      Es el dato oficial del Ministerio de Sanidad a junio de 2026. Con un seguro de salud accedes a especialistas y pruebas por la vía privada, y sigues teniendo la pública.
 
 # ═══════════════════════ SEMANA 5 ═══════════════════════
 
 - id: oficinas-cerca
-  titulo: "Cinco oficinas en Mallorca"
+  titulo: "Hablamos como te venga mejor"
   producto: marca
   formato: imagen
   diapositivas:
     - plantilla: lista
-      etiqueta: "Cerca de casa"
-      titulo: "Cinco oficinas. *Caras conocidas.*"
+      etiqueta: "Como prefieras"
+      titulo: "Hablamos *como te venga mejor*."
       numerada: false
       puntos:
-        - "Inca"
-        - "Llubí"
-        - "Lloseta"
-        - "Consell"
-        - "Alaró"
-      nota: "Y si lo prefieres, calcula tu precio online."
+        - "Por teléfono"
+        - "Online, a tu ritmo"
+        - "En persona, en Mallorca"
+      nota: "Oficinas en Inca, Llubí, Lloseta, Consell y Alaró."
   texto:
-    gancho: "Inca, Llubí, Lloseta, Consell y Alaró. Cinco oficinas con caras conocidas 📍"
+    gancho: "Por teléfono, online o en persona: hablamos como te venga mejor 📞"
     cuerpo: |
-      Puedes calcular tu precio online, pero si prefieres un café y hablarlo en persona, te esperamos.
+      Puedes calcular tu precio online o llamarnos al 971 88 11 42. Y si estás en Mallorca y prefieres hablarlo en persona con un café, te esperamos en Inca, Llubí, Lloseta, Consell o Alaró.
 
-      ¿En cuál nos vemos?
+      ¿Cómo lo prefieres tú?
 
 - id: vida-fin-de-mes
   titulo: "¿Llegarían a fin de mes?"
@@ -953,7 +951,7 @@ publicaciones:
     cuerpo: |
       Comparamos por ti entre varias aseguradoras, te lo explicamos claro y seguimos ahí cuando toca usar el seguro.
 
-      Te Cubrimos es la marca de Servibroker Perelló, correduría de seguros en Mallorca.
+      Te Cubrimos es la marca de Servibroker Perelló, correduría de seguros desde 1996.
 
 # ═══════════════════════ SEMANA 6 ═══════════════════════
 
@@ -1161,17 +1159,17 @@ publicaciones:
       Calcula el tuyo sin compromiso.
 
 - id: decesos-traslado-origen
-  titulo: "Residentes de fuera: traslado al origen"
+  titulo: "Lejos de casa: traslado al origen"
   producto: decesos
   formato: imagen
   diapositivas:
     - plantilla: portada
       fondo: suave
-      etiqueta: "Residentes de fuera"
-      titulo: "¿Vives en Mallorca pero *tu familia está lejos*?"
+      etiqueta: "Lejos de casa"
+      titulo: "¿Vives lejos de *tu tierra*?"
       subtitulo: "Muchas pólizas de decesos incluyen el traslado a tu lugar de origen, según condiciones."
   texto:
-    gancho: "¿Vives en Mallorca pero tu familia está en otra ciudad o país? Esto te interesa 🌍"
+    gancho: "¿Vives lejos de tu tierra y tu familia está en otra ciudad o país? Esto te interesa 🌍"
     cuerpo: |
       Muchas pólizas de decesos incluyen el traslado al lugar de origen, en España o en el extranjero, según las condiciones de cada compañía.
 
@@ -1258,20 +1256,20 @@ publicaciones:
 
 # ═══════════════════════ SEMANA 8 ═══════════════════════
 
-- id: dato-especialista-102
-  titulo: "Dato: 102 días para el especialista"
+- id: dato-especialista-97
+  titulo: "Dato: 97 días para el especialista"
   producto: salud
   formato: imagen
-  fuentes: ["Ministerio de Sanidad (datos a 31/12/2025)"]
+  fuentes: ["Ministerio de Sanidad, SISLE-SNS (datos a 30/06/2026)"]
   diapositivas:
     - plantilla: dato
       etiqueta: "España"
-      cifra: "102"
+      cifra: "97"
       unidad: "días"
       texto: "de espera media para una consulta con el especialista en la sanidad pública."
-      fuente: "Ministerio de Sanidad, datos a 31/12/2025"
+      fuente: "Ministerio de Sanidad, SISLE-SNS, datos a 30/06/2026"
   texto:
-    gancho: "102 días: la espera media en España para ver a un especialista en la sanidad pública."
+    gancho: "97 días: la espera media en España para ver a un especialista en la sanidad pública."
     cuerpo: |
       Con un seguro de salud, en la mayoría de pólizas puedes pedir cita directamente con el especialista del cuadro médico, sin pasar antes por el médico de cabecera.
 
@@ -1464,11 +1462,11 @@ publicaciones:
       fondo: oscuro
       etiqueta: "Quiénes somos"
       titulo: "Detrás de Te Cubrimos hay *personas* con nombre y cara."
-      subtitulo: "Una empresa familiar de Inca que lleva desde 1996 cuidando de la gente de aquí."
+      subtitulo: "Una empresa familiar de Inca (Mallorca) que lleva desde 1996 cuidando de quien confía en ella."
   texto:
     gancho: "Detrás de Te Cubrimos hay personas con nombre y cara 🙋"
     cuerpo: |
-      Somos una empresa familiar de Inca que lleva desde 1996 ayudando a la gente de aquí con sus seguros.
+      Somos una empresa familiar de Inca (Mallorca) que lleva desde 1996 ayudando a familias, autónomos y empresas con sus seguros.
 
       ¿Qué te gustaría saber de nosotros? Pregunta en comentarios.
 

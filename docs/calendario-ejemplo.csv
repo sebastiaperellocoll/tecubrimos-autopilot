@@ -1,61 +1,61 @@
 fecha,dia,hora,id,producto,formato,titulo
-2026-12-14,lunes,13:30,hola-somos-tecubrimos,marca,carrusel,Presentación de la marca
-2026-12-15,martes,20:30,espera-105-dias,salud,imagen,Dato: 105 días de espera en Baleares
-2026-12-16,miércoles,13:30,hipoteca-seguro-banco,vida,carrusel,Hipoteca: el banco no puede imponer su seguro
-2026-12-17,jueves,20:30,que-cubre-decesos,decesos,carrusel,Qué cubre un seguro de decesos
+2026-12-10,jueves,20:30,hola-somos-tecubrimos,marca,carrusel,Presentación de la marca
+2026-12-11,viernes,13:30,espera-124-dias,salud,imagen,Dato: 124 días de espera en España
+2026-12-12,sábado,11:00,reel-te-cubrimos,marca,reel,"Reel: tres preocupaciones, una respuesta"
+2026-12-14,lunes,13:30,hipoteca-seguro-banco,vida,carrusel,Hipoteca: el banco no puede imponer su seguro
+2026-12-15,martes,20:30,que-cubre-decesos,decesos,carrusel,Qué cubre un seguro de decesos
+2026-12-16,miércoles,13:30,autonomo-desgrava-500,salud,imagen,Autónomos: hasta 500 € por persona
+2026-12-17,jueves,20:30,mito-vida-no-paga,vida,imagen,Mito: los seguros de vida nunca pagan
 2026-12-18,viernes,13:30,navidad-tranquilidad,marca,imagen,Navidad: el mejor regalo
-2026-12-19,sábado,11:00,reel-te-cubrimos,marca,reel,"Reel: tres preocupaciones, una respuesta"
-2026-12-21,lunes,13:30,autonomo-desgrava-500,salud,imagen,Autónomos: hasta 500 € por persona
-2026-12-22,martes,20:30,mito-vida-no-paga,vida,imagen,Mito: los seguros de vida nunca pagan
-2026-12-23,miércoles,13:30,copago-si-o-no,salud,carrusel,Con o sin copago
+2026-12-19,sábado,11:00,reel-3-errores-vida,vida,reel,Reel: 3 errores al contratar vida
+2026-12-21,lunes,13:30,copago-si-o-no,salud,carrusel,Con o sin copago
+2026-12-22,martes,20:30,que-es-correduria,marca,carrusel,"Aseguradora, agente o correduría"
+2026-12-23,miércoles,13:30,decesos-padres-poliza,decesos,imagen,¿Dónde está la póliza de tus padres?
 2026-12-26,sábado,11:00,reel-propositos-2027,salud,reel,"Reel: propósito 2027, cuidarte"
 2026-12-28,lunes,13:30,fin-ano-checklist,marca,imagen,Fin de año: 3 cosas que revisar
-2026-12-29,martes,20:30,que-es-correduria,marca,carrusel,"Aseguradora, agente o correduría"
-2026-12-30,miércoles,13:30,decesos-padres-poliza,decesos,imagen,¿Dónde está la póliza de tus padres?
-2027-01-02,sábado,11:00,reel-3-errores-vida,vida,reel,Reel: 3 errores al contratar vida
-2027-01-04,lunes,13:30,salud-empresa-retribucion,salud,carrusel,Empresas: seguro de salud con ventaja fiscal
-2027-01-05,martes,20:30,carencias-explicadas,salud,carrusel,Qué son las carencias
+2026-12-29,martes,20:30,salud-empresa-retribucion,salud,carrusel,Empresas: seguro de salud con ventaja fiscal
+2026-12-30,miércoles,13:30,carencias-explicadas,salud,carrusel,Qué son las carencias
+2027-01-02,sábado,11:00,reel-decesos-abuelos,decesos,reel,Reel: lo que nuestros abuelos tenían claro
+2027-01-04,lunes,13:30,frase-cuidar,marca,imagen,Frase: cuidar es dejarlo previsto
+2027-01-05,martes,20:30,vida-cuanto-capital,vida,carrusel,Cuánto capital de vida necesitas
 2027-01-07,jueves,20:30,cuesta-enero-revisa,marca,carrusel,Cuesta de enero: revisa tus seguros
-2027-01-08,viernes,13:30,frase-cuidar,marca,imagen,Frase: cuidar es dejarlo previsto
-2027-01-09,sábado,11:00,reel-decesos-abuelos,decesos,reel,Reel: lo que nuestros abuelos tenían claro
-2027-01-11,lunes,13:30,vida-cuanto-capital,vida,carrusel,Cuánto capital de vida necesitas
-2027-01-12,martes,20:30,dato-decesos-22m,decesos,imagen,"Dato: 22,3 millones con decesos"
-2027-01-13,miércoles,13:30,salud-preguntas-antes,salud,carrusel,5 preguntas antes de contratar salud
-2027-01-14,jueves,20:30,revisamos-tus-seguros,marca,imagen,Te revisamos tus pólizas
-2027-01-15,viernes,13:30,vida-prima-edad,vida,imagen,Prima natural o nivelada
-2027-01-16,sábado,11:00,reel-salud-espera,salud,reel,Reel: 105 días de espera
-2027-01-18,lunes,13:30,autonomo-requisitos,salud,carrusel,Autónomos: requisitos para desgravar salud
-2027-01-19,martes,20:30,mito-decesos-caro,decesos,imagen,Mito: decesos es caro y no compensa
-2027-01-20,miércoles,13:30,checklist-familia-papeles,marca,carrusel,5 papeles que tu familia debe encontrar
-2027-01-21,jueves,20:30,oficinas-cerca,marca,imagen,Cinco oficinas en Mallorca
-2027-01-22,viernes,13:30,vida-fin-de-mes,vida,imagen,¿Llegarían a fin de mes?
-2027-01-23,sábado,11:00,reel-correduria,marca,reel,Reel: por qué una correduría
-2027-01-25,lunes,13:30,cuadro-medico-reembolso,salud,carrusel,Cuadro médico o reembolso
-2027-01-26,martes,20:30,decesos-toda-familia,decesos,imagen,Toda la familia en una póliza
-2027-01-27,miércoles,13:30,hipoteca-bonificacion,vida,carrusel,¿Te compensa la bonificación?
-2027-01-28,jueves,20:30,salud-con-ninos,salud,carrusel,Seguro de salud con niños
-2027-01-29,viernes,13:30,frase-despedirse,decesos,imagen,Frase: que solo tengan que despedirse
-2027-01-30,sábado,11:00,reel-hipoteca,vida,reel,Reel: el banco no puede imponer su seguro
-2027-02-01,lunes,13:30,vida-autonomos,vida,imagen,Autónomos: si tu negocio depende de ti
-2027-02-02,martes,20:30,diccionario-seguros,marca,carrusel,Diccionario de seguros para humanos
-2027-02-03,miércoles,13:30,decesos-primeras-horas,decesos,carrusel,Qué hacer cuando fallece un familiar
-2027-02-04,jueves,20:30,salud-despues-60,salud,carrusel,Seguro de salud después de los 60
-2027-02-05,viernes,13:30,mito-vida-joven,vida,imagen,"Mito: soy joven, no necesito vida"
-2027-02-06,sábado,11:00,reel-cuanto-cuesta-salud,salud,reel,Reel: cuánto cuesta un seguro de salud
+2027-01-08,viernes,13:30,dato-decesos-22m,decesos,imagen,"Dato: 22,3 millones con decesos"
+2027-01-09,sábado,11:00,reel-salud-espera,salud,reel,Reel: 124 días de espera
+2027-01-11,lunes,13:30,salud-preguntas-antes,salud,carrusel,5 preguntas antes de contratar salud
+2027-01-12,martes,20:30,revisamos-tus-seguros,marca,imagen,Te revisamos tus pólizas
+2027-01-13,miércoles,13:30,vida-prima-edad,vida,imagen,Prima natural o nivelada
+2027-01-14,jueves,20:30,autonomo-requisitos,salud,carrusel,Autónomos: requisitos para desgravar salud
+2027-01-15,viernes,13:30,mito-decesos-caro,decesos,imagen,Mito: decesos es caro y no compensa
+2027-01-16,sábado,11:00,reel-correduria,marca,reel,Reel: por qué una correduría
+2027-01-18,lunes,13:30,checklist-familia-papeles,marca,carrusel,5 papeles que tu familia debe encontrar
+2027-01-19,martes,20:30,oficinas-cerca,marca,imagen,Hablamos como te venga mejor
+2027-01-20,miércoles,13:30,vida-fin-de-mes,vida,imagen,¿Llegarían a fin de mes?
+2027-01-21,jueves,20:30,cuadro-medico-reembolso,salud,carrusel,Cuadro médico o reembolso
+2027-01-22,viernes,13:30,decesos-toda-familia,decesos,imagen,Toda la familia en una póliza
+2027-01-23,sábado,11:00,reel-hipoteca,vida,reel,Reel: el banco no puede imponer su seguro
+2027-01-25,lunes,13:30,hipoteca-bonificacion,vida,carrusel,¿Te compensa la bonificación?
+2027-01-26,martes,20:30,salud-con-ninos,salud,carrusel,Seguro de salud con niños
+2027-01-27,miércoles,13:30,frase-despedirse,decesos,imagen,Frase: que solo tengan que despedirse
+2027-01-28,jueves,20:30,vida-autonomos,vida,imagen,Autónomos: si tu negocio depende de ti
+2027-01-29,viernes,13:30,diccionario-seguros,marca,carrusel,Diccionario de seguros para humanos
+2027-01-30,sábado,11:00,reel-cuanto-cuesta-salud,salud,reel,Reel: cuánto cuesta un seguro de salud
+2027-02-01,lunes,13:30,decesos-primeras-horas,decesos,carrusel,Qué hacer cuando fallece un familiar
+2027-02-02,martes,20:30,salud-despues-60,salud,carrusel,Seguro de salud después de los 60
+2027-02-03,miércoles,13:30,mito-vida-joven,vida,imagen,"Mito: soy joven, no necesito vida"
+2027-02-04,jueves,20:30,decesos-traslado-origen,decesos,imagen,Lejos de casa: traslado al origen
+2027-02-05,viernes,13:30,salud-que-no-cubre,salud,carrusel,Lo que un seguro de salud no suele cubrir
+2027-02-06,sábado,11:00,reel-decesos-30s,decesos,reel,Reel: decesos en 30 segundos
 2027-02-08,lunes,13:30,san-valentin-vida,vida,imagen,San Valentín: un te quiero que dura
-2027-02-09,martes,20:30,decesos-traslado-origen,decesos,imagen,Residentes de fuera: traslado al origen
-2027-02-10,miércoles,13:30,salud-que-no-cubre,salud,carrusel,Lo que un seguro de salud no suele cubrir
-2027-02-11,jueves,20:30,como-trabajamos,marca,carrusel,Así trabajamos
-2027-02-12,viernes,13:30,dato-especialista-102,salud,imagen,Dato: 102 días para el especialista
-2027-02-13,sábado,11:00,reel-decesos-30s,decesos,reel,Reel: decesos en 30 segundos
-2027-02-15,lunes,13:30,vida-beneficiarios,vida,imagen,¿Quién cobra tu seguro de vida?
-2027-02-16,martes,20:30,decesos-tipos-prima,decesos,carrusel,Tipos de prima en decesos
-2027-02-17,miércoles,13:30,salud-cambiar-compania,salud,imagen,Antes de cambiar de seguro de salud
-2027-02-18,jueves,20:30,frase-vida-para-otros,vida,imagen,Frase: nadie compra vida para sí mismo
-2027-02-19,viernes,13:30,decesos-revisar-antigua,decesos,imagen,¿Decesos desde hace años? Revísalo
-2027-02-20,sábado,11:00,reel-autonomos,salud,reel,"Reel: autónomos, desgrava tu salud"
-2027-02-22,lunes,13:30,vida-invalidez,vida,carrusel,Vida con invalidez
-2027-02-23,martes,20:30,salud-ampliar-familia,salud,imagen,Ampliar la familia: carencia del parto
-2027-02-24,miércoles,13:30,personas-con-cara,marca,imagen,Detrás de Te Cubrimos hay personas
-2027-02-25,jueves,20:30,vida-capital-decreciente,vida,imagen,Capital constante o decreciente
-2027-02-26,viernes,13:30,pregunta-dudas,marca,imagen,¿Qué seguro te genera más dudas?
+2027-02-09,martes,20:30,como-trabajamos,marca,carrusel,Así trabajamos
+2027-02-10,miércoles,13:30,dato-especialista-97,salud,imagen,Dato: 97 días para el especialista
+2027-02-11,jueves,20:30,vida-beneficiarios,vida,imagen,¿Quién cobra tu seguro de vida?
+2027-02-12,viernes,13:30,decesos-tipos-prima,decesos,carrusel,Tipos de prima en decesos
+2027-02-13,sábado,11:00,reel-autonomos,salud,reel,"Reel: autónomos, desgrava tu salud"
+2027-02-15,lunes,13:30,salud-cambiar-compania,salud,imagen,Antes de cambiar de seguro de salud
+2027-02-16,martes,20:30,frase-vida-para-otros,vida,imagen,Frase: nadie compra vida para sí mismo
+2027-02-17,miércoles,13:30,decesos-revisar-antigua,decesos,imagen,¿Decesos desde hace años? Revísalo
+2027-02-18,jueves,20:30,vida-invalidez,vida,carrusel,Vida con invalidez
+2027-02-19,viernes,13:30,salud-ampliar-familia,salud,imagen,Ampliar la familia: carencia del parto
+2027-02-22,lunes,13:30,personas-con-cara,marca,imagen,Detrás de Te Cubrimos hay personas
+2027-02-23,martes,20:30,vida-capital-decreciente,vida,imagen,Capital constante o decreciente
+2027-02-24,miércoles,13:30,pregunta-dudas,marca,imagen,¿Qué seguro te genera más dudas?
