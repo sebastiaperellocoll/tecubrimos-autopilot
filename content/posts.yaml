@@ -19,7 +19,7 @@ publicaciones:
   diapositivas:
     - plantilla: portada
       fondo: oscuro
-      etiqueta: "Bon Nadal"
+      etiqueta: "Feliz Navidad"
       titulo: "El mejor regalo no cabe *bajo el árbol*."
       subtitulo: "Tranquilidad para los que más quieres."
   texto:
@@ -27,7 +27,7 @@ publicaciones:
     cuerpo: |
       Tranquilidad: saber que, pase lo que pase, los que más quieres estarán protegidos.
 
-      Desde Te Cubrimos os deseamos unas fiestas tranquilas, con la mesa llena y la familia cerca. Bon Nadal! 🧡
+      Desde Te Cubrimos os deseamos unas fiestas tranquilas, con la mesa llena y la familia cerca. ¡Feliz Navidad! 🧡
 
 - id: fin-ano-checklist
   titulo: "Fin de año: 3 cosas que revisar"
@@ -130,7 +130,7 @@ publicaciones:
   formato: carrusel
   diapositivas:
     - plantilla: portada
-      etiqueta: "Bones, Mallorca"
+      etiqueta: "Hola, Mallorca"
       titulo: "¿Salud, vida o decesos? *Te cubrimos*."
       subtitulo: "Con alguien de tu lado de verdad: antes, durante y después."
     - plantilla: texto
@@ -151,7 +151,7 @@ publicaciones:
       titulo: "¿*Te cubrimos*?"
       texto: "Calcula tu precio en un momento o pide cita con tu asesor."
   texto:
-    gancho: "Bones, Mallorca 🧡 Somos Te Cubrimos: seguros de salud, vida y decesos con alguien de tu lado de verdad."
+    gancho: "Hola, Mallorca 🧡 Somos Te Cubrimos: seguros de salud, vida y decesos con alguien de tu lado de verdad."
     cuerpo: |
       Nuestro nombre es nuestra promesa: buscarte la cobertura que necesitas y estar contigo cuando toque usarla.
 
@@ -619,13 +619,13 @@ publicaciones:
 
       Si alguna respuesta no te convence, no firmes todavía. Te ayudamos a compararlas.
 
-- id: reel-decesos-padrins
-  titulo: "Reel: lo que los padrins tenían claro"
+- id: reel-decesos-abuelos
+  titulo: "Reel: lo que nuestros abuelos tenían claro"
   producto: decesos
   formato: reel
   diapositivas:
     - plantilla: portada
-      titulo: "Lo que nuestros *padrins* tenían claro."
+      titulo: "Lo que nuestros *abuelos* tenían claro."
     - plantilla: texto
       titulo: "Tenerlo previsto."
       cuerpo: "Para que, el día que toque, la familia solo tenga que despedirse."
@@ -637,7 +637,7 @@ publicaciones:
       titulo: "Una preocupación menos."
       boton: "Calcula tu seguro de decesos"
   texto:
-    gancho: "Lo que nuestros padrins tenían claro: dejarlo todo previsto 🕊️"
+    gancho: "Lo que nuestros abuelos tenían claro: dejarlo todo previsto 🕊️"
     cuerpo: |
       Para que, el día que toque, la familia solo tenga que despedirse.
 
