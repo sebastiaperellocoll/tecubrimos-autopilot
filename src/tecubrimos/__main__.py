@@ -194,6 +194,38 @@ def cmd_cuenta(args) -> int:
     return 0
 
 
+def cmd_probar_meta(args) -> int:
+    """Comprueba que Meta descarga las piezas desde la web: crea un contenedor de prueba sin publicarlo."""
+    from datetime import date
+
+    from .instagram import InstagramError
+    from .publisher import _load, make_client, media_urls
+    from .scheduler import next_post
+    from .state import State
+
+    s = _settings(args)
+    posts, _ = _load(s)
+    if args.pieza:
+        post = next((p for p in posts if p.id == args.pieza), None)
+    else:
+        post = next_post(posts, State.load(s.state_file).published_ids(), date.today(), None)
+    if post is None:
+        print("✗ No hay ninguna pieza que probar.")
+        return 1
+    urls = media_urls(post, s.public_base_url)
+    url = (urls.get("images") or [urls.get("cover")])[0]
+    try:
+        client = make_client(s)
+        cid = client.create_image(url, carousel_item=True)
+        client.wait_ready(cid, timeout=180, interval=3)
+    except InstagramError as exc:
+        print(f"✗ Meta no pudo preparar {url}: {exc}")
+        return 1
+    print(f"✓ Meta descarga bien las piezas desde la web: {url}")
+    print(f"  Contenedor de prueba {cid}: no se publica y Meta lo descarta solo.")
+    return 0
+
+
 def cmd_ai_drafts(args) -> int:
     from .ai_writer import append_to_queue, generate_drafts
 
@@ -260,6 +292,10 @@ def main(argv: list[str] | None = None) -> int:
 
     p = sub.add_parser("cuenta", help="comprueba el token, muestra tu IG_USER_ID y el límite de publicación")
     p.set_defaults(func=cmd_cuenta)
+
+    p = sub.add_parser("probar-meta", help="comprueba que Meta descarga las piezas de la web (sin publicar nada)")
+    p.add_argument("pieza", nargs="?", default=None, help="id de la pieza (por defecto, la siguiente de la cola)")
+    p.set_defaults(func=cmd_probar_meta)
 
     p = sub.add_parser("ai-drafts", help="propone piezas nuevas con Claude (requiere ANTHROPIC_API_KEY)")
     p.add_argument("--n", type=int, default=8)
