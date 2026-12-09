@@ -61,7 +61,8 @@ class Settings:
 
     @property
     def public_base_url(self) -> str:
-        url = self.get_env("PUBLIC_BASE_URL") or ""
+        # Si no hay variable PUBLIC_BASE_URL, se usa el dominio de la marca (marca.web).
+        url = self.get_env("PUBLIC_BASE_URL") or str(self.brand.get("marca", {}).get("web") or "")
         return url.rstrip("/")
 
 

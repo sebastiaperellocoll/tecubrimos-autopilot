@@ -62,7 +62,7 @@ Instagram (bio) ──► tecubrimos.com ──► portal de cotización (con UT
    - Primero en GitHub: *Settings → Pages → Custom domain* escribe `tecubrimos.com` y guarda. Recomendado: verifica el dominio en *tu foto → Settings → Pages → Add a domain* para evitar que otro lo use.
    - Después, en IONOS (*Dominios y SSL → tecubrimos.com → DNS*): borra los registros **A** y **AAAA** de `@` que pone IONOS por defecto y crea cuatro registros **A** para `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153` y `185.199.111.153`, y un **CNAME** `www` → `TU-USUARIO.github.io`.
    - Cuando GitHub lo permita (puede tardar hasta 24 h), marca **Enforce HTTPS**.
-4. *Settings → Secrets and variables → Actions → Variables →* crea `PUBLIC_BASE_URL` con la URL de la web: `https://tecubrimos.com` (o, mientras el dominio no esté listo, `https://TU-USUARIO.github.io/tecubrimos-autopilot`).
+4. *(Opcional)* Variable `PUBLIC_BASE_URL`: no hace falta crearla, porque el sistema usa `marca.web` de `config/brand.yaml` (`https://tecubrimos.com`). Créala solo si las piezas tienen que servirse desde otra dirección; por ejemplo, `https://TU-USUARIO.github.io/tecubrimos-autopilot` mientras el dominio no esté listo.
 5. Ve a *Actions*, abre **Web y piezas (GitHub Pages)** y pulsa *Run workflow*. En 3-5 minutos tendrás la web y las 60 piezas publicadas en esa URL.
 
 ### 3. Conectar Instagram (app de Meta)
