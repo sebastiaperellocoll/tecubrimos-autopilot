@@ -60,27 +60,31 @@ def preflight(settings: Settings, need_credentials: bool = True, need_base_url: 
     if need_credentials:
         if not settings.get_env("IG_ACCESS_TOKEN"):
             problems.append("Falta el secreto IG_ACCESS_TOKEN.")
-        # Con «Instagram Login» el IG_USER_ID se obtiene del propio token; con Facebook Login hace falta.
-        host = brand.get("instagram", {}).get("api_host", "graph.instagram.com")
-        if host != "graph.instagram.com" and not settings.get_env("IG_USER_ID"):
-            problems.append("Falta el secreto IG_USER_ID (obligatorio con Facebook Login).")
+        # IG_USER_ID es opcional: el sistema lo saca del propio token (Instagram Login o Unified Login).
     return problems
 
 
 def make_client(settings: Settings, resolve_user: bool = True) -> InstagramClient:
     from .tokenstore import current_token
 
+    from .instagram import host_for_token
+
     ig = settings.brand.get("instagram", {})
+    token = current_token(settings)
     client = InstagramClient(
         ig_user_id=settings.get_env("IG_USER_ID") or "",
-        access_token=current_token(settings),
-        host=ig.get("api_host", "graph.instagram.com"),
+        access_token=token,
+        host=host_for_token(token, ig.get("api_host", "graph.instagram.com")),
         version=ig.get("api_version", "v25.0"),
         mark_ai=bool(ig.get("marcar_contenido_ia", False)),
     )
-    if resolve_user and not client.ig_user_id and client.host == "graph.instagram.com":
-        # Instagram Login: el token ya dice de qué cuenta es; no hace falta guardar IG_USER_ID.
-        client.ig_user_id = str(client.me()["user_id"])
+    if resolve_user and not client.ig_user_id:
+        if client.host == "graph.instagram.com":
+            # Instagram Login: el token ya dice de qué cuenta es.
+            client.ig_user_id = str(client.me()["user_id"])
+        else:
+            # Unified Login / Facebook Login: se busca la cuenta de la marca entre las del token.
+            client.ig_user_id = client.resolve_facebook_account(settings.brand.get("marca", {}).get("instagram_usuario"))
     return client
 
 

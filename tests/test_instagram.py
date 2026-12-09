@@ -86,3 +86,47 @@ def test_refresh_token():
             return Resp(200, {"access_token": "NEW", "token_type": "bearer", "expires_in": 5183944})
 
     assert refresh_instagram_token("OLD", session=S())["access_token"] == "NEW"
+
+
+class UnifiedGraph:
+    """Simula graph.facebook.com con un token de usuario del sistema (Unified Login)."""
+
+    def __init__(self, accounts):
+        self.accounts = accounts  # {id: username}
+        self.calls = []
+
+    def get(self, url, params=None, timeout=None):
+        self.calls.append(("GET", url, dict(params)))
+        if url.endswith("/me/assigned_instagram_accounts"):
+            return Resp(200, {"data": [{"id": i} for i in self.accounts]})
+        for ig_id, user in self.accounts.items():
+            if url.endswith(f"/{ig_id}"):
+                return Resp(200, {"id": ig_id, "username": user})
+        return Resp(400, {"error": {"message": "Unsupported get request", "code": 100}})
+
+    def post(self, url, data=None, timeout=None):
+        raise AssertionError("no debería publicar")
+
+
+def test_host_segun_el_token():
+    from tecubrimos.instagram import host_for_token, is_system_token
+    assert host_for_token("EAAGabc") == "graph.facebook.com"
+    assert host_for_token("IGAAabc", "graph.facebook.com") == "graph.instagram.com"
+    assert host_for_token("otro", "graph.instagram.com") == "graph.instagram.com"
+    assert is_system_token(" EAAG123 ") and not is_system_token("IGAA123")
+
+
+def test_unified_login_encuentra_la_cuenta_de_la_marca():
+    g = UnifiedGraph({"17841400000000001": "otra_cuenta", "17841400000000002": "tecubrimosseguros"})
+    c = InstagramClient("", "EAAGTOKEN", host="graph.facebook.com", session=g, sleep=lambda s: None)
+    assert c.resolve_facebook_account("@TecubrimosSeguros") == "17841400000000002"
+    assert g.calls[0][1] == "https://graph.facebook.com/v25.0/me/assigned_instagram_accounts"
+
+
+def test_unified_login_una_sola_cuenta_y_ninguna():
+    g = UnifiedGraph({"17841400000000009": None})
+    c = InstagramClient("", "EAAGTOKEN", host="graph.facebook.com", session=g, sleep=lambda s: None)
+    assert c.resolve_facebook_account("tecubrimosseguros") == "17841400000000009"
+    vacio = InstagramClient("", "EAAGTOKEN", host="graph.facebook.com", session=UnifiedGraph({}), sleep=lambda s: None)
+    with pytest.raises(InstagramError):
+        vacio.resolve_facebook_account("tecubrimosseguros")

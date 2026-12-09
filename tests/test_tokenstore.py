@@ -30,7 +30,7 @@ def test_archivo_danado_no_rompe_nada(tmp_path):
 def test_describe_token_no_revela_el_token():
     from tecubrimos.tokenstore import describe_token
     assert "solo números" in describe_token("1099775913023864")
-    assert "Facebook" in describe_token("EAAG" + "x" * 150)
+    assert "usuario del sistema" in describe_token("EAAG" + "x" * 150)
     assert "Instagram" in describe_token("IGAA" + "y" * 150)
     assert "espacios o comillas" in describe_token('"IGAA' + "z" * 150 + '"')
     assert "vacío" in describe_token("")

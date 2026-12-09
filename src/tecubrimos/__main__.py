@@ -146,8 +146,10 @@ def cmd_refresh_token(args) -> int:
     if not secret:
         print("Falta el secreto IG_ACCESS_TOKEN", file=sys.stderr)
         return 1
-    if s.brand.get("instagram", {}).get("api_host") != "graph.instagram.com":
-        print("Con Facebook Login usa un token de usuario del sistema (no caduca): no hace falta renovarlo.")
+    from .instagram import is_system_token
+
+    if is_system_token(secret):
+        print("El token es de usuario del sistema de Meta (Unified Login): no caduca y no hace falta renovarlo.")
         return 0
     try:
         data = refresh_instagram_token(tokenstore.current_token(s))
@@ -172,7 +174,10 @@ def cmd_cuenta(args) -> int:
     try:
         client = make_client(s)
         info = client.whoami()
-        print(f"✓ Token válido para @{info.get('username')} (id {info.get('id')})")
+        print(f"✓ Token válido para @{info.get('username')} (id {info.get('id')}) · {client.host}")
+        from .instagram import is_system_token
+        if is_system_token(client.token):
+            print("  Token de usuario del sistema (Unified Login): no caduca.")
         fechas = tokenstore.info(s.root)
         if fechas.get("caduca"):
             print(f"  Última renovación automática: {fechas['renovado']} · caduca: {fechas['caduca']}")

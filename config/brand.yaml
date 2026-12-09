@@ -106,8 +106,9 @@ legal:
   exigir_clave_registro: true
 
 instagram:
-  # «graph.instagram.com» si usas «Instagram API with Instagram Login» (recomendado)
-  # «graph.facebook.com»  si usas «Instagram API with Facebook Login» (token de usuario del sistema)
+  # El host se elige solo según el token: «IG…» → graph.instagram.com (Instagram Login, 60 días,
+  # se renueva solo); «EAA…» → graph.facebook.com (Unified Login o Facebook Login, no caduca).
+  # Este valor solo se usa si el token no empieza por ninguno de los dos.
   api_host: "graph.instagram.com"
   api_version: "v25.0"
   # Las imágenes de Te Cubrimos son diseños gráficos, no fotos generadas por IA.

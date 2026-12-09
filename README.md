@@ -72,6 +72,7 @@ Instagram (bio) ──► tecubrimos.com ──► portal de cotización (con UT
 4. En GitHub, *Settings → Secrets and variables → Actions → Secrets*, crea **`IG_ACCESS_TOKEN`** con ese token. Es el **único secreto** que hace falta: el ID de la cuenta se saca del propio token.
 5. *Actions →* **Comprobar cuenta de Instagram** *→ Run workflow* para confirmar que todo está en verde.
 
+> Si tu app muestra **«API de Instagram (inicio de sesión unificado)»** (Unified Login), el token que genera empieza por `EAA`, es de usuario del sistema y **no caduca**: pégalo igual en `IG_ACCESS_TOKEN`. El sistema lo detecta, usa `graph.facebook.com` y busca solo la cuenta @tecubrimosseguros. Antes de generarlo, la cuenta tiene que tener el rol de **evaluador de Instagram** (*Roles*) y aceptar la invitación en instagram.com → Configuración → Permisos de sitios web → Apps y sitios web → Invitaciones de evaluador.
 > Mientras la app solo publique en tu propia cuenta (que tiene rol en la app), no necesitas pasar la revisión de Meta.
 > Si prefieres *Facebook Login* (token de usuario del sistema que no caduca), pon `instagram.api_host: graph.facebook.com` en `config/brand.yaml`.
 

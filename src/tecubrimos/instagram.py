@@ -1,8 +1,9 @@
 """Cliente mínimo de la API de publicación de contenido de Instagram (Graph API).
 
-Funciona con las dos variantes de Meta:
-  • Instagram API with Instagram Login  → host graph.instagram.com (recomendado)
-  • Instagram API with Facebook Login   → host graph.facebook.com
+Funciona con las variantes de Meta, y elige el host según el token:
+  • Instagram API with Instagram Login  → token «IG…»  → graph.instagram.com (caduca a los 60 días)
+  • Instagram API with Unified Login    → token «EAA…» de usuario del sistema → graph.facebook.com (no caduca)
+  • Instagram API with Facebook Login   → token «EAA…» → graph.facebook.com
 Flujo: crear contenedor → esperar a que esté listo → publicar.
 """
 from __future__ import annotations
@@ -25,6 +26,21 @@ HINTS = {
     36003: "Proporción de imagen no admitida (debe estar entre 4:5 y 1.91:1 en el feed).",
     36001: "Resolución de imagen no admitida.",
 }
+
+
+def host_for_token(token: str | None, configured: str = "graph.instagram.com") -> str:
+    """Host de la Graph API que acepta este token (los de Facebook empiezan por «EAA»)."""
+    t = (token or "").strip()
+    if t.startswith("EAA"):
+        return "graph.facebook.com"
+    if t.startswith("IG"):
+        return "graph.instagram.com"
+    return configured
+
+
+def is_system_token(token: str | None) -> bool:
+    """Tokens de Facebook / usuario del sistema: no se renuevan con refresh_access_token."""
+    return (token or "").strip().startswith("EAA")
 
 
 class InstagramError(RuntimeError):
@@ -194,6 +210,47 @@ class InstagramClient:
     def me(self) -> dict:
         """Con «Instagram Login»: devuelve user_id y username del token (para rellenar IG_USER_ID)."""
         return self._request("GET", "me", {"fields": "user_id,username"})
+
+    def facebook_accounts(self) -> list[tuple[str, str | None]]:
+        """Cuentas de Instagram a las que llega un token de graph.facebook.com: (id, usuario)."""
+        ids: list[str] = []
+        try:  # Unified Login: el token es de un usuario del sistema; /me no es la cuenta de Instagram.
+            ids = [str(a["id"]) for a in self._request("GET", "me/assigned_instagram_accounts").get("data", [])
+                   if a.get("id")]
+        except InstagramError:
+            ids = []
+        found: list[tuple[str, str | None]] = []
+        for ig_id in ids:
+            try:
+                found.append((ig_id, self._request("GET", ig_id, {"fields": "id,username"}).get("username")))
+            except InstagramError:
+                found.append((ig_id, None))
+        if found:
+            return found
+        try:  # Facebook Login con página de Facebook vinculada.
+            data = self._request("GET", "me/accounts", {"fields": "instagram_business_account{id,username}"})
+        except InstagramError:
+            return []
+        for page in data.get("data", []):
+            acc = page.get("instagram_business_account") or {}
+            if acc.get("id"):
+                found.append((str(acc["id"]), acc.get("username")))
+        return found
+
+    def resolve_facebook_account(self, username: str | None = None) -> str:
+        """Elige la cuenta de Instagram del token (la del usuario indicado si hay varias)."""
+        accounts = self.facebook_accounts()
+        if username:
+            for ig_id, user in accounts:
+                if user and user.lower() == username.lower().lstrip("@"):
+                    return ig_id
+        if len(accounts) == 1:
+            return accounts[0][0]
+        if not accounts:
+            raise InstagramError("El token no da acceso a ninguna cuenta de Instagram. Al generarlo, "
+                                 "elige la cuenta @" + (username or "de la marca") + " y acepta los permisos.")
+        lista = ", ".join(f"@{u or '?'} ({i})" for i, u in accounts)
+        raise InstagramError(f"El token da acceso a varias cuentas ({lista}). Pon el id correcto en el secreto IG_USER_ID.")
 
 
 def refresh_instagram_token(token: str, session: Any = None, timeout: int = 30) -> dict:

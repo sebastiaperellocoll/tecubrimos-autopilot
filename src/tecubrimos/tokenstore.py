@@ -102,8 +102,8 @@ def describe_token(token: str | None) -> str:
     if any(c.isspace() for c in t) or t[0] in "\"'" or t[-1] in "\"'":
         return "El secreto IG_ACCESS_TOKEN lleva espacios o comillas: pega solo el token, sin nada más."
     if t.startswith("EAA"):
-        return ("El secreto IG_ACCESS_TOKEN es un token de Facebook. Este sistema usa el token de Instagram, "
-                "el que sale con «Generar token» junto a la cuenta de Instagram.")
+        return (f"El secreto IG_ACCESS_TOKEN es un token de Meta de usuario del sistema ({n} caracteres), pero "
+                "Meta no lo acepta: puede estar incompleto o revocado. Genera uno nuevo y pégalo entero.")
     if t.startswith("IG"):
         return (f"El secreto IG_ACCESS_TOKEN parece un token de Instagram ({n} caracteres), pero Meta no lo "
                 "acepta: puede estar incompleto o caducado. Genera uno nuevo y pégalo entero.")
