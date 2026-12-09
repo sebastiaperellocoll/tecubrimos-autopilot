@@ -130,7 +130,7 @@ publicaciones:
   formato: carrusel
   diapositivas:
     - plantilla: portada
-      etiqueta: "Bon dia, Mallorca"
+      etiqueta: "Bones, Mallorca"
       titulo: "¿Salud, vida o decesos? *Te cubrimos*."
       subtitulo: "Con alguien de tu lado de verdad: antes, durante y después."
     - plantilla: texto
@@ -151,7 +151,7 @@ publicaciones:
       titulo: "¿*Te cubrimos*?"
       texto: "Calcula tu precio en un momento o pide cita con tu asesor."
   texto:
-    gancho: "Bon dia, Mallorca 🧡 Somos Te Cubrimos: seguros de salud, vida y decesos con alguien de tu lado de verdad."
+    gancho: "Bones, Mallorca 🧡 Somos Te Cubrimos: seguros de salud, vida y decesos con alguien de tu lado de verdad."
     cuerpo: |
       Nuestro nombre es nuestra promesa: buscarte la cobertura que necesitas y estar contigo cuando toque usarla.
 
