@@ -1,0 +1,68 @@
+# Publica en Instagram la pieza que toque según config/schedule.yaml.
+# Se ejecuta cada 30 minutos en horario diurno; solo publica si hay una franja abierta sin cubrir.
+name: Publicar en Instagram
+
+on:
+  schedule:
+    - cron: "7,37 6-21 * * *"   # UTC; el programa trabaja en hora de Mallorca
+  workflow_dispatch:
+    inputs:
+      pieza:
+        description: "Publicar YA esta pieza (id de content/posts.yaml). Vacío = la que toque por calendario"
+        required: false
+        default: ""
+      simulacion:
+        description: "Solo simular (no publica nada)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-publish.txt
+
+      - name: Instalar dependencias
+        run: pip install -r requirements-publish.txt
+
+      - name: Publicar
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          PUBLIC_BASE_URL: ${{ vars.PUBLIC_BASE_URL }}
+          PIEZA: ${{ inputs.pieza }}
+          SIMULACION: ${{ inputs.simulacion }}
+        run: |
+          ARGS=""
+          if [ "$SIMULACION" = "true" ]; then ARGS="--dry-run"; fi
+          if [ -n "$PIEZA" ]; then
+            PYTHONPATH=src python -m tecubrimos publish "$PIEZA" $ARGS
+          else
+            PYTHONPATH=src python -m tecubrimos publish-due $ARGS
+          fi
+
+      - name: Guardar registro de publicaciones
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain state/)" ]; then
+            git config user.name "tecubrimos-autopilot"
+            git config user.email "tecubrimos-autopilot@users.noreply.github.com"
+            git add state/
+            git commit -m "Registro de publicación [skip ci]"
+            git pull --rebase --autostash
+            git push
+          fi

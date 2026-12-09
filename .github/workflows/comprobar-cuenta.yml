@@ -1,0 +1,27 @@
+# Ejecútalo a mano (Actions → Comprobar cuenta de Instagram → Run workflow) tras guardar el token:
+# te dice si el token funciona, tu IG_USER_ID y cuántas publicaciones llevas en 24 h.
+name: Comprobar cuenta de Instagram
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-publish.txt
+      - name: Comprobar
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          PUBLIC_BASE_URL: ${{ vars.PUBLIC_BASE_URL }}
+        run: |
+          PYTHONPATH=src python -m tecubrimos cuenta
+          PYTHONPATH=src python -m tecubrimos check

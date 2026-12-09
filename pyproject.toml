@@ -1,0 +1,21 @@
+[project]
+name = "tecubrimos-autopilot"
+version = "1.0.0"
+description = "Creación y publicación automática de contenidos de Instagram para Te Cubrimos (Servibroker Perelló Correduría de Seguros)"
+requires-python = ">=3.11"
+dependencies = ["Jinja2>=3.1", "PyYAML>=6.0", "requests>=2.31", "Pillow>=10.0", "playwright>=1.45"]
+
+[project.scripts]
+tecubrimos = "tecubrimos.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = ["slow: renderiza con el navegador (más lento)"]

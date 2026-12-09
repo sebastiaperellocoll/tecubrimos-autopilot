@@ -1,0 +1,7 @@
+{% extends "base.html.j2" %}
+{% block main %}
+    {% if s.etiqueta %}<div class="kicker"><span class="ember-dot"></span>{{ s.etiqueta }}</div>{% endif %}
+    <h1 class="title" data-fit>{{ s.titulo|rich }}</h1>
+    {% if s.subtitulo %}<p class="subtitle" data-fit>{{ s.subtitulo|rich }}</p>{% endif %}
+    {% if total > 1 and s.desliza is not false %}<div class="swipe"><span>{{ s.desliza_texto or "Desliza" }}</span><span class="arrow">&rarr;</span></div>{% endif %}
+{% endblock %}

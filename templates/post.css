@@ -1,0 +1,325 @@
+/* ─────────────────────────────────────────────────────────────
+   Te Cubrimos · estilos de las piezas de Instagram
+   Formato feed 1080×1350 (4:5) y vertical 1080×1920 (9:16)
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --ink: #1C2431;
+  --ink-2: #4A5262;
+  --cream: #FBF5EC;
+  --sand: #F3E6D4;
+  --ember: #E2643A;
+  --ember-deep: #B7471F;
+  --ochre: #F2B14C;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --pad-x: 88px;
+  --pad-top: 84px;
+  --pad-bottom: 70px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; }
+body {
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+  font-feature-settings: "kern", "liga";
+}
+
+.canvas {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* Formato vertical (reels e historias): márgenes de seguridad para la interfaz de Instagram */
+.fmt-vertical { --pad-x: 96px; --pad-top: 280px; --pad-bottom: 330px; }
+
+/* ── Fondos ───────────────────────────────────────────────── */
+.bg-claro  { --bg: var(--cream); --fg: var(--ink); --fg-2: var(--ink-2); --accent: var(--p-text); --line: rgba(28,36,49,.14); }
+.bg-arena  { --bg: var(--sand);  --fg: var(--ink); --fg-2: var(--ink-2); --accent: var(--p-text); --line: rgba(28,36,49,.16); }
+.bg-suave  { --bg: var(--p-soft); --fg: var(--ink); --fg-2: #3B4352; --accent: var(--p-text); --line: rgba(28,36,49,.16); }
+.bg-oscuro { --bg: var(--ink);   --fg: var(--cream); --fg-2: rgba(251,245,236,.78); --accent: var(--ochre); --line: rgba(251,245,236,.18); }
+.bg-color  { --bg: var(--p);     --fg: #FFFFFF; --fg-2: rgba(255,255,255,.86); --accent: #FFFFFF; --line: rgba(255,255,255,.25); }
+
+/* ── Brillos de «brasa» (decoración) ─────────────────────── */
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(2px);
+}
+.glow.g1 {
+  width: 760px; height: 760px; right: -300px; top: -300px;
+  background: radial-gradient(circle at 40% 40%, rgba(242,177,76,.55), rgba(226,100,58,.28) 45%, rgba(226,100,58,0) 70%);
+}
+.glow.g2 {
+  width: 520px; height: 520px; left: -260px; bottom: -220px;
+  background: radial-gradient(circle, var(--p-glow), rgba(255,255,255,0) 68%);
+}
+.bg-oscuro .glow.g1 { background: radial-gradient(circle at 40% 40%, rgba(242,177,76,.38), rgba(226,100,58,.20) 45%, rgba(226,100,58,0) 70%); }
+.bg-color .glow.g1  { background: radial-gradient(circle at 40% 40%, rgba(242,177,76,.42), rgba(242,177,76,.10) 50%, rgba(242,177,76,0) 70%); }
+.bg-color .glow.g2  { background: radial-gradient(circle, rgba(255,255,255,.16), rgba(255,255,255,0) 68%); }
+
+/* La brasa: punto de marca que puede aparecer como elemento gráfico */
+.ember-dot {
+  display: inline-block;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: radial-gradient(circle at 42% 38%, var(--ochre), #EE8A3F 55%, var(--ember));
+  box-shadow: 0 0 22px rgba(242,177,76,.55);
+}
+
+/* ── Cabecera y pie ──────────────────────────────────────── */
+.top {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px;
+  margin-bottom: 36px;
+}
+.logo svg { height: 50px; width: auto; display: block; }
+.pill {
+  font-family: var(--sans);
+  font-size: 23px; font-weight: 650; letter-spacing: .14em; text-transform: uppercase;
+  padding: 12px 22px 11px; border-radius: 999px;
+  background: var(--pill-bg); color: var(--pill-fg);
+}
+.bg-claro .pill, .bg-arena .pill, .bg-suave .pill { --pill-bg: var(--p); --pill-fg: #fff; }
+.bg-oscuro .pill { --pill-bg: rgba(251,245,236,.12); --pill-fg: var(--cream); }
+.bg-color .pill  { --pill-bg: rgba(255,255,255,.18); --pill-fg: #fff; }
+
+.main {
+  position: relative; z-index: 2;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+
+.bottom {
+  position: relative; z-index: 2;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 2px solid var(--line);
+  font-size: 21px; line-height: 1.3; color: var(--fg-2);
+}
+.bottom .legal { max-width: 82%; }
+.bottom .legal:only-child { max-width: none; }  /* sin contador (reels): todo el ancho, en una línea */
+.bottom .count {
+  font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: .04em;
+  color: var(--fg);
+}
+
+/* ── Tipografía ──────────────────────────────────────────── */
+.kicker {
+  font-family: var(--sans);
+  font-size: 26px; font-weight: 650; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 28px;
+  display: flex; align-items: center; gap: 16px;
+}
+.kicker .ember-dot { width: 18px; height: 18px; }
+
+.title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 112px;
+  line-height: 1.02;
+  letter-spacing: -0.018em;
+  font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 144;
+  color: var(--fg);
+  text-wrap: balance;
+  hyphens: manual;
+}
+.title em, .quote em, .big em {
+  font-style: italic;
+  font-weight: 560;
+  color: var(--accent);
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+}
+.bg-color .title em, .bg-color .quote em, .bg-color .big em {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--ochre);
+  text-decoration-thickness: 6px;
+  text-underline-offset: 10px;
+}
+.subtitle {
+  font-size: 40px; line-height: 1.32; font-weight: 420;
+  color: var(--fg-2);
+  margin-top: 34px;
+  text-wrap: pretty;
+}
+.body {
+  font-size: 40px; line-height: 1.38; font-weight: 420;
+  color: var(--fg);
+  text-wrap: pretty;
+}
+.body strong, .subtitle strong, .item strong { font-weight: 650; }
+.note {
+  font-size: 28px; line-height: 1.35; color: var(--fg-2);
+  margin-top: 26px;
+}
+.source {
+  font-size: 23px; line-height: 1.35; color: var(--fg-2);
+  margin-top: auto;
+  padding-top: 26px;
+}
+.spacer { flex: 1 1 auto; }
+
+/* ── Portada ─────────────────────────────────────────────── */
+.tpl-portada .main { justify-content: center; }
+.tpl-portada .title { font-size: 128px; }
+.swipe {
+  margin-top: 54px;
+  display: inline-flex; align-items: center; gap: 16px;
+  font-size: 28px; font-weight: 600; letter-spacing: .02em;
+  color: var(--fg);
+}
+.swipe .arrow {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 64px; height: 64px; border-radius: 50%;
+  background: var(--p); color: #fff; font-size: 34px; line-height: 1;
+}
+.bg-color .swipe .arrow, .bg-oscuro .swipe .arrow { background: var(--cream); color: var(--ink); }
+
+/* ── Dato ────────────────────────────────────────────────── */
+.tpl-dato .main { justify-content: center; }
+.big {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 300px;
+  line-height: .9;
+  letter-spacing: -0.04em;
+  font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 144;
+  color: var(--accent);
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 26px;
+}
+.big .unit {
+  font-size: 84px; font-weight: 560; letter-spacing: -0.01em;
+  color: var(--fg);
+}
+.tpl-dato .body { margin-top: 44px; font-size: 44px; }
+
+/* ── Lista ───────────────────────────────────────────────── */
+.tpl-lista .main { justify-content: center; }
+.tpl-lista .title { font-size: 88px; margin-bottom: 48px; }
+.items { list-style: none; display: flex; flex-direction: column; gap: 26px; }
+.item {
+  display: flex; align-items: flex-start; gap: 28px;
+  font-size: 42px; line-height: 1.3; font-weight: 440;
+  color: var(--fg);
+}
+.item .n {
+  flex: 0 0 auto;
+  width: 62px; height: 62px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--p); color: #fff;
+  font-family: var(--serif); font-weight: 700; font-size: 32px;
+  margin-top: -5px;
+}
+.bg-oscuro .item .n { background: var(--ochre); color: var(--ink); }
+.bg-color .item .n { background: #fff; color: var(--p); }
+.item .dot {
+  flex: 0 0 auto; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--p); margin-top: 16px;
+}
+.bg-oscuro .item .dot { background: var(--ochre); }
+.bg-color .item .dot { background: #fff; }
+
+/* ── Mito / realidad ─────────────────────────────────────── */
+.tpl-mito .main { justify-content: center; gap: 30px; }
+.card {
+  border-radius: 36px;
+  padding: 44px 48px 48px;
+}
+.card .label {
+  display: flex; align-items: center; gap: 16px;
+  font-size: 24px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.card .label .ico {
+  width: 46px; height: 46px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 26px; font-weight: 800; letter-spacing: 0;
+}
+.card.myth { background: rgba(255,255,255,.62); color: var(--ink); border: 2px solid rgba(28,36,49,.10); }
+.card.myth .label { color: var(--ink-2); }
+.card.myth .label .ico { background: var(--ink); color: var(--cream); }
+.card.myth .text {
+  font-family: var(--serif); font-weight: 500; font-size: 62px; line-height: 1.08;
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+  text-decoration: line-through; text-decoration-thickness: 4px; text-decoration-color: rgba(183,71,31,.75);
+  color: var(--ink-2);
+}
+.card.truth { background: var(--p); color: #fff; }
+.card.truth .label { color: rgba(255,255,255,.9); }
+.card.truth .label .ico { background: #fff; color: var(--p); }
+.card.truth .text { font-size: 42px; line-height: 1.34; font-weight: 450; }
+
+/* ── Frase ───────────────────────────────────────────────── */
+.tpl-frase .main { justify-content: center; }
+.quote-mark {
+  font-family: var(--serif); font-weight: 700; font-size: 220px; line-height: .6;
+  color: var(--ochre); height: 120px;
+}
+.quote {
+  font-family: var(--serif); font-weight: 500; font-style: italic;
+  font-size: 112px; line-height: 1.06; letter-spacing: -0.014em;
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+  color: var(--fg);
+  text-wrap: balance;
+}
+.signature { margin-top: 40px; font-size: 30px; font-weight: 600; color: var(--fg-2); letter-spacing: .02em; }
+
+/* ── Compara ─────────────────────────────────────────────── */
+.tpl-compara .main { justify-content: center; }
+.tpl-compara .title { font-size: 84px; margin-bottom: 44px; }
+.cols { display: flex; gap: 26px; flex: 0 0 auto; align-items: stretch; }
+.col { flex: 1 1 0; border-radius: 32px; padding: 40px 38px 44px; display: flex; flex-direction: column; gap: 22px; }
+.col h3 { font-family: var(--sans); font-size: 28px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.col ul { list-style: none; display: flex; flex-direction: column; gap: 20px; }
+.col li { font-size: 37px; line-height: 1.26; display: flex; gap: 16px; }
+.col li::before { content: ""; flex: 0 0 auto; width: 14px; height: 14px; border-radius: 50%; margin-top: 15px; background: currentColor; opacity: .7; }
+.col.a { background: rgba(255,255,255,.6); color: var(--ink-2); border: 2px solid rgba(28,36,49,.10); }
+.col.b { background: var(--p); color: #fff; }
+
+/* ── Texto ───────────────────────────────────────────────── */
+.tpl-texto .main { justify-content: center; }
+.tpl-texto .title { font-size: 92px; margin-bottom: 38px; }
+
+/* ── CTA ─────────────────────────────────────────────────── */
+.tpl-cta .main { justify-content: center; }
+.tpl-cta .title { font-size: 116px; }
+.button {
+  margin-top: 56px;
+  align-self: flex-start;
+  display: inline-flex; align-items: center; gap: 22px;
+  padding: 30px 44px 30px 50px; border-radius: 999px;
+  font-size: 40px; font-weight: 650; letter-spacing: -0.005em;
+  background: var(--btn-bg); color: var(--btn-fg);
+  box-shadow: 0 18px 40px rgba(0,0,0,.16);
+}
+.button .arrow { font-size: 42px; }
+.bg-oscuro .button, .bg-color .button { --btn-bg: var(--cream); --btn-fg: var(--ink); }
+.bg-claro .button, .bg-arena .button, .bg-suave .button { --btn-bg: var(--ink); --btn-fg: var(--cream); }
+.hint { margin-top: 30px; font-size: 30px; color: var(--fg-2); }
+.contact {
+  margin-top: 44px;
+  display: flex; flex-wrap: wrap; gap: 14px 34px;
+  font-size: 28px; font-weight: 550; color: var(--fg);
+}
+.contact span { display: inline-flex; align-items: center; gap: 12px; }
+.contact .ember-dot { width: 14px; height: 14px; box-shadow: none; }
+
+/* ── Ajustes del formato vertical ─────────────────────────── */
+.fmt-vertical .title { font-size: 126px; }
+.fmt-vertical .tpl-portada .title, .fmt-vertical.tpl-portada .title { font-size: 140px; }
+.fmt-vertical .big { font-size: 330px; }
+.fmt-vertical .bottom { font-size: 22px; }

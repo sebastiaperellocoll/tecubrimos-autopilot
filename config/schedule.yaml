@@ -1,0 +1,34 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Franjas de publicación (hora de Mallorca). El publicador se ejecuta cada
+#  30 minutos y publica la siguiente pieza de la cola cuando hay una franja
+#  abierta que todavía no se ha cubierto.
+#  Ritmo por defecto: 5 publicaciones de feed + 1 reel a la semana.
+# ─────────────────────────────────────────────────────────────────────────────
+zona_horaria: "Europe/Madrid"
+
+# Minutos de margen tras la hora de la franja (GitHub puede retrasar el cron).
+ventana_minutos: 90
+
+# Días: lun, mar, mie, jue, vie, sab, dom
+# formatos (opcional): qué tipo de pieza sale en esa franja (imagen, carrusel, reel, historia)
+franjas:
+  - dias: [lun, mie, vie]
+    hora: "13:30"
+    formatos: [imagen, carrusel]
+  - dias: [mar, jue]
+    hora: "20:30"
+    formatos: [imagen, carrusel]
+  - dias: [sab]
+    hora: "11:00"
+    formatos: [reel]
+
+# No publicar en estos días (festivos, luto, campañas en pausa…). Formato AAAA-MM-DD.
+pausas:
+  - "2026-12-24"
+  - "2026-12-25"
+  - "2026-12-31"
+  - "2027-01-01"
+  - "2027-01-06"
+
+# Si es true, el sistema no publica nada (interruptor de emergencia).
+pausa_total: false

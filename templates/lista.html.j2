@@ -1,0 +1,12 @@
+{% extends "base.html.j2" %}
+{% block main %}
+    {% if s.etiqueta %}<div class="kicker"><span class="ember-dot"></span>{{ s.etiqueta }}</div>{% endif %}
+    {% if s.titulo %}<h2 class="title" data-fit>{{ s.titulo|rich }}</h2>{% endif %}
+    <ul class="items">
+    {% for p in s.puntos %}
+      <li class="item" data-fit>{% if s.numerada is not false %}<span class="n">{{ loop.index }}</span>{% else %}<span class="dot"></span>{% endif %}<span>{{ p|rich }}</span></li>
+    {% endfor %}
+    </ul>
+    {% if s.nota %}<p class="note" data-fit>{{ s.nota|rich }}</p>{% endif %}
+    {% if s.fuente %}<p class="source">Fuente: {{ s.fuente }}</p>{% endif %}
+{% endblock %}

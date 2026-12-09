@@ -1,0 +1,14 @@
+{% extends "base.html.j2" %}
+{% block main %}
+    {% if s.etiqueta %}<div class="kicker"><span class="ember-dot"></span>{{ s.etiqueta }}</div>{% endif %}
+    <h2 class="title" data-fit>{{ (s.titulo or "¿Hablamos?")|rich }}</h2>
+    {% if s.texto %}<p class="subtitle" data-fit>{{ s.texto|rich }}</p>{% endif %}
+    <div class="button"><span>{{ s.boton or "Calcula tu precio" }}</span><span class="arrow">&rarr;</span></div>
+    <p class="hint">{{ s.pista or "Enlace en la bio" }}</p>
+    {% if s.contacto is not false %}
+    <div class="contact">
+      <span><span class="ember-dot"></span>{{ brand.empresa.telefono }}</span>
+      <span><span class="ember-dot"></span>{{ brand.empresa.oficinas|join(" · ") }}</span>
+    </div>
+    {% endif %}
+{% endblock %}

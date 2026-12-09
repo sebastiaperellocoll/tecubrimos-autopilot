@@ -1,0 +1,63 @@
+# Opcional: cada mes Claude propone piezas nuevas para la cola y abre un Pull Request para revisarlas.
+# Actívalo creando la variable TECUBRIMOS_IA_ACTIVO=true y el secreto ANTHROPIC_API_KEY.
+# Si además creas TECUBRIMOS_IA_AUTO=true, las piezas se añaden directamente sin revisión (no recomendado).
+name: Redactor con IA (propuestas mensuales)
+
+on:
+  schedule:
+    - cron: "23 7 20 * *"   # día 20 de cada mes
+  workflow_dispatch:
+    inputs:
+      piezas:
+        description: "Número de piezas a proponer"
+        default: "12"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  redactar:
+    if: ${{ vars.TECUBRIMOS_IA_ACTIVO == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements-publish.txt
+
+      - name: Pedir propuestas a Claude
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TECUBRIMOS_AI_MODEL: ${{ vars.TECUBRIMOS_AI_MODEL }}
+          N: ${{ inputs.piezas || '12' }}
+        run: PYTHONPATH=src python -m tecubrimos ai-drafts --n "$N"
+
+      - name: Validar
+        run: PYTHONPATH=src python -m tecubrimos check
+
+      - name: Proponer los cambios
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUTO: ${{ vars.TECUBRIMOS_IA_AUTO }}
+        run: |
+          git config user.name "tecubrimos-autopilot"
+          git config user.email "tecubrimos-autopilot@users.noreply.github.com"
+          if [ "$AUTO" = "true" ]; then
+            git add content/posts.yaml
+            git commit -m "Nuevas piezas del redactor IA"
+            git push
+            exit 0
+          fi
+          BR="ia/propuestas-$(date +%Y%m%d)"
+          git checkout -b "$BR"
+          git add content/posts.yaml
+          git commit -m "Propuestas del redactor IA"
+          git push -u origin "$BR"
+          gh pr create --base main --head "$BR" \
+            --title "Propuestas de contenido IA ($(date +%Y-%m))" \
+            --body "Claude ha propuesto nuevas piezas al final de content/posts.yaml. Revísalas (datos, tono y cumplimiento) y fusiona para añadirlas a la cola. Al fusionar se generan las imágenes automáticamente."

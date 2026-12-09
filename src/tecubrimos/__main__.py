@@ -1,0 +1,268 @@
+"""Línea de comandos de Te Cubrimos Autopilot.
+
+Ejemplos:
+  python -m tecubrimos check                       # valida configuración y contenidos
+  python -m tecubrimos build                       # genera dist/ (web + imágenes + reels)
+  python -m tecubrimos preview                     # cuadrícula del perfil + calendario
+  python -m tecubrimos caption hipoteca-seguro-banco
+  python -m tecubrimos publish-due --dry-run       # simula la publicación de la franja actual
+  python -m tecubrimos publish-due                 # publica si hay franja abierta
+  python -m tecubrimos publish hola-somos-tecubrimos  # publica una pieza concreta ya
+  python -m tecubrimos refresh-token           # renueva el token y lo guarda cifrado en state/
+  python -m tecubrimos ai-drafts --n 8             # propone piezas nuevas con Claude
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+from datetime import date, datetime
+from pathlib import Path
+
+from .captions import build_caption, caption_problems
+from .config import load_settings, load_yaml
+from .content import load_posts, validate_posts
+from .links import bio_link, portal_url
+from .publisher import preflight, publish_due, publish_now
+from .scheduler import tz
+from .state import State
+
+
+def _settings(args):
+    return load_settings(Path(args.root) if args.root else None)
+
+
+def cmd_check(args) -> int:
+    s = _settings(args)
+    posts = load_posts(s.content_file)
+    hashtags = load_yaml(s.hashtags_file)
+    errors = validate_posts(posts, hashtags)
+    for p in posts:
+        cap = build_caption(p, s.brand, hashtags)
+        errors += [f"[{p.id}] {e}" for e in caption_problems(cap)]
+    for key in ("salud", "vida", "decesos", "cita", "general"):
+        try:
+            portal_url(s.brand, key)
+        except ValueError as exc:
+            errors.append(str(exc))
+    warn = preflight(s, need_credentials=False)
+    print(f"Publicaciones en cola: {len(posts)}")
+    state = State.load(s.state_file)
+    print(f"Ya publicadas: {len(state.published_ids())}")
+    print(f"Enlace para la bio de Instagram: {bio_link(s.brand)}")
+    if warn:
+        print("\nAvisos antes de publicar:")
+        for w in warn:
+            print(f"  ⚠ {w}")
+    if errors:
+        print("\nErrores:")
+        for e in errors:
+            print(f"  ✗ {e}")
+        return 1
+    print("\n✓ Contenido y configuración correctos.")
+    return 0
+
+
+def cmd_build(args) -> int:
+    from .build import build_media, build_site, render_og
+
+    s = _settings(args)
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    print("Generando web de enlace…")
+    build_site(s, out)
+    if not args.skip_og:
+        render_og(s, out)
+    if not args.site_only:
+        print("Generando piezas…")
+        res = build_media(s, out, only=args.only, limit=args.limit, make_video=not args.no_video,
+                          cache_dir=Path(args.cache) if args.cache else None)
+        print(f"✓ {res['posts']} piezas en {out / 'media'}")
+        for w in res["warnings"]:
+            print(f"  ⚠ {w}")
+        if res["warnings"] and args.strict:
+            return 1
+    print(f"✓ Web en {out / 'index.html'}")
+    return 0
+
+
+def cmd_preview(args) -> int:
+    from .preview import calendar_rows, grid_preview, write_calendar
+
+    s = _settings(args)
+    posts = load_posts(s.content_file)
+    state = State.load(s.state_file)
+    start = date.fromisoformat(args.start) if args.start else datetime.now(tz(s.schedule)).date()
+    rows = calendar_rows(posts, state.published_ids(), start, s.schedule, days=args.days)
+    out_dir = Path(args.out)
+    write_calendar(rows, out_dir / "calendario.csv")
+    order = {r["id"]: i for i, r in enumerate(rows)}
+    ordered = sorted([p for p in posts if p.id in order], key=lambda p: order[p.id])
+    media = Path(args.media)
+    if media.exists():
+        grid_preview(media, ordered, out_dir / "perfil-preview.jpg", rows=args.rows)
+        print(f"✓ Vista previa del perfil: {out_dir / 'perfil-preview.jpg'}")
+    print(f"✓ Calendario ({len(rows)} publicaciones): {out_dir / 'calendario.csv'}")
+    for r in rows[: args.show]:
+        print(f"  {r['fecha']} {r['dia'][:3]} {r['hora']}  {r['formato']:<8} {r['producto']:<8} {r['id']}")
+    return 0
+
+
+def cmd_caption(args) -> int:
+    s = _settings(args)
+    posts = {p.id: p for p in load_posts(s.content_file)}
+    if args.post_id not in posts:
+        print(f"No existe «{args.post_id}»", file=sys.stderr)
+        return 1
+    cap = build_caption(posts[args.post_id], s.brand, load_yaml(s.hashtags_file))
+    print(cap)
+    print(f"\n— {len(cap)} caracteres")
+    return 0
+
+
+def _print_outcome(o) -> int:
+    print(o.message)
+    if o.status == "error":
+        return 1
+    return 0
+
+
+def cmd_publish_due(args) -> int:
+    s = _settings(args)
+    now = datetime.fromisoformat(args.now).replace(tzinfo=tz(s.schedule)) if args.now else None
+    return _print_outcome(publish_due(s, now=now, dry_run=args.dry_run))
+
+
+def cmd_publish(args) -> int:
+    s = _settings(args)
+    return _print_outcome(publish_now(s, args.post_id, dry_run=args.dry_run, force=args.force))
+
+
+def cmd_refresh_token(args) -> int:
+    from . import tokenstore
+    from .instagram import InstagramError, refresh_instagram_token
+
+    s = _settings(args)
+    secret = s.get_env("IG_ACCESS_TOKEN")
+    if not secret:
+        print("Falta el secreto IG_ACCESS_TOKEN", file=sys.stderr)
+        return 1
+    if s.brand.get("instagram", {}).get("api_host") != "graph.instagram.com":
+        print("Con Facebook Login usa un token de usuario del sistema (no caduca): no hace falta renovarlo.")
+        return 0
+    try:
+        data = refresh_instagram_token(tokenstore.current_token(s))
+    except InstagramError as exc:
+        # Instagram solo renueva tokens con más de 24 h: si es nuevo, se renovará en la próxima pasada.
+        print(f"⚠ No se ha renovado esta vez: {exc}")
+        return 0 if args.tolerante else 1
+    tokenstore.save(s.root, secret, data["access_token"], data.get("expires_in"))
+    days = int(data.get("expires_in", 0)) // 86400
+    print(f"✓ Token renovado: válido ~{days} días. Guardado cifrado en {tokenstore.TOKEN_FILE}.")
+    return 0
+
+
+def cmd_cuenta(args) -> int:
+    """Comprueba el token y muestra el IG_USER_ID y el uso del límite de publicación."""
+    from .instagram import InstagramError
+    from .publisher import make_client
+
+    from . import tokenstore
+
+    s = _settings(args)
+    try:
+        client = make_client(s)
+        info = client.whoami()
+        print(f"✓ Token válido para @{info.get('username')} (id {info.get('id')})")
+        fechas = tokenstore.info(s.root)
+        if fechas.get("caduca"):
+            print(f"  Última renovación automática: {fechas['renovado']} · caduca: {fechas['caduca']}")
+        lim = client.publishing_limit()
+        for item in lim.get("data", []):
+            used = item.get("quota_usage")
+            total = (item.get("config") or {}).get("quota_total")
+            print(f"  Publicaciones por API en las últimas 24 h: {used} de {total}")
+    except InstagramError as exc:
+        print(f"✗ {exc}")
+        return 1
+    return 0
+
+
+def cmd_ai_drafts(args) -> int:
+    from .ai_writer import append_to_queue, generate_drafts
+
+    s = _settings(args)
+    good, errors = generate_drafts(s, n=args.n, model=args.model)
+    for e in errors:
+        print(f"  descartada → {e}")
+    if args.dry_run:
+        import yaml
+
+        print(yaml.safe_dump(good, allow_unicode=True, sort_keys=False))
+        return 0
+    added = append_to_queue(s, good)
+    print(f"✓ {added} piezas nuevas añadidas al final de content/posts.yaml")
+    return 0 if added else 1
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="tecubrimos", description="Te Cubrimos Autopilot: contenidos y publicación en Instagram")
+    ap.add_argument("--root", help="carpeta del proyecto (por defecto, la del repositorio)")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    p = sub.add_parser("check", help="valida configuración y contenidos")
+    p.set_defaults(func=cmd_check)
+
+    p = sub.add_parser("build", help="genera dist/: web de enlace + imágenes + reels")
+    p.add_argument("--out", default="dist")
+    p.add_argument("--only", nargs="*", help="solo estas piezas (ids)")
+    p.add_argument("--limit", type=int)
+    p.add_argument("--no-video", action="store_true", help="no generar los MP4 de los reels")
+    p.add_argument("--site-only", action="store_true", help="solo la web, sin piezas")
+    p.add_argument("--skip-og", action="store_true")
+    p.add_argument("--cache", help="carpeta de caché para no volver a renderizar lo que no cambia")
+    p.add_argument("--strict", action="store_true", help="falla si algún texto no cabe")
+    p.set_defaults(func=cmd_build)
+
+    p = sub.add_parser("preview", help="cuadrícula del perfil y calendario proyectado")
+    p.add_argument("--start", help="fecha de inicio AAAA-MM-DD (por defecto, hoy)")
+    p.add_argument("--days", type=int, default=120)
+    p.add_argument("--rows", type=int, default=4)
+    p.add_argument("--show", type=int, default=20)
+    p.add_argument("--media", default="dist/media")
+    p.add_argument("--out", default="build")
+    p.set_defaults(func=cmd_preview)
+
+    p = sub.add_parser("caption", help="muestra el texto de una pieza")
+    p.add_argument("post_id")
+    p.set_defaults(func=cmd_caption)
+
+    p = sub.add_parser("publish-due", help="publica la pieza de la franja abierta (si la hay)")
+    p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--now", help="simular otra hora: AAAA-MM-DDTHH:MM (hora de Mallorca)")
+    p.set_defaults(func=cmd_publish_due)
+
+    p = sub.add_parser("publish", help="publica una pieza concreta ahora")
+    p.add_argument("post_id")
+    p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--force", action="store_true", help="publicar aunque ya se hubiera publicado")
+    p.set_defaults(func=cmd_publish)
+
+    p = sub.add_parser("refresh-token", help="renueva el token de Instagram y lo guarda cifrado en state/")
+    p.add_argument("--tolerante", action="store_true", help="no fallar si Instagram aún no deja renovarlo (token < 24 h)")
+    p.set_defaults(func=cmd_refresh_token)
+
+    p = sub.add_parser("cuenta", help="comprueba el token, muestra tu IG_USER_ID y el límite de publicación")
+    p.set_defaults(func=cmd_cuenta)
+
+    p = sub.add_parser("ai-drafts", help="propone piezas nuevas con Claude (requiere ANTHROPIC_API_KEY)")
+    p.add_argument("--n", type=int, default=8)
+    p.add_argument("--model")
+    p.add_argument("--dry-run", action="store_true")
+    p.set_defaults(func=cmd_ai_drafts)
+
+    args = ap.parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

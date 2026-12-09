@@ -1,0 +1,13 @@
+# Conjuntos de hashtags. Cada publicación usa el de su producto (o el que indique en «hashtags:»)
+# más los de «siempre». Instagram recomienda pocos y relevantes (3-6).
+siempre: ["#tecubrimos"]
+
+salud: ["#segurodesalud", "#saludprivada", "#Mallorca", "#Inca"]
+vida: ["#segurodevida", "#familia", "#Mallorca", "#Inca"]
+decesos: ["#segurodedecesos", "#familia", "#Mallorca", "#Inca"]
+marca: ["#correduriadeseguros", "#seguros", "#Mallorca", "#Inca"]
+
+autonomos: ["#autonomos", "#segurodesalud", "#emprendedoresmallorca", "#Mallorca"]
+hipoteca: ["#hipoteca", "#segurodevida", "#vivienda", "#Mallorca"]
+empresas: ["#empresasmallorca", "#segurodesalud", "#beneficiossociales", "#Mallorca"]
+familias: ["#familia", "#segurodesalud", "#crianza", "#Mallorca"]

@@ -1,0 +1,48 @@
+# Renueva el token de Instagram (caduca a los 60 días) sin que tengas que hacer nada.
+# El token renovado se guarda cifrado en state/ig-token.enc; la clave sale del secreto
+# IG_ACCESS_TOKEN, que solo existe en GitHub (ver src/tecubrimos/tokenstore.py).
+name: Renovar token de Instagram
+
+on:
+  schedule:
+    - cron: "17 3 1,11,21 * *"   # días 1, 11 y 21 de cada mes: margen de sobra antes de los 60 días
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar          # nunca a la vez que una publicación (las dos guardan cosas en state/)
+  cancel-in-progress: false
+
+jobs:
+  renovar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-publish.txt
+
+      - name: Instalar dependencias
+        run: pip install -r requirements-publish.txt
+
+      - name: Renovar el token
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: PYTHONPATH=src python -m tecubrimos refresh-token --tolerante
+
+      - name: Guardar el token cifrado
+        run: |
+          if [ -n "$(git status --porcelain state/)" ]; then
+            git config user.name "tecubrimos-autopilot"
+            git config user.email "tecubrimos-autopilot@users.noreply.github.com"
+            git add state/
+            git commit -m "Token de Instagram renovado [skip ci]"
+            git pull --rebase --autostash
+            git push
+          fi

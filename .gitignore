@@ -1,0 +1,8 @@
+dist/
+build/
+.render-cache/
+__pycache__/
+*.pyc
+.env
+new_token.txt
+*.egg-info/

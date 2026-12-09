@@ -1,0 +1,195 @@
+# Te Cubrimos Autopilot
+
+Sistema de **creación y publicación automática en Instagram** para **Te Cubrimos**, la marca de seguros de salud, vida y decesos de **Servibroker Perelló Correduría de Seguros, S.L.**
+
+Lo que hace, sin que nadie tenga que tocarlo:
+
+1. **Diseña las piezas** (imágenes, carruseles y reels) a partir de los textos de `content/posts.yaml`, con la identidad de Te Cubrimos y el pie legal de la correduría en cada imagen.
+2. **Publica en Instagram** en las franjas programadas (5 publicaciones + 1 reel por semana por defecto), con texto, hashtags, llamada a la acción y aviso legal.
+3. **Lleva el tráfico a tu portal**: la web de enlace (link en bio) manda cada visita al cotizador de salud, vida o decesos con parámetros UTM, para que sepas qué pólizas vienen de Instagram.
+4. **Se mantiene solo**: renueva el token de Instagram, no repite nunca una publicación, se salta festivos y, si quieres, cada mes pide a Claude piezas nuevas para que las apruebes con un clic.
+
+Viene con **60 publicaciones listas** (10 semanas de contenido) y todo funciona con herramientas gratuitas (GitHub Actions y GitHub Pages).
+
+```
+content/posts.yaml ──► [Web y piezas]  genera imágenes/reels + web ──► GitHub Pages (URL pública)
+                                                                              │
+config/schedule.yaml ─► [Publicar]  cada 30 min: ¿franja abierta? ──► API de Instagram descarga
+                                                   publica la siguiente pieza  las piezas y publica
+                                                                              │
+Instagram (bio) ──► tecubrimos.com ──► portal de cotización (con UTM) ──► póliza emitida
+```
+
+---
+
+## Qué hay en cada carpeta
+
+| Carpeta / archivo | Para qué sirve |
+|---|---|
+| `config/brand.yaml` | Marca, datos legales, **URLs del portal**, colores. Es el archivo que más vas a tocar al principio. |
+| `config/schedule.yaml` | Días y horas de publicación, festivos y botón de pausa total. |
+| `content/posts.yaml` | La cola de publicaciones (60 incluidas). Se publican en orden. |
+| `content/hashtags.yaml` | Conjuntos de hashtags por producto. |
+| `content/datos.yaml` | Datos verificados con su fuente (los únicos números que usa el redactor con IA). |
+| `templates/` | Diseño de las piezas (HTML/CSS). 8 plantillas: portada, dato, lista, mito, frase, compara, texto, cta. |
+| `site/` | Web de enlace (link en bio) que lleva al portal. |
+| `brand/` | Logotipo (el arco que cubre el «te»), foto de perfil para Instagram (`avatar-instagram.png`) y tipografías (licencia libre OFL). |
+| `src/tecubrimos/` | El programa. |
+| `state/published.json` | Registro de lo publicado (lo actualiza el sistema). |
+| `.github/workflows/` | Las automatizaciones. |
+
+---
+
+## Puesta en marcha (unos 45 minutos, una sola vez)
+
+### 0. Hoy mismo: dominios, marca y usuario
+1. **Dominio:** `tecubrimos.com` está registrado en IONOS (9-12-2026). Recomendado: registra también `tecubrimos.es` para proteger la marca y redirígelo a `https://tecubrimos.com` desde IONOS (el .es exige nombre o razón social y NIF reales del titular).
+2. **Marca:** busca «Te Cubrimos» en el Localizador de marcas de la OEPM y en TMview y, si no hay nada parecido en seguros, solicítala en la OEPM para la **clase 36** (seguros). Este sistema solo ha comprobado los dominios, no las marcas registradas.
+3. **Instagram:** comprueba que **@tecubrimos** está libre (búscalo en la app). Alternativas por orden: `tecubrimos.es`, `tecubrimos.seguros`, `tecubrimos_mallorca`. Si usas otra, cámbiala en `config/brand.yaml → marca.instagram_usuario`.
+
+### 1. Cuenta de Instagram
+1. Crea la cuenta (propuesta: **@tecubrimos**) y pásala a **cuenta profesional → Empresa** (Configuración → Tipo de cuenta y herramientas). Debe ser **pública**.
+2. Foto de perfil: `brand/avatar-instagram.png`.
+3. Biografía (está en `config/brand.yaml → marca.bio_instagram`).
+4. Enlace de la bio: el que muestra `python -m tecubrimos check` (tecubrimos.com con `utm_campaign=bio`).
+
+### 2. Repositorio en GitHub
+1. Crea un repositorio nuevo (por ejemplo `tecubrimos-autopilot`) y sube esta carpeta tal cual (en la web de GitHub: *Add file → Upload files*).
+   - **Público** = Actions y Pages gratis e ilimitados. El repositorio no contiene ningún secreto (los tokens van aparte, cifrados).
+   - **Privado** = GitHub Pages necesita un plan de pago (GitHub Pro o Team).
+2. *Settings → Pages → Build and deployment → Source:* **GitHub Actions**.
+3. Dominio propio (en este orden):
+   - Primero en GitHub: *Settings → Pages → Custom domain* escribe `tecubrimos.com` y guarda. Recomendado: verifica el dominio en *tu foto → Settings → Pages → Add a domain* para evitar que otro lo use.
+   - Después, en IONOS (*Dominios y SSL → tecubrimos.com → DNS*): borra los registros **A** y **AAAA** de `@` que pone IONOS por defecto y crea cuatro registros **A** para `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153` y `185.199.111.153`, y un **CNAME** `www` → `TU-USUARIO.github.io`.
+   - Cuando GitHub lo permita (puede tardar hasta 24 h), marca **Enforce HTTPS**.
+4. *Settings → Secrets and variables → Actions → Variables →* crea `PUBLIC_BASE_URL` con la URL de la web: `https://tecubrimos.com` (o, mientras el dominio no esté listo, `https://TU-USUARIO.github.io/tecubrimos-autopilot`).
+5. Ve a *Actions*, abre **Web y piezas (GitHub Pages)** y pulsa *Run workflow*. En 3-5 minutos tendrás la web y las 60 piezas publicadas en esa URL.
+
+### 3. Conectar Instagram (app de Meta)
+1. Entra en [developers.facebook.com](https://developers.facebook.com) con la cuenta de Facebook que gestiona el negocio → *Mis apps → Crear app* → caso de uso **«Administrar mensajes y contenido en Instagram»** (*Manage messaging & content on Instagram*).
+2. En el caso de uso, abre **API setup with Instagram login** → *Generate access tokens* → **Add account** → inicia sesión con @tecubrimos y acepta.
+3. Pulsa **Generate token** junto a la cuenta y copia el token (dura 60 días; el sistema lo renueva solo, ver paso 5).
+4. En GitHub, *Settings → Secrets and variables → Actions → Secrets*, crea **`IG_ACCESS_TOKEN`** con ese token. Es el **único secreto** que hace falta: el ID de la cuenta se saca del propio token.
+5. *Actions →* **Comprobar cuenta de Instagram** *→ Run workflow* para confirmar que todo está en verde.
+
+> Mientras la app solo publique en tu propia cuenta (que tiene rol en la app), no necesitas pasar la revisión de Meta.
+> Si prefieres *Facebook Login* (token de usuario del sistema que no caduca), pon `instagram.api_host: graph.facebook.com` en `config/brand.yaml`.
+
+### 4. Primera publicación
+1. *Actions →* **Publicar en Instagram** *→ Run workflow* con **Solo simular** marcado: verás el texto que se publicaría.
+2. Repite sin simular y con la pieza `hola-somos-tecubrimos` para estrenar la cuenta.
+3. Desde ese momento publica solo, según `config/schedule.yaml`.
+
+### 5. Renovación del token (automática, no tienes que hacer nada)
+El flujo **Renovar token de Instagram** renueva el token los días 1, 11 y 21 de cada mes y guarda el nuevo **cifrado** en `state/ig-token.enc`. La clave sale del secreto `IG_ACCESS_TOKEN`, que solo está en GitHub, así que el archivo no sirve de nada a nadie más aunque el repositorio sea público. Si algún día generas un token nuevo y lo pegas en el secreto, el sistema pasa a usar ese.
+
+### 6. Redactor con IA (opcional)
+1. Crea el secreto **`ANTHROPIC_API_KEY`** y la variable **`TECUBRIMOS_IA_ACTIVO`** = `true`.
+2. Activa *Settings → Actions → General →* **Allow GitHub Actions to create and approve pull requests**.
+3. Cada día 20, Claude propondrá 12 piezas nuevas en un *Pull Request*. Revísalas y pulsa **Merge**: se diseñan y entran en la cola solas.
+
+---
+
+## ⚠ Antes de lanzar: revisa estas líneas de `config/brand.yaml`
+
+| Campo | Por qué |
+|---|---|
+| `portal.salud / vida / decesos / cita / general` | **Pon la URL exacta de tu portal de cotización y emisión.** Ahora apuntan a las páginas de producto de servibroker.es como respaldo. |
+| `marca.web` | Dominio donde vive la web de enlace (`https://tecubrimos.com`). |
+| `marca.instagram_usuario` | Comprueba que @tecubrimos está libre. |
+| `empresa.whatsapp_e164` | Si tienes WhatsApp Business, el botón aparece solo. |
+| `empresa.clave_registro` | Ya está (IBS050MA, consulta pública RADAR-IB). Si cambia, el sistema no publica sin ella. |
+
+Para **medir ventas**: en la analítica de tu portal filtra por `utm_source=instagram` (visitas desde la bio) y `utm_campaign=tecubrimos_salud / tecubrimos_vida / tecubrimos_decesos`.
+
+---
+
+## Uso diario
+
+Todo se puede hacer desde la web de GitHub (lápiz ✏️ sobre el archivo → *Commit changes*). Al guardar, las piezas se regeneran solas.
+
+**Añadir una publicación:** copia una existente en `content/posts.yaml`, cámbiale el `id` y los textos. Formato rápido:
+
+```yaml
+- id: mi-nueva-pieza                 # único, en minúsculas y con guiones
+  titulo: "Nota interna"
+  producto: salud                    # salud | vida | decesos | marca
+  formato: carrusel                  # imagen | carrusel | reel
+  hashtags: autonomos                # opcional (ver hashtags.yaml)
+  desde: "04-01"                     # opcional: ventana de fechas (MM-DD se repite cada año)
+  hasta: "06-30"
+  fuentes: ["Fuente del dato"]       # si das cifras
+  diapositivas:
+    - plantilla: portada
+      titulo: "Un título con *palabra destacada*"
+    - plantilla: lista
+      titulo: "Tres ideas"
+      puntos: ["Uno", "Dos", "Tres"]
+    - plantilla: cta
+      titulo: "¿Hablamos?"
+      boton: "Calcula tu seguro de salud"
+  texto:
+    gancho: "Primera línea del texto (lo que se ve sin pulsar «más»)"
+    cuerpo: |
+      El resto del texto. El enlace, el teléfono, los hashtags y el pie legal se añaden solos.
+```
+
+| Plantilla | Campos |
+|---|---|
+| `portada` | etiqueta, titulo, subtitulo |
+| `dato` | etiqueta, cifra, unidad, texto, fuente |
+| `lista` | etiqueta, titulo, puntos (máx. 6), numerada (true/false), nota, fuente |
+| `mito` | etiqueta, mito, realidad |
+| `frase` | frase, firma |
+| `compara` | etiqueta, titulo, izquierda {titulo, puntos}, derecha {titulo, puntos}, nota |
+| `texto` | etiqueta, titulo, cuerpo, fuente |
+| `cta` | etiqueta, titulo, texto, boton, pista |
+
+Todas admiten `fondo: claro | arena | suave | oscuro | color`. En los textos, `*así*` destaca en cursiva y color, y `**así**` en negrita. Si un texto es demasiado largo, la letra se reduce sola; si aun así no cabe, el flujo avisa.
+
+**Pausar todo** (luto, crisis, vacaciones): `config/schedule.yaml → pausa_total: true`.
+**Cambiar horarios o festivos:** `config/schedule.yaml`.
+**Publicar algo ya:** *Actions → Publicar en Instagram → Run workflow* con el id de la pieza.
+**Ver qué ha salido:** `state/published.json` (con el enlace de cada publicación).
+
+---
+
+## Cumplimiento normativo
+
+Lo que el sistema ya hace:
+- Cada imagen lleva **«Servibroker Perelló, Correduría de Seguros · Reg. IBS050MA»** y cada texto termina con la identificación completa de la correduría, su inscripción en el registro de distribuidores de las Illes Balears y la advertencia de información no vinculante.
+- **No publica** si falta la clave de registro.
+- Con un nombre como «Te Cubrimos», ese pie es lo que deja claro que sois una **correduría** (comparáis aseguradoras), no la aseguradora. El redactor con IA tiene prohibido decir o insinuar que Te Cubrimos paga siniestros o asume el riesgo.
+- Las cifras llevan su **fuente** en la imagen y en el texto; el redactor con IA solo puede usar los datos de `content/datos.yaml`, y sus piezas pasan por revisión humana antes de entrar en la cola.
+- La web de enlace no usa cookies ni recoge datos: el formulario y la contratación están en tu portal.
+
+Lo que tenéis que vigilar vosotros:
+- **Ámbito de la inscripción.** Servibroker Perelló figura en el registro autonómico (RADAR-IB) con **ámbito Illes Balears**. Para vender a clientes de fuera de Baleares de forma habitual hay que trasladar la inscripción al registro estatal de la DGSFP. Hasta entonces, segmenta los anuncios a Baleares y mantén el mensaje local (ya está así en todos los textos).
+- Revisa `content/datos.yaml` cada 6 meses (las cifras de listas de espera y fiscalidad cambian).
+- Si algún día publicáis fotos o vídeos generados con IA, activa `instagram.marcar_contenido_ia`.
+- Este sistema no sustituye el asesoramiento de vuestro responsable de cumplimiento o del Col·legi de Mediadors.
+
+---
+
+## Comandos (en tu ordenador, opcional)
+
+```bash
+pip install -r requirements.txt && python -m playwright install chromium
+export PYTHONPATH=src
+python -m tecubrimos check                         # valida todo
+python -m tecubrimos build                         # genera dist/ (web + 60 piezas + reels)
+python -m tecubrimos preview --start 2026-12-14    # cuadrícula del perfil + calendario.csv en build/
+python -m tecubrimos caption hipoteca-seguro-banco # ver el texto de una pieza
+python -m tecubrimos publish-due --dry-run         # simular la franja actual
+python -m pytest -q                                # pruebas
+```
+
+## Solución de problemas
+
+| Mensaje | Qué hacer |
+|---|---|
+| *El token de acceso ha caducado* | Genera otro (paso 3) y pégalo en el secreto `IG_ACCESS_TOKEN`. Solo pasa si el flujo de renovación estuvo parado más de 60 días. |
+| *Instagram no podrá descargar estos archivos* | La web no está desplegada o `PUBLIC_BASE_URL` está mal. Ejecuta **Web y piezas** y revisa la variable. |
+| *Falta empresa.clave_registro* | Rellénala en `config/brand.yaml`. |
+| *no hay ninguna franja abierta* | Normal: el flujo se ejecuta cada 30 min y solo publica en las franjas. |
+| Una pieza falla 3 veces | Se aparta automáticamente y sigue la siguiente; mira el error en `state/published.json → failures`. |

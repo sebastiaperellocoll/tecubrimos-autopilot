@@ -1,0 +1,40 @@
+# Datos verificados que se pueden usar en las publicaciones (y los únicos números que
+# el redactor automático con IA tiene permitido usar). Revísalos cada 6 meses.
+# Última revisión: 2026-12-09
+datos:
+  - id: espera_quirurgica_baleares
+    dato: "105 días de espera media para una operación no urgente en la sanidad pública de Baleares; 17.075 pacientes en lista."
+    fuente: "Ministerio de Sanidad, SISLE-SNS, datos a 31/12/2025"
+    url: "https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/docs/LISTAS_PUBLICACION_Dic_2025_rectificado.pdf"
+  - id: espera_quirurgica_espana
+    dato: "121 días de espera media para una operación no urgente en España; 853.509 pacientes; el 21,6 % lleva más de 6 meses."
+    fuente: "Ministerio de Sanidad, SISLE-SNS, datos a 31/12/2025"
+    url: "https://www.sanidad.gob.es/gl/estadEstudios/estadisticas/inforRecopilaciones/docs/Nota_Resumen_SISLE__dic25.pdf"
+  - id: espera_especialista_espana
+    dato: "102 días de espera media para una consulta con el especialista en la sanidad pública española."
+    fuente: "Ministerio de Sanidad, datos a 31/12/2025"
+    url: "https://es.euronews.com/2026/04/16/un-nuevo-record-mas-de-853000-personas-esperan-una-operacion-en-espana"
+  - id: asegurados_salud_espana
+    dato: "12,8 millones de personas tienen seguro de salud en España."
+    fuente: "UNESPA, Memoria Social del Seguro 2025 (junio 2026)"
+    url: "https://www.elespanol.com/observatorio-seguros/20260611/capitales-asegurados-espana-superan-billones-veces-pib-espanol/1003744282532_0.html"
+  - id: asegurados_decesos_espana
+    dato: "22,3 millones de personas (45,6 % de la población) tenían seguro de decesos al cierre de 2024."
+    fuente: "UNESPA, nota de prensa de 23/10/2025"
+    url: "https://www.unespa.es/main-files/uploads/2025/10/2025-10-NdP-El-seguro-de-decesos-Datos-2024-FINAL.pdf"
+  - id: coste_funeral_2026
+    dato: "Un funeral completo cuesta en España entre 3.500 € y 6.500 € de media en 2026, según la provincia."
+    fuente: "Zurich Seguros, «¿Cuánto cuesta morirse en España en 2026?»"
+    url: "https://www.zurich.es/blog/cuanto-cuesta-morirse-en-espana-y-gastos-de-fallecimiento"
+  - id: autonomos_deduccion_salud
+    dato: "Autónomos en estimación directa que sean tomadores: gasto deducible de hasta 500 € al año por persona asegurada (el autónomo, su cónyuge e hijos menores de 25 que convivan), 1.500 € con discapacidad."
+    fuente: "Ley 35/2006 del IRPF, art. 30; DGT consulta vinculante V1178-26 (requisito de ser tomador)"
+    url: "https://taxdown.es/informacion-autonomos/seguro-salud-autonomos"
+  - id: empresas_exencion_salud
+    dato: "El seguro de salud pagado por la empresa no tributa como rendimiento del trabajo hasta 500 € al año por persona asegurada (trabajador, cónyuge y descendientes), 1.500 € con discapacidad."
+    fuente: "Ley 35/2006 del IRPF, art. 42.3.c"
+    url: "https://www.coverflex.com/es/blog/desgravar-seguro-salud-empresa-requisitos-limites"
+  - id: hipoteca_seguro_libre
+    dato: "El banco puede exigir un seguro que garantice el préstamo, pero no imponer el suyo: debe aceptar pólizas alternativas con condiciones equivalentes, sin cobrar por analizarlas ni empeorar el préstamo. Puede ofrecer bonificaciones."
+    fuente: "Ley 5/2019, reguladora de los contratos de crédito inmobiliario; Banco de España"
+    url: "https://clientebancario.bde.es/pcb/es/blog/seguro-hipotecas.html"

@@ -1,0 +1,6 @@
+{% extends "base.html.j2" %}
+{% block main %}
+    <div class="quote-mark">&ldquo;</div>
+    <p class="quote" data-fit>{{ s.frase|rich }}</p>
+    {% if s.firma %}<p class="signature">{{ s.firma }}</p>{% endif %}
+{% endblock %}

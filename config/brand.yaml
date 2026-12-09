@@ -1,0 +1,118 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  TE CUBRIMOS · configuración de marca, empresa, portal y publicación
+#  Todo el sistema (imágenes, textos, web de enlace y publicación) lee este archivo.
+#  Las líneas marcadas con  ⚠  son las que debes revisar antes de lanzar.
+# ─────────────────────────────────────────────────────────────────────────────
+
+marca:
+  nombre: "te cubrimos"               # en minúscula, como el logotipo
+  nombre_display: "Te Cubrimos"       # en textos y pies legales
+  eslogan: "¿Salud, vida o decesos? Te cubrimos."
+  descriptor: "Seguros de salud, vida y decesos"
+  promesa: "Comparamos aseguradoras por ti y te acompañamos de verdad, con asesor en Mallorca."
+  # ⚠ Comprueba que el usuario está libre en Instagram antes de crear la cuenta.
+  #   Alternativas por orden: tecubrimos.es · tecubrimos.seguros · tecubrimos_mallorca
+  instagram_usuario: "tecubrimos"
+  # Texto recomendado para la biografía de Instagram (máx. 150 caracteres).
+  bio_instagram: "Salud, vida y decesos: te cubrimos 🧡 Asesor de verdad en Mallorca. Comparamos aseguradoras por ti 👇 Calcula tu precio"
+  # Dominio de la web de enlace (link en bio): registrado en IONOS el 9-12-2026.
+  web: "https://tecubrimos.com"
+
+empresa:
+  razon_social: "Servibroker Perelló Correduría de Seguros, S.L."
+  nombre_corto: "Servibroker Perelló"
+  cif: "B07775638"
+  domicilio: "C/ Bisbe Llompart, 40 · 07300 Inca (Illes Balears)"
+  registro_mercantil: "Registro Mercantil de Illes Balears, T 1367, F 135, S 8, H PM 23498"
+  # Datos del registro público de distribuidores de seguros (consulta pública RADAR-IB).
+  registro_distribuidores: "Registro Administrativo de Distribuidores de Seguros y Reaseguros de las Illes Balears"
+  clave_registro: "IBS050MA"
+  ambito: "Illes Balears"             # ámbito de operación inscrito (autonómico)
+  servicio_atencion_cliente: "Servicio de Atención al Cliente de Aunna Asociación · C/ Doctor Fleming, 53 · 28036 Madrid · atencionalcliente@aunnaasociacion.es"
+  telefono: "971 88 11 42"
+  telefono_e164: "+34971881142"
+  # ⚠ Si tienes WhatsApp Business, pon el número en formato +34XXXXXXXXX.
+  #   Vacío = el botón de WhatsApp no aparece en la web.
+  whatsapp_e164: ""
+  email: "info@servibroker.es"
+  web: "https://servibroker.es"
+  desde: 1996
+  oficinas: ["Inca", "Llubí", "Lloseta", "Consell", "Alaró"]
+  aviso_legal_url: "https://servibroker.es/aviso-legal/"
+  privacidad_url: "https://servibroker.es/politica-de-privacidad/"
+  cookies_url: "https://servibroker.es/politica-de-cookies/"
+
+# ⚠ PORTAL DE COTIZACIÓN Y EMISIÓN
+#   Pon aquí la URL exacta de tu portal para cada producto. Hoy apuntan a las
+#   páginas de producto de servibroker.es, que funcionan como respaldo.
+#   Todo el tráfico de Te Cubrimos sale hacia estas URL con parámetros UTM.
+portal:
+  salud: "https://servibroker.es/seguro-de-salud/"
+  vida: "https://servibroker.es/seguro-de-vida/"
+  decesos: "https://servibroker.es/seguro-de-decesos/"
+  cita: "https://servibroker.es/contacto/"
+  general: "https://servibroker.es/"
+
+utm:
+  source: "instagram"
+  medium: "social"
+  campaign_prefix: "tecubrimos"
+
+productos:
+  salud:
+    nombre: "Salud"
+    color: "#3E7A5F"
+    color_suave: "#DCEBE2"
+    cta: "Calcula tu seguro de salud"
+  vida:
+    nombre: "Vida"
+    color: "#B7471F"
+    color_suave: "#F8DCCD"
+    cta: "Calcula tu seguro de vida"
+  decesos:
+    nombre: "Decesos"
+    color: "#4E4B7D"
+    color_suave: "#E4E2F0"
+    cta: "Calcula tu seguro de decesos"
+  marca:
+    nombre: "Te Cubrimos"
+    color: "#1C2431"
+    color_suave: "#F3E6D4"
+    cta: "Habla con tu asesor"
+
+colores:
+  tinta: "#1C2431"        # texto principal y fondos oscuros
+  tinta_2: "#4A5262"      # texto secundario
+  crema: "#FBF5EC"        # fondo principal
+  arena: "#F3E6D4"        # fondo secundario
+  brasa: "#E2643A"        # acento de marca (titulares grandes, ilustración)
+  brasa_oscura: "#B7471F" # acento accesible para texto pequeño y botones
+  ocre: "#F2B14C"         # brillo, resaltados sobre fondo oscuro
+
+tipografias:
+  titulares: "Fraunces"   # serif suave (SIL OFL)
+  texto: "Inter"          # sans (SIL OFL)
+
+legal:
+  # Pie que aparece en TODAS las imágenes (art. 158 RDL 3/2020: la expresión
+  # «correduría de seguros» debe figurar de forma destacada en la publicidad).
+  # Con un nombre como «Te Cubrimos» este pie es aún más importante: deja claro
+  # que somos una correduría (comparamos aseguradoras), no una aseguradora.
+  pie_imagen: "Te Cubrimos · Servibroker Perelló, Correduría de Seguros · Reg. IBS050MA"
+  # Pie que se añade al final de TODOS los textos de Instagram.
+  pie_texto: >-
+    Te Cubrimos es una marca de Servibroker Perelló Correduría de Seguros, S.L. (CIF B07775638),
+    correduría inscrita en el Registro de Distribuidores de Seguros de las Illes Balears con la clave IBS050MA.
+    Información orientativa y no vinculante: coberturas, carencias y precios dependen de cada aseguradora y póliza.
+  # Bloquea la publicación si falta la clave de registro.
+  exigir_clave_registro: true
+
+instagram:
+  # «graph.instagram.com» si usas «Instagram API with Instagram Login» (recomendado)
+  # «graph.facebook.com»  si usas «Instagram API with Facebook Login» (token de usuario del sistema)
+  api_host: "graph.instagram.com"
+  api_version: "v25.0"
+  # Las imágenes de Te Cubrimos son diseños gráficos, no fotos generadas por IA.
+  # Si algún día publicas imágenes o vídeos generados con IA, ponlo a true.
+  marcar_contenido_ia: false
+  max_hashtags: 8

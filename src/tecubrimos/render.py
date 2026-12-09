@@ -1,0 +1,236 @@
+"""Renderizado de las piezas: plantillas HTML (Jinja2) → captura con Chromium (Playwright) → JPEG."""
+from __future__ import annotations
+
+import re
+import shutil
+from dataclasses import dataclass
+from pathlib import Path
+
+from jinja2 import Environment, FileSystemLoader, Undefined, select_autoescape
+from markupsafe import Markup, escape
+from PIL import Image
+
+from .config import Settings
+from .content import Post
+
+DEFAULT_BG = {
+    "portada": "claro",
+    "dato": "oscuro",
+    "lista": "claro",
+    "mito": "arena",
+    "frase": "color",
+    "compara": "claro",
+    "texto": "arena",
+    "cta": "oscuro",
+}
+ALTERNATE = {"claro": "arena", "arena": "claro"}
+
+_EM = re.compile(r"\*\*(.+?)\*\*|\*(.+?)\*", re.S)
+_NBSP = re.compile(r"(\d)\s+(€|%|días|años|meses|M€|millones)")
+
+
+def rich(text) -> Markup:
+    """Texto seguro con mínimos formatos: *cursiva destacada*, **negrita** y saltos de línea."""
+    if text is None:
+        return Markup("")
+    s = str(escape(str(text).strip()))
+    s = _NBSP.sub("\\1\u00a0\\2", s)
+
+    def repl(m: re.Match) -> str:
+        if m.group(1) is not None:
+            return f"<strong>{m.group(1)}</strong>"
+        return f"<em>{m.group(2)}</em>"
+
+    s = _EM.sub(repl, s)
+    s = s.replace("\n", "<br>")
+    return Markup(s)
+
+
+def _hex_to_rgba(hex_color: str, alpha: float) -> str:
+    h = hex_color.lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return f"rgba({r},{g},{b},{alpha})"
+
+
+def theme_for(product: str, brand: dict) -> dict:
+    p = brand["productos"][product]
+    colors = brand["colores"]
+    text = p["color"] if product != "marca" else colors["brasa_oscura"]
+    return {
+        "color": p["color"],
+        "soft": p["color_suave"],
+        "text": text,
+        "glow": _hex_to_rgba(colors["brasa"] if product == "marca" else p["color"], 0.20),
+    }
+
+
+def backgrounds_for(post: Post) -> list[str]:
+    bgs: list[str] = []
+    for i, s in enumerate(post.slides):
+        bg = s.background or DEFAULT_BG.get(s.template, "claro")
+        if not s.background and bgs and bgs[-1] == bg and s.template in ("lista", "texto", "compara", "portada"):
+            bg = ALTERNATE.get(bg, bg)
+        bgs.append(bg)
+    return bgs
+
+
+class _Obj(dict):
+    """Acceso por atributo a los campos de la diapositiva (s.titulo), con None si no existe."""
+
+    def __getattr__(self, name):
+        value = self.get(name)
+        if isinstance(value, dict):
+            return _Obj(value)
+        return value
+
+
+class _LenientUndefined(Undefined):
+    def __bool__(self):
+        return False
+
+    def __str__(self):
+        return ""
+
+
+@dataclass
+class RenderResult:
+    post_id: str
+    images: list[Path]          # JPEG listos para Instagram (en orden)
+    video: Path | None = None   # MP4 si es un reel
+    cover: Path | None = None   # portada del reel
+    warnings: list[str] | None = None
+
+
+class Renderer:
+    """Uso:
+        with Renderer(settings) as r:
+            r.render_post(post, out_dir)
+    """
+
+    def __init__(self, settings: Settings, work_dir: Path | None = None):
+        self.settings = settings
+        self.brand = settings.brand
+        self.work_dir = Path(work_dir or (settings.root / "build" / "_html"))
+        self.env = Environment(
+            loader=FileSystemLoader(str(settings.templates_dir)),
+            autoescape=select_autoescape(["html", "j2"]),
+            undefined=_LenientUndefined,
+            trim_blocks=True,
+            lstrip_blocks=True,
+        )
+        self.env.filters["rich"] = rich
+        brand_dir = settings.root / "brand"
+        self.logo_dark = _inline_svg(brand_dir / "logo.svg")
+        self.logo_light = _inline_svg(brand_dir / "logo-cream.svg")
+        self._pw = None
+        self._browser = None
+        self._page = None
+
+    # ── Ciclo de vida del navegador ────────────────────────────
+    def __enter__(self):
+        from playwright.sync_api import sync_playwright
+
+        self._pw = sync_playwright().start()
+        self._browser = self._pw.chromium.launch()
+        self._page = self._browser.new_page(device_scale_factor=1)
+        self.work_dir.mkdir(parents=True, exist_ok=True)
+        return self
+
+    def __exit__(self, *exc):
+        try:
+            if self._browser:
+                self._browser.close()
+        finally:
+            if self._pw:
+                self._pw.stop()
+
+    # ── HTML ──────────────────────────────────────────────────
+    def slide_html(self, post: Post, index: int, bg: str) -> str:
+        slide = post.slides[index]
+        dark = bg in ("oscuro", "color")
+        product = post.producto
+        pill = None
+        if product != "marca":
+            pill = self.brand["productos"][product]["nombre"]
+        tpl = self.env.get_template(f"{slide.template}.html.j2")
+        return tpl.render(
+            post=post,
+            slide=slide,
+            s=_Obj(slide.data),
+            brand=self.brand,
+            theme=theme_for(product, self.brand),
+            bg=bg,
+            fmt="vertical" if post.is_vertical else "feed",
+            index=index + 1,
+            total=len(post.slides) if post.formato == "carrusel" else 1,
+            pill=pill,
+            logo=Markup(self.logo_light if dark else self.logo_dark),
+            legal=self.brand["legal"]["pie_imagen"],
+            fonts=self.settings.fonts_dir.resolve().as_uri(),
+        )
+
+    # ── Captura ───────────────────────────────────────────────
+    def _shoot(self, html: str, size: tuple[int, int], png_path: Path) -> bool:
+        assert self._page is not None, "Usa Renderer dentro de un bloque «with»"
+        w, h = size
+        html_path = self.work_dir / (png_path.parent.name + "-" + png_path.stem + ".html")
+        html_path.write_text(html, encoding="utf-8")
+        self._page.set_viewport_size({"width": w, "height": h})
+        self._page.goto(html_path.resolve().as_uri())
+        self._page.wait_for_selector('body[data-ready="1"]', timeout=20000)
+        overflow = self._page.get_attribute("body", "data-overflow") == "1"
+        png_path.parent.mkdir(parents=True, exist_ok=True)
+        self._page.screenshot(path=str(png_path), full_page=False)
+        return not overflow
+
+    def render_post(self, post: Post, out_root: Path, make_video: bool = True) -> RenderResult:
+        out_dir = Path(out_root) / post.id
+        if out_dir.exists():
+            shutil.rmtree(out_dir)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        warnings: list[str] = []
+        bgs = backgrounds_for(post)
+        pngs: list[Path] = []
+        for i in range(len(post.slides)):
+            png = out_dir / f"{i + 1:02d}.png"
+            ok = self._shoot(self.slide_html(post, i, bgs[i]), post.size, png)
+            if not ok:
+                warnings.append(f"[{post.id}] la diapositiva {i + 1} no cabe ni reduciendo el texto: acórtalo")
+            pngs.append(png)
+
+        result = RenderResult(post_id=post.id, images=[], warnings=warnings)
+        if post.formato == "reel":
+            cover = out_dir / "cover.jpg"
+            to_jpeg(pngs[0], cover)
+            result.cover = cover
+            if make_video:
+                from .video import make_reel
+
+                video = out_dir / "reel.mp4"
+                make_reel(pngs, video)
+                result.video = video
+            result.images = [cover]
+            # Conservamos los fotogramas como JPEG por si quieres revisarlos o reutilizarlos
+            for p in pngs:
+                to_jpeg(p, p.with_suffix(".jpg"))
+                p.unlink()
+        else:
+            for p in pngs:
+                jpg = p.with_suffix(".jpg")
+                to_jpeg(p, jpg)
+                p.unlink()
+                result.images.append(jpg)
+        return result
+
+
+def to_jpeg(png: Path, jpg: Path, quality: int = 92) -> Path:
+    """Instagram solo acepta JPEG (máx. 8 MB)."""
+    with Image.open(png) as im:
+        im.convert("RGB").save(jpg, "JPEG", quality=quality, optimize=True, subsampling=0)
+    return jpg
+
+
+def _inline_svg(path: Path) -> str:
+    svg = path.read_text(encoding="utf-8")
+    svg = re.sub(r"<\?xml[^>]*>", "", svg)
+    return svg.strip()
