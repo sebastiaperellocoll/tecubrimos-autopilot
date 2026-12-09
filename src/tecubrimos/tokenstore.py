@@ -87,3 +87,26 @@ def info(root: Path) -> dict:
 def current_token(settings) -> str:
     """Token con el que hay que llamar a la API ahora mismo."""
     return load(settings.root, settings.get_env("IG_ACCESS_TOKEN") or "")
+
+
+def describe_token(token: str | None) -> str:
+    """Describe qué hay en el secreto sin mostrar ningún carácter del token."""
+    t = (token or "").strip()
+    n = len(t)
+    if not t:
+        return "El secreto IG_ACCESS_TOKEN está vacío."
+    if t.isdigit():
+        return (f"El secreto IG_ACCESS_TOKEN tiene solo números ({n} cifras): es un identificador "
+                "(de la app, de la cuenta o de la configuración), no un token. El token se copia con "
+                "el botón «Generar token» junto a la cuenta de Instagram y tiene más de 100 caracteres.")
+    if any(c.isspace() for c in t) or t[0] in "\"'" or t[-1] in "\"'":
+        return "El secreto IG_ACCESS_TOKEN lleva espacios o comillas: pega solo el token, sin nada más."
+    if t.startswith("EAA"):
+        return ("El secreto IG_ACCESS_TOKEN es un token de Facebook. Este sistema usa el token de Instagram, "
+                "el que sale con «Generar token» junto a la cuenta de Instagram.")
+    if t.startswith("IG"):
+        return (f"El secreto IG_ACCESS_TOKEN parece un token de Instagram ({n} caracteres), pero Meta no lo "
+                "acepta: puede estar incompleto o caducado. Genera uno nuevo y pégalo entero.")
+    if n < 60:
+        return f"El secreto IG_ACCESS_TOKEN es demasiado corto para ser un token ({n} caracteres)."
+    return f"El secreto IG_ACCESS_TOKEN no tiene el formato de un token de Instagram ({n} caracteres)."

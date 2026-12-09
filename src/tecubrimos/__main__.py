@@ -183,6 +183,8 @@ def cmd_cuenta(args) -> int:
             print(f"  Publicaciones por API en las últimas 24 h: {used} de {total}")
     except InstagramError as exc:
         print(f"✗ {exc}")
+        if exc.code == 190:
+            print(f"  {tokenstore.describe_token(s.get_env('IG_ACCESS_TOKEN'))}")
         return 1
     return 0
 

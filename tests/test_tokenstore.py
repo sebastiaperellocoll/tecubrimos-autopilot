@@ -25,3 +25,14 @@ def test_archivo_danado_no_rompe_nada(tmp_path):
     (tmp_path / "state").mkdir()
     (tmp_path / "state" / "ig-token.enc").write_text("{basura", encoding="utf-8")
     assert tokenstore.load(tmp_path, "secreto") == "secreto"
+
+
+def test_describe_token_no_revela_el_token():
+    from tecubrimos.tokenstore import describe_token
+    assert "solo números" in describe_token("1099775913023864")
+    assert "Facebook" in describe_token("EAAG" + "x" * 150)
+    assert "Instagram" in describe_token("IGAA" + "y" * 150)
+    assert "espacios o comillas" in describe_token('"IGAA' + "z" * 150 + '"')
+    assert "vacío" in describe_token("")
+    secreto = "IGAA" + "secretosecreto" * 10
+    assert "secretosecreto" not in describe_token(secreto)
