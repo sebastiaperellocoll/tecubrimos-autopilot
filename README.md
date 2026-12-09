@@ -45,10 +45,10 @@ Instagram (bio) ──► tecubrimos.com ──► portal de cotización (con UT
 ### 0. Hoy mismo: dominios, marca y usuario
 1. **Dominio:** `tecubrimos.com` está registrado en IONOS (9-12-2026). Recomendado: registra también `tecubrimos.es` para proteger la marca y redirígelo a `https://tecubrimos.com` desde IONOS (el .es exige nombre o razón social y NIF reales del titular).
 2. **Marca:** busca «Te Cubrimos» en el Localizador de marcas de la OEPM y en TMview y, si no hay nada parecido en seguros, solicítala en la OEPM para la **clase 36** (seguros). Este sistema solo ha comprobado los dominios, no las marcas registradas.
-3. **Instagram:** comprueba que **@tecubrimos** está libre (búscalo en la app). Alternativas por orden: `tecubrimos.es`, `tecubrimos.seguros`, `tecubrimos_mallorca`. Si usas otra, cámbiala en `config/brand.yaml → marca.instagram_usuario`.
+3. **Instagram:** la cuenta es **@tecubrimosseguros**. Si algún día cambias el usuario, cámbialo también en `config/brand.yaml → marca.instagram_usuario`.
 
 ### 1. Cuenta de Instagram
-1. Crea la cuenta (propuesta: **@tecubrimos**) y pásala a **cuenta profesional → Empresa** (Configuración → Tipo de cuenta y herramientas). Debe ser **pública**.
+1. La cuenta es **@tecubrimosseguros**: pásala a **cuenta profesional → Empresa** (Configuración → Tipo de cuenta y herramientas). Debe ser **pública**.
 2. Foto de perfil: `brand/avatar-instagram.png`.
 3. Biografía (está en `config/brand.yaml → marca.bio_instagram`).
 4. Enlace de la bio: el que muestra `python -m tecubrimos check` (tecubrimos.com con `utm_campaign=bio`).
@@ -67,7 +67,7 @@ Instagram (bio) ──► tecubrimos.com ──► portal de cotización (con UT
 
 ### 3. Conectar Instagram (app de Meta)
 1. Entra en [developers.facebook.com](https://developers.facebook.com) con la cuenta de Facebook que gestiona el negocio → *Mis apps → Crear app* → caso de uso **«Administrar mensajes y contenido en Instagram»** (*Manage messaging & content on Instagram*).
-2. En el caso de uso, abre **API setup with Instagram login** → *Generate access tokens* → **Add account** → inicia sesión con @tecubrimos y acepta.
+2. En el caso de uso, abre **API setup with Instagram login** → *Generate access tokens* → **Add account** → inicia sesión con @tecubrimosseguros y acepta.
 3. Pulsa **Generate token** junto a la cuenta y copia el token (dura 60 días; el sistema lo renueva solo, ver paso 5).
 4. En GitHub, *Settings → Secrets and variables → Actions → Secrets*, crea **`IG_ACCESS_TOKEN`** con ese token. Es el **único secreto** que hace falta: el ID de la cuenta se saca del propio token.
 5. *Actions →* **Comprobar cuenta de Instagram** *→ Run workflow* para confirmar que todo está en verde.
@@ -96,7 +96,7 @@ El flujo **Renovar token de Instagram** renueva el token los días 1, 11 y 21 de
 |---|---|
 | `portal.salud / vida / decesos / cita / general` | **Pon la URL exacta de tu portal de cotización y emisión.** Ahora apuntan a las páginas de producto de servibroker.es como respaldo. |
 | `marca.web` | Dominio donde vive la web de enlace (`https://tecubrimos.com`). |
-| `marca.instagram_usuario` | Comprueba que @tecubrimos está libre. |
+| `marca.instagram_usuario` | `tecubrimosseguros`. |
 | `empresa.whatsapp_e164` | Si tienes WhatsApp Business, el botón aparece solo. |
 | `empresa.clave_registro` | Ya está (IBS050MA, consulta pública RADAR-IB). Si cambia, el sistema no publica sin ella. |
 

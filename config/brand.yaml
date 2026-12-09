@@ -10,9 +10,7 @@ marca:
   eslogan: "¿Salud, vida o decesos? Te cubrimos."
   descriptor: "Seguros de salud, vida y decesos"
   promesa: "Comparamos aseguradoras por ti y te acompañamos de verdad, con asesor en Mallorca."
-  # ⚠ Comprueba que el usuario está libre en Instagram antes de crear la cuenta.
-  #   Alternativas por orden: tecubrimos.es · tecubrimos.seguros · tecubrimos_mallorca
-  instagram_usuario: "tecubrimos"
+  instagram_usuario: "tecubrimosseguros"   # cuenta creada el 9-12-2026
   # Texto recomendado para la biografía de Instagram (máx. 150 caracteres).
   bio_instagram: "Salud, vida y decesos: te cubrimos 🧡 Asesor de verdad en Mallorca. Comparamos aseguradoras por ti 👇 Calcula tu precio"
   # Dominio de la web de enlace (link en bio): registrado en IONOS el 9-12-2026.
