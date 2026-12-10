@@ -1,1 +1,14 @@
-{"version": 1, "published": [], "failures": []}
+{
+  "version": 1,
+  "published": [
+    {
+      "post_id": "hola-somos-tecubrimos",
+      "slot": "2026-12-10T20:30",
+      "media_id": "18119509148136872",
+      "permalink": "https://www.instagram.com/p/Dgx6Ng0mjxx/",
+      "formato": "carrusel",
+      "published_at": "2026-12-10T20:30:05+01:00"
+    }
+  ],
+  "failures": []
+}
