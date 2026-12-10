@@ -133,4 +133,4 @@ instagram:
   # Las imágenes de Te Cubrimos son diseños gráficos, no fotos generadas por IA.
   # Si algún día publicas imágenes o vídeos generados con IA, ponlo a true.
   marcar_contenido_ia: false
-  max_hashtags: 8
+  max_hashtags: 5   # Instagram admite como máximo 5 por publicación

@@ -1,5 +1,5 @@
 # Conjuntos de hashtags. Cada publicación usa el de su producto (o el que indique en «hashtags:»)
-# más los de «siempre». Instagram recomienda pocos y relevantes (3-6).
+# más los de «siempre». Instagram admite como máximo 5 por publicación: mejor pocos y concretos.
 siempre: ["#tecubrimos"]
 
 salud: ["#segurodesalud", "#saludprivada", "#seguromedico", "#seguros"]

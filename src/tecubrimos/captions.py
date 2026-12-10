@@ -6,7 +6,7 @@ import re
 from .content import Post
 
 MAX_CAPTION = 2200
-MAX_HASHTAGS_IG = 30
+MAX_HASHTAGS_IG = 5   # límite de Instagram desde diciembre de 2025
 
 CTA_EMOJI = {"salud": "🩺", "vida": "🧡", "decesos": "🕊️", "marca": "👋"}
 
