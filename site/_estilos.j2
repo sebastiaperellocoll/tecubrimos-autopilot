@@ -183,3 +183,73 @@ footer img { height: 30px; width: auto; margin-bottom: 14px; }
 .sources ul { margin: 0; padding-left: 1.2em; }
 .sources a { color: var(--ink-2); }
 .note { max-width: 720px; font-size: 14px; color: var(--ink-2); margin: 18px 0 0; }
+
+/* Menú: productos en escritorio, «Seguros» en móvil */
+.menu-seguros { display: none; }
+@media (max-width: 819px) { .menu-prod { display: none; } .menu-seguros { display: inline; } .menu { gap: 14px; } }
+@media (max-width: 420px) { .brand img { height: 30px; } .menu-link { font-size: 14.5px; } }
+.card .more-link { align-self: center; font-size: 14.5px; font-weight: 600; color: var(--ink-2); text-underline-offset: 3px; }
+
+/* Páginas de producto */
+.p-hero { position: relative; overflow: hidden; padding: 40px 0 48px; }
+.p-hero::before { content: ""; position: absolute; width: 620px; height: 620px; right: -260px; top: -300px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, rgba(242,177,76,.45), rgba(226,100,58,.18) 45%, rgba(226,100,58,0) 70%); pointer-events: none; }
+.p-hero.salud { background: linear-gradient(180deg, var(--salud-soft), var(--cream) 70%); }
+.p-hero.vida { background: linear-gradient(180deg, var(--vida-soft), var(--cream) 70%); }
+.p-hero.decesos { background: linear-gradient(180deg, var(--decesos-soft), var(--cream) 70%); }
+.p-grid { position: relative; display: grid; gap: 28px; align-items: start; }
+@media (min-width: 960px) { .p-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 48px; } }
+.p-intro h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(36px, 6vw, 58px); line-height: 1.04; letter-spacing: -0.02em; margin: 14px 0 16px; font-variation-settings: "SOFT" 100, "opsz" 144; }
+.p-intro .lead { font-size: clamp(17.5px, 2.2vw, 20px); color: var(--ink-2); margin: 0 0 20px; max-width: 34em; }
+.p-intro .crumbs { margin-bottom: 14px; }
+.p-puntos, .p-pasos { margin: 0 0 22px; padding: 0; list-style: none; display: grid; gap: 10px; }
+.p-puntos li { display: flex; gap: 12px; font-weight: 600; }
+.p-puntos li::before { content: "✓"; flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; color: #fff; background: var(--ember-deep); }
+.p-hero.salud .p-puntos li::before { background: var(--salud); }
+.p-hero.vida .p-puntos li::before { background: var(--vida); }
+.p-hero.decesos .p-puntos li::before { background: var(--decesos); }
+.p-pasos { counter-reset: paso; }
+.p-pasos li { counter-increment: paso; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; color: var(--ink-2); }
+.p-pasos li > span { padding-top: 5px; }
+.p-pasos li::before { content: counter(paso); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: var(--cream); background: var(--ink); }
+.p-pasos b { color: var(--ink); }
+.p-links { font-size: 15px; color: var(--ink-2); }
+.p-links a { color: var(--ember-deep); }
+.p-body { padding-top: 8px; }
+.p-body .prose { margin-top: 0; }
+
+/* Formulario «Pide tu precio» */
+.lead-form { background: #fff; border-radius: 26px; padding: 26px 22px 22px; box-shadow: 0 18px 44px rgba(28,36,49,.12); border: 1px solid rgba(28,36,49,.08); scroll-margin-top: 80px; }
+.lead-form h2 { font-family: var(--serif); font-weight: 600; font-size: 30px; line-height: 1.08; margin: 0 0 6px; font-variation-settings: "SOFT" 100, "opsz" 144; }
+.lead-form h2 em { color: var(--ember-deep); }
+.form-lead { margin: 0 0 18px; color: var(--ink-2); font-size: 15.5px; }
+.lead-form .field { margin: 0 0 12px; }
+.lead-form label { display: block; font-weight: 650; font-size: 15px; margin: 0 0 6px; }
+.lead-form .opt { font-weight: 500; color: var(--ink-2); }
+.lead-form input:not([type=checkbox]):not([type=radio]), .lead-form select, .lead-form textarea { width: 100%; min-height: 50px; padding: 12px 14px; font: inherit; font-size: 16.5px; color: var(--ink); background: var(--cream); border: 1.5px solid rgba(28,36,49,.18); border-radius: 14px; }
+.lead-form textarea { min-height: 84px; resize: vertical; }
+.lead-form input:focus, .lead-form select:focus, .lead-form textarea:focus { outline: none; border-color: var(--ember); box-shadow: 0 0 0 3px rgba(226,100,58,.18); background: #fff; }
+.lead-form [aria-invalid="true"] { border-color: #B42318 !important; }
+.lead-form .err { margin: 6px 0 0; color: #B42318; font-size: 14px; font-weight: 600; }
+.lead-form .err:empty { display: none; }
+.lead-form .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.lead-form .seg { border: 0; padding: 0; margin: 0 0 14px; }
+.lead-form .seg legend { font-weight: 650; font-size: 15px; margin-bottom: 8px; padding: 0; }
+.lead-form .seg label { display: inline-flex; align-items: center; gap: 8px; margin: 0 6px 8px 0; padding: 10px 16px; border: 1.5px solid rgba(28,36,49,.18); border-radius: 999px; cursor: pointer; font-weight: 600; background: var(--cream); }
+.lead-form .seg label:has(input:checked) { border-color: var(--ember-deep); background: #FDEBE2; }
+.lead-form .seg input { accent-color: var(--ember-deep); }
+.lead-form .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; font-size: 14.5px; color: var(--ink-2); margin: 10px 0 4px; }
+.lead-form .check input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--ember-deep); }
+.lead-form .check a, .lead-form .form-fine a, .lead-form .rgpd a { color: var(--ember-deep); }
+.lead-form .btn { width: 100%; margin-top: 12px; cursor: pointer; font-family: inherit; }
+.lead-form .btn[disabled] { opacity: .6; cursor: wait; }
+.lead-form .form-fine { margin: 10px 0 0; font-size: 13.5px; color: var(--ink-2); text-align: center; }
+.lead-form .form-status { margin-top: 10px; font-size: 14.5px; font-weight: 600; color: var(--ink); }
+.lead-form .form-status:empty { display: none; }
+.lead-form .rgpd { margin-top: 14px; font-size: 12.5px; color: var(--ink-2); border-top: 1px solid rgba(28,36,49,.1); padding-top: 10px; }
+.lead-form .rgpd summary { cursor: pointer; font-weight: 600; }
+.lead-form .rgpd p { margin: 8px 0 0; }
+.lead-form .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.form-ok { padding: 8px 2px; outline: none; }
+.form-ok h2 { color: var(--ink); }
+.form-ok p { color: var(--ink-2); margin: 10px 0 0; }
+.form-ok a { color: var(--ember-deep); font-weight: 650; }

@@ -1,0 +1,149 @@
+"""Páginas de producto de la web (content/productos/*.md): las que posicionan en Google para
+«seguro de salud», «seguro de vida» y «seguro de decesos» y recogen las peticiones de precio.
+
+Cada archivo es Markdown con una cabecera YAML entre líneas «---»:
+
+    ---
+    producto: salud                     # salud | vida | decesos
+    titulo: "Texto de la pestaña y de Google (se añade « | Te Cubrimos»)"
+    h1: "Título visible de la página"
+    descripcion: "Entre 70 y 170 caracteres: lo que enseña Google bajo el título."
+    entradilla: "Primer párrafo, junto al formulario."
+    puntos: ["Ventaja 1", "Ventaja 2", "Ventaja 3"]
+    actualizado: 2026-12-10             # fecha de la última revisión del texto (va al sitemap)
+    faq:                                # preguntas frecuentes (también van como datos estructurados)
+      - pregunta: "¿…?"
+        respuesta: "…"
+    fuentes:
+      - nombre: "…"
+        url: "https://…"
+    ---
+    Texto en Markdown (## subtítulos, listas, tablas y enlaces).
+
+El nombre del archivo da la dirección: «seguro-de-salud.md» se publica en /seguro-de-salud/.
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from datetime import date
+from pathlib import Path
+
+import markdown
+import yaml
+
+from .articles import Article, _as_date, published
+
+PRODUCTOS = {"salud": "Salud", "vida": "Vida", "decesos": "Decesos"}
+_FRONT = re.compile(r"\A---\s*\n(.*?)\n---\s*\n(.*)\Z", re.S)
+_ENLACE_NOTICIA = re.compile(r"\]\(/noticias/([a-z0-9-]+)/?(?:#[^)]*)?\)")
+_ENLACE_PAGINA = re.compile(r"\]\(/([a-z0-9-]+)/?(?:#[^)]*)?\)")
+
+
+@dataclass
+class Producto:
+    slug: str
+    producto: str
+    titulo: str
+    h1: str
+    descripcion: str
+    entradilla: str
+    cuerpo: str
+    puntos: list[str] = field(default_factory=list)
+    faq: list[dict] = field(default_factory=list)
+    fuentes: list[dict] = field(default_factory=list)
+    actualizado: date | None = None
+    archivo: Path | None = None
+
+    @property
+    def url_path(self) -> str:
+        return f"{self.slug}/"
+
+    @property
+    def nombre(self) -> str:
+        return PRODUCTOS.get(self.producto, self.producto.capitalize())
+
+    @property
+    def html(self) -> str:
+        return markdown.markdown(self.cuerpo, extensions=["tables", "sane_lists"], output_format="html")
+
+
+def load_producto(path: Path) -> Producto:
+    text = path.read_text(encoding="utf-8")
+    m = _FRONT.match(text)
+    if not m:
+        raise ValueError(f"{path.name}: falta la cabecera entre líneas «---»")
+    meta = yaml.safe_load(m.group(1)) or {}
+    return Producto(
+        slug=path.stem,
+        producto=str(meta.get("producto", "")).strip(),
+        titulo=str(meta.get("titulo", "")).strip(),
+        h1=str(meta.get("h1", "")).strip(),
+        descripcion=" ".join(str(meta.get("descripcion", "")).split()),
+        entradilla=" ".join(str(meta.get("entradilla", "")).split()),
+        cuerpo=m.group(2).strip() + "\n",
+        puntos=[str(x) for x in (meta.get("puntos") or [])],
+        faq=list(meta.get("faq") or []),
+        fuentes=list(meta.get("fuentes") or []),
+        actualizado=_as_date(meta.get("actualizado")),
+        archivo=path,
+    )
+
+
+def load_productos(folder: Path) -> list[Producto]:
+    if not folder.exists():
+        return []
+    orden = list(PRODUCTOS)
+    items = [load_producto(p) for p in sorted(folder.glob("*.md"))]
+    return sorted(items, key=lambda p: orden.index(p.producto) if p.producto in orden else 99)
+
+
+def validate_productos(productos: list[Producto], articulos: list[Article], today: date) -> list[str]:
+    """Errores que impedirían publicar las páginas de producto tal como están hoy."""
+    errors: list[str] = []
+    publicados = {a.slug for a in published(articulos, today)}
+    existentes = {a.slug for a in articulos}
+    paginas = {p.slug for p in productos} | {"noticias", "presupuesto"}
+    vistos: set[str] = set()
+    for p in productos:
+        name = p.archivo.name if p.archivo else p.slug
+        if p.producto not in PRODUCTOS:
+            errors.append(f"{name}: producto «{p.producto}» desconocido ({', '.join(PRODUCTOS)})")
+        elif p.producto in vistos:
+            errors.append(f"{name}: ya hay otra página para «{p.producto}»")
+        vistos.add(p.producto)
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", p.slug):
+            errors.append(f"{name}: el nombre del archivo solo puede llevar minúsculas, números y guiones")
+        if not p.titulo or len(p.titulo) > 70:
+            errors.append(f"{name}: el título debe tener entre 1 y 70 caracteres (tiene {len(p.titulo)})")
+        if not p.h1:
+            errors.append(f"{name}: falta el h1")
+        if not 70 <= len(p.descripcion) <= 170:
+            errors.append(f"{name}: la descripción tiene {len(p.descripcion)} caracteres (entre 70 y 170)")
+        if not p.entradilla:
+            errors.append(f"{name}: falta la entradilla")
+        if not 2 <= len(p.puntos) <= 4:
+            errors.append(f"{name}: pon entre 2 y 4 puntos")
+        if p.actualizado is None:
+            errors.append(f"{name}: falta la fecha «actualizado»")
+        if len(p.faq) < 3:
+            errors.append(f"{name}: pon al menos 3 preguntas frecuentes")
+        for q in p.faq:
+            if not isinstance(q, dict) or not q.get("pregunta") or not q.get("respuesta"):
+                errors.append(f"{name}: cada pregunta frecuente necesita «pregunta» y «respuesta»")
+        if not p.fuentes:
+            errors.append(f"{name}: añade al menos una fuente")
+        for f in p.fuentes:
+            if not isinstance(f, dict) or not f.get("nombre") or not str(f.get("url", "")).startswith("https://"):
+                errors.append(f"{name}: cada fuente necesita «nombre» y una «url» que empiece por https://")
+        if len(re.findall(r"\w+", p.cuerpo)) < 400:
+            errors.append(f"{name}: el texto es demasiado corto para posicionar (mínimo 400 palabras)")
+        for destino in _ENLACE_NOTICIA.findall(p.cuerpo):
+            if destino not in existentes:
+                errors.append(f"{name}: enlaza a /noticias/{destino}/, que no existe")
+            elif destino not in publicados:
+                errors.append(f"{name}: enlaza a /noticias/{destino}/, que aún no se ha publicado")
+        for destino in _ENLACE_PAGINA.findall(p.cuerpo):
+            if destino != "noticias" and destino not in paginas:
+                errors.append(f"{name}: enlaza a /{destino}/, que no existe")
+    return errors

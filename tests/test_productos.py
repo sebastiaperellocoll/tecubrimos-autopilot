@@ -1,0 +1,94 @@
+import json
+import re
+from datetime import date
+
+import pytest
+
+from tecubrimos.articles import load_articles
+from tecubrimos.build import articles_dir, build_site, form_settings, productos_dir
+from tecubrimos.productos import load_producto, load_productos, validate_productos
+
+HOY = date(2026, 12, 10)
+CUERPO = " ".join(["palabra"] * 420)
+
+
+def _escribe(folder, nombre="seguro-de-salud.md", *, producto="salud", descripcion=None, faq=None, cuerpo=CUERPO):
+    descripcion = descripcion if descripcion is not None else "Una descripción de prueba con la longitud justa para pasar la validación."
+    faq = faq if faq is not None else [("¿Uno?", "Sí."), ("¿Dos?", "Sí."), ("¿Tres?", "Sí.")]
+    preguntas = "\n".join(f'  - pregunta: "{q}"\n    respuesta: "{r}"' for q, r in faq)
+    texto = (f'---\nproducto: {producto}\ntitulo: "Seguro de prueba"\nh1: "Seguro de prueba"\n'
+             f'descripcion: "{descripcion}"\nentradilla: "Entradilla."\npuntos: ["Uno", "Dos"]\nactualizado: 2026-12-10\n'
+             f'faq:\n{preguntas}\nfuentes:\n  - nombre: "BOE"\n    url: "https://www.boe.es/"\n---\n{cuerpo}\n')
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / nombre).write_text(texto, encoding="utf-8")
+    return folder / nombre
+
+
+def test_real_product_pages_are_valid(settings):
+    productos = load_productos(productos_dir(settings))
+    assert [p.producto for p in productos] == ["salud", "vida", "decesos"]
+    assert validate_productos(productos, load_articles(articles_dir(settings)), HOY) == []
+
+
+def test_slug_comes_from_filename(tmp_path):
+    p = load_producto(_escribe(tmp_path))
+    assert p.slug == "seguro-de-salud"
+    assert p.url_path == "seguro-de-salud/"
+
+
+def test_validation_catches_common_mistakes(tmp_path, settings):
+    articulos = load_articles(articles_dir(settings))
+    _escribe(tmp_path, "a.md", producto="coche", descripcion="Corta", faq=[("¿Uno?", "Sí.")],
+             cuerpo=CUERPO + "\n\nVer [carencias](/noticias/carencias-seguro-salud/), [x](/noticias/no-existe/) y [y](/pagina-rara/).")
+    errores = "\n".join(validate_productos(load_productos(tmp_path), articulos, HOY))
+    assert "producto «coche» desconocido" in errores
+    assert "la descripción tiene 5 caracteres" in errores
+    assert "al menos 3 preguntas frecuentes" in errores
+    assert "/noticias/carencias-seguro-salud/, que aún no se ha publicado" in errores
+    assert "/noticias/no-existe/, que no existe" in errores
+    assert "enlaza a /pagina-rara/, que no existe" in errores
+
+
+def test_form_settings(settings):
+    brand = dict(settings.brand)
+    brand["formulario"] = {"endpoint": "", "email": "info@servibroker.es"}
+    brand["empresa"] = dict(brand["empresa"], whatsapp_e164="+34600111222")
+    f = form_settings(brand)
+    assert f == {"endpoint": "", "proveedor": "", "whatsapp": "34600111222", "email": "info@servibroker.es"}
+    brand["formulario"] = {"endpoint": "http://inseguro.example/f"}
+    with pytest.raises(ValueError):
+        form_settings(brand)
+
+
+def test_build_site_renders_product_pages_and_form(settings, tmp_path):
+    out = tmp_path / "dist"
+    build_site(settings, out, today=HOY)
+    productos = load_productos(productos_dir(settings))
+    sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
+    for p in productos:
+        page = (out / p.url_path / "index.html").read_text(encoding="utf-8")
+        assert f'<link rel="canonical" href="https://media.example.org/{p.url_path}">' in page
+        assert f"<h1>{p.h1}</h1>" in page
+        assert 'id="pide-precio"' in page and f'<input type="hidden" name="producto" value="{p.producto}">' in page
+        assert 'data-email="info@servibroker.es"' in page and 'name="privacidad"' in page
+        tipos = []
+        for bloque in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S):
+            tipos += [g["@type"] for g in json.loads(bloque)["@graph"]]
+        assert {"Service", "FAQPage", "InsuranceAgency", "BreadcrumbList"} <= set(tipos)
+        assert f"https://media.example.org/{p.url_path}" in sitemap
+
+    general = (out / "presupuesto" / "index.html").read_text(encoding="utf-8")
+    assert '<meta name="robots" content="noindex, follow">' in general
+    assert 'name="producto" value="salud" required' in general
+    assert "/presupuesto/" not in sitemap
+
+    portada = (out / "index.html").read_text(encoding="utf-8")
+    assert 'href="seguro-de-salud/#precio"' in portada and 'href="presupuesto/"' in portada
+    assert "google-site-verification" not in portada
+
+
+def test_search_console_code_goes_in_home(settings, tmp_path):
+    settings.brand["seo"] = {"google_site_verification": "abc123"}
+    build_site(settings, tmp_path / "dist", today=HOY)
+    portada = (tmp_path / "dist" / "index.html").read_text(encoding="utf-8")
+    assert '<meta name="google-site-verification" content="abc123">' in portada

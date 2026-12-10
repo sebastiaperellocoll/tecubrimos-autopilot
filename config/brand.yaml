@@ -53,6 +53,23 @@ portal:
   cita: "https://servibroker.es/contacto/"
   general: "https://servibroker.es/"
 
+# ⚠ FORMULARIO «PIDE TU PRECIO» DE LA WEB (páginas de producto y /presupuesto/)
+#   endpoint: dirección del servicio que recibe las solicitudes (por ejemplo, el enlace de un
+#   formulario de Formspree, «https://formspree.io/f/…», o el de tu CRM). Es pública: nunca pongas
+#   aquí contraseñas ni claves.
+#   Vacío = el formulario abre WhatsApp con los datos escritos (si hay empresa.whatsapp_e164) o,
+#   si no, el correo del visitante dirigido a «email».
+#   proveedor: nombre del servicio, para el aviso de protección de datos del formulario.
+formulario:
+  endpoint: ""
+  proveedor: ""
+  email: "info@servibroker.es"
+
+# SEO: códigos de verificación (solo el valor de content="…" de la etiqueta que te dan).
+seo:
+  google_site_verification: ""   # Google Search Console → Prefijo de URL → Etiqueta HTML
+  bing_site_verification: ""     # Bing Webmaster Tools (o impórtalo desde Search Console)
+
 utm:
   source: "instagram"
   medium: "social"

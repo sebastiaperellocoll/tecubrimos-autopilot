@@ -7,6 +7,8 @@
       <p>Servicio de atención al cliente: {{ brand.empresa.servicio_atencion_cliente }}.</p>
       <p>La información de esta página es orientativa y no constituye una oferta vinculante. Coberturas, carencias y precios dependen de cada aseguradora y de la póliza contratada.</p>
       <nav aria-label="Información legal">
+        {% for pr in productos_nav %}<a href="{{ root }}{{ pr.url_path }}">Seguro de {{ pr.nombre|lower }}</a>
+        {% endfor %}<a href="{{ root }}presupuesto/">Pide tu precio</a>
         <a href="{{ root }}noticias/">Noticias y guías</a>
         <a href="{{ brand.empresa.aviso_legal_url }}">Aviso legal</a>
         <a href="{{ brand.empresa.privacidad_url }}">Privacidad</a>
@@ -19,8 +21,7 @@
 </footer>
 
 <div class="sticky-cta">
-  {% if sticky_portal %}<a class="btn btn-primary" data-portal="{{ sticky_portal }}" href="{{ sticky_href }}">Calcula tu precio</a>
-  {% else %}<a class="btn btn-primary" href="{{ (root ~ '#seguros') if root else '#seguros' }}">Calcula tu precio</a>{% endif %}
+  <a class="btn btn-primary" href="{{ sticky_href or (root ~ 'presupuesto/') }}">Pide tu precio</a>
   <a class="btn btn-dark" href="tel:{{ brand.empresa.telefono_e164 }}" aria-label="Llamar al {{ brand.empresa.telefono }}">Llamar</a>
 </div>
 

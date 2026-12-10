@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pide tu precio de seguro de salud, vida o decesos | Te Cubrimos</title>
+<meta name="description" content="Pide precio de tu seguro de salud, vida o decesos en un minuto. Comparamos varias aseguradoras y te llamamos sin compromiso.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{{ url }}">
+<meta name="theme-color" content="#1C2431">
+<meta property="og:title" content="Pide tu precio sin compromiso · Te Cubrimos">
+<meta property="og:description" content="Comparamos varias aseguradoras y te llamamos con las mejores opciones.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ url }}">
+<meta property="og:image" content="{{ base_url }}/assets/og.jpg">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="{{ root }}assets/symbol.svg" type="image/svg+xml">
+<style>
+{% include "_estilos.j2" %}
+</style>
+</head>
+<body>
+{% include "_cabecera.j2" %}
+
+<main>
+  <section class="p-hero">
+    <div class="wrap p-grid">
+      <div class="p-intro">
+        <p class="crumbs"><a href="{{ root }}">Inicio</a> › Pide tu precio</p>
+        <span class="kicker"><span class="dot"></span>Salud · Vida · Decesos</span>
+        <h1>Tu precio, comparado entre varias aseguradoras</h1>
+        <p class="lead">Rellena el formulario en un minuto. Comparamos por ti y te llamamos para explicarte las opciones, sin prisas y sin compromiso.</p>
+        <ol class="p-pasos">
+          <li><span><b>Nos cuentas qué necesitas.</b> Solo lo justo para darte un precio real.</span></li>
+          <li><span><b>Comparamos varias aseguradoras.</b> Somos correduría: no trabajamos para una sola.</span></li>
+          <li><span><b>Te llamamos y decides.</b> Te explicamos las diferencias antes de que firmes.</span></li>
+        </ol>
+        <p class="p-links">¿Quieres saber más antes? {% for pr in productos %}<a href="{{ root }}{{ pr.url_path }}">Seguro de {{ pr.nombre|lower }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+      </div>
+      <div class="p-form">
+        {% include "_formulario.j2" %}
+      </div>
+    </div>
+  </section>
+</main>
+
+{% include "_pie.j2" %}
+<script src="{{ root }}assets/formulario.js" defer></script>
+</body>
+</html>

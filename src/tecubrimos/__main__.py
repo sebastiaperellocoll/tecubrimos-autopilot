@@ -47,12 +47,27 @@ def cmd_check(args) -> int:
     from .articles import load_articles, published, validate_articles
     from .build import articles_dir
 
+    from .articles import today_madrid
+    from .build import form_settings, productos_dir
+    from .productos import load_productos, validate_productos
+
     articulos = load_articles(articles_dir(s))
     errors += [f"[noticias] {e}" for e in validate_articles(articulos)]
+    productos = load_productos(productos_dir(s))
+    errors += [f"[productos] {e}" for e in validate_productos(productos, articulos, today_madrid())]
+    try:
+        form = form_settings(s.brand)
+    except ValueError as exc:
+        errors.append(str(exc))
+        form = {}
     warn = preflight(s, need_credentials=False)
     print(f"Publicaciones en cola: {len(posts)}")
     ya = published(articulos)
     print(f"Noticias de la web: {len(ya)} publicadas, {len(articulos) - len(ya)} programadas")
+    print(f"Páginas de producto: {', '.join('/' + p.url_path for p in productos) or 'ninguna'}")
+    destino = form.get("endpoint") or (f"WhatsApp {form['whatsapp']}" if form.get("whatsapp") else
+                                       f"correo del visitante → {form.get('email')}")
+    print(f"Formulario «Pide tu precio»: {destino}")
     state = State.load(s.state_file)
     print(f"Ya publicadas: {len(state.published_ids())}")
     print(f"Enlace para la bio de Instagram: {bio_link(s.brand)}")

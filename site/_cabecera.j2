@@ -5,6 +5,8 @@
       <small>una marca de<br>{{ brand.empresa.nombre_corto }}</small>
     </a>
     <nav class="menu" aria-label="Principal">
+      {% for pr in productos_nav %}<a class="menu-link menu-prod" href="{{ root }}{{ pr.url_path }}"{% if seccion == pr.producto %} aria-current="page"{% endif %}>{{ pr.nombre }}</a>
+      {% endfor %}<a class="menu-link menu-seguros" href="{{ root }}#seguros">Seguros</a>
       <a class="menu-link" href="{{ root }}noticias/"{% if seccion == 'noticias' %} aria-current="page"{% endif %}>Noticias</a>
       <a class="call" href="tel:{{ brand.empresa.telefono_e164 }}">Llamar {{ brand.empresa.telefono }}</a>
     </nav>

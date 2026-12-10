@@ -19,17 +19,18 @@ from .articles import Article, load_articles, published, related, today_madrid, 
 from .config import Settings, load_yaml
 from .content import Post, load_posts, validate_posts
 from .links import portal_url
+from .productos import Producto, load_productos, validate_productos
 from .render import Renderer
 
 CTA_ARTICULO = {
     "salud": ("¿Buscas seguro de salud?", "Comparamos varias aseguradoras y te explicamos qué cubre cada póliza antes de que firmes.",
-              "Calcula tu seguro de salud"),
+              "Pide precio de salud"),
     "vida": ("¿Quieres proteger a los tuyos?", "Te ayudamos a calcular el capital que necesitas y comparamos varias compañías.",
-             "Calcula tu seguro de vida"),
+             "Pide precio de vida"),
     "decesos": ("¿Tienes el seguro de decesos al día?", "Revisamos la póliza que ya tienes o te buscamos una para toda la familia.",
-                "Calcula tu seguro de decesos"),
+                "Pide precio de decesos"),
     "general": ("¿Hablamos de tus seguros?", "Te explicamos tus opciones sin compromiso, con un asesor de verdad.",
-                "Calcula tu precio"),
+                "Pide tu precio"),
 }
 
 
@@ -43,6 +44,30 @@ def site_links(brand: dict) -> dict:
 
 def articles_dir(settings: Settings) -> Path:
     return settings.root / "content" / "articulos"
+
+
+def productos_dir(settings: Settings) -> Path:
+    return settings.root / "content" / "productos"
+
+
+def load_site_productos(settings: Settings, articulos: list[Article], today) -> list[Producto]:
+    productos = load_productos(productos_dir(settings))
+    errors = validate_productos(productos, articulos, today)
+    if errors:
+        raise ValueError("Hay errores en content/productos:\n  - " + "\n  - ".join(errors))
+    return productos
+
+
+def form_settings(brand: dict) -> dict:
+    """Destino del formulario «Pide tu precio» (config/brand.yaml → formulario)."""
+    cfg = brand.get("formulario") or {}
+    empresa = brand.get("empresa", {})
+    endpoint = str(cfg.get("endpoint") or "").strip()
+    if endpoint and not endpoint.startswith("https://"):
+        raise ValueError("config/brand.yaml → formulario.endpoint debe empezar por https://")
+    return {"endpoint": endpoint, "proveedor": str(cfg.get("proveedor") or "").strip(),
+            "whatsapp": str(empresa.get("whatsapp_e164") or "").replace("+", "").strip(),
+            "email": str(cfg.get("email") or empresa.get("email") or "").strip()}
 
 
 def load_site_articles(settings: Settings) -> list[Article]:
@@ -90,9 +115,13 @@ def build_site(settings: Settings, out: Path, today=None) -> Path:
     base = settings.public_base_url or "https://tecubrimos.com"
     links = site_links(brand)
     today = today or today_madrid()
-    articulos = published(load_site_articles(settings), today)
+    todos = load_site_articles(settings)
+    articulos = published(todos, today)
+    productos = load_site_productos(settings, todos, today)
     org = _organizacion(settings, base)
-    common = {"brand": brand, "links": links, "base_url": base, "now_year": today.year}
+    common = {"brand": brand, "links": links, "base_url": base, "now_year": today.year,
+              "productos_nav": productos, "form": form_settings(brand), "seo": brand.get("seo") or {}}
+    por_producto = {pr.producto: pr for pr in productos}
 
     html = env.get_template("index.html.j2").render(
         **common, root="", seccion="inicio", ultimas=articulos[:3],
@@ -113,9 +142,9 @@ def build_site(settings: Settings, out: Path, today=None) -> Path:
     for a in articulos:
         url = f"{base}/{a.url_path}"
         titulo, texto, boton = CTA_ARTICULO[a.producto]
+        destino = por_producto[a.producto].url_path if a.producto in por_producto else "presupuesto/"
         cta = {"titulo": titulo, "texto": texto, "boton": boton,
-               "url": portal_url(brand, a.producto, content=f"noticia-{a.slug}", medium="web",
-                                 source=brand.get("utm", {}).get("campaign_prefix", "web"))}
+               "url": f"../../{destino}?desde=noticia-{a.slug}#precio"}
         schema = {"@context": "https://schema.org", "@graph": [
             {"@type": "NewsArticle" if a.tipo == "noticia" else "BlogPosting",
              "headline": a.titulo, "description": a.descripcion, "inLanguage": "es-ES",
@@ -124,12 +153,35 @@ def build_site(settings: Settings, out: Path, today=None) -> Path:
              "author": {"@id": org["@id"]}, "publisher": {"@id": org["@id"]}},
             org, _migas(base, ("Inicio", f"{base}/"), ("Noticias", f"{base}/noticias/"), (a.titulo, url))]}
         page = plantilla.render(**common, root="../../", seccion="noticias", a=a, url=url, cta=cta,
-                                relacionados=related(a, articulos), schema=schema,
-                                sticky_portal=a.producto, sticky_href=cta["url"])
+                                relacionados=related(a, articulos), schema=schema, sticky_href=cta["url"])
         target = news_dir / a.slug
         target.mkdir(parents=True, exist_ok=True)
         (target / "index.html").write_text(page, encoding="utf-8")
-    _write_sitemap(out, base, articulos, today)
+    # Páginas de producto (las que posicionan para «seguro de salud», «de vida», «de decesos»)
+    plantilla = env.get_template("producto.html.j2")
+    for pr in productos:
+        url = f"{base}/{pr.url_path}"
+        servicio = {"@type": "Service", "@id": f"{url}#servicio", "name": f"Seguro de {pr.nombre.lower()}",
+                    "serviceType": f"Seguro de {pr.nombre.lower()}", "description": pr.descripcion, "url": url,
+                    "provider": {"@id": org["@id"]}, "areaServed": {"@type": "Country", "name": "España"}}
+        faq = {"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q["pregunta"], "acceptedAnswer": {"@type": "Answer", "text": q["respuesta"]}}
+            for q in pr.faq]}
+        schema = {"@context": "https://schema.org", "@graph": [
+            servicio, faq, org, _migas(base, ("Inicio", f"{base}/"), (f"Seguro de {pr.nombre.lower()}", url))]}
+        guias = [a for a in articulos if a.categoria == pr.producto][:3]
+        page = plantilla.render(**common, root="../", seccion=pr.producto, p=pr, url=url, schema=schema,
+                                guias=guias, producto=pr.producto, sticky_href="#precio")
+        (out / pr.slug).mkdir(parents=True, exist_ok=True)
+        (out / pr.slug / "index.html").write_text(page, encoding="utf-8")
+
+    # Página general «Pide tu precio» (sin indexar: es solo el formulario)
+    (out / "presupuesto").mkdir(parents=True, exist_ok=True)
+    (out / "presupuesto" / "index.html").write_text(env.get_template("presupuesto.html.j2").render(
+        **common, root="../", seccion="presupuesto", url=f"{base}/presupuesto/", productos=productos,
+        producto="", sticky_href="#precio"), encoding="utf-8")
+
+    _write_sitemap(out, base, articulos, today, productos)
     _write_feed(news_dir, base, articulos)
 
     assets = out / "assets"
@@ -159,9 +211,11 @@ def build_site(settings: Settings, out: Path, today=None) -> Path:
     return out / "index.html"
 
 
-def _write_sitemap(out: Path, base: str, articulos: list[Article], today) -> None:
+def _write_sitemap(out: Path, base: str, articulos: list[Article], today, productos: list[Producto] = ()) -> None:
     ultima = max([a.modificado for a in articulos], default=today)
-    urls = [(f"{base}/", ultima), (f"{base}/noticias/", ultima)]
+    urls = [(f"{base}/", ultima)]
+    urls += [(f"{base}/{p.url_path}", p.actualizado) for p in productos]
+    urls += [(f"{base}/noticias/", ultima)]
     urls += [(f"{base}/{a.url_path}", a.modificado) for a in articulos]
     body = "".join(f"  <url><loc>{xml_escape(u)}</loc><lastmod>{d.isoformat()}</lastmod></url>\n" for u, d in urls)
     (out / "sitemap.xml").write_text(
@@ -200,6 +254,9 @@ def render_og(settings: Settings, out: Path, today=None) -> Path:
     fonts = settings.fonts_dir.resolve().as_uri()
     razon = settings.brand["empresa"]["razon_social"]
     jobs = [(out / "assets" / "og.jpg", "¿Salud, vida o decesos?<br><em>Te cubrimos.</em>", f"Una marca de {razon}", 76)]
+    for pr in load_productos(productos_dir(settings)):
+        jobs.append((out / pr.slug / "og.jpg", htmlmod.escape(pr.h1),
+                     "Compara varias aseguradoras · Pide tu precio · tecubrimos.com", 64 if len(pr.h1) <= 50 else 56))
     for a in published(load_site_articles(settings), today or today_madrid()):
         size = 64 if len(a.titulo) <= 50 else 56 if len(a.titulo) <= 72 else 50
         jobs.append((out / "noticias" / a.slug / "og.jpg", htmlmod.escape(a.titulo),

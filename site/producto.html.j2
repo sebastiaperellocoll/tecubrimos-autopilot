@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ p.titulo }} | Te Cubrimos</title>
+<meta name="description" content="{{ p.descripcion }}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="{{ url }}">
+<meta name="theme-color" content="#1C2431">
+<meta property="og:title" content="{{ p.titulo }}">
+<meta property="og:description" content="{{ p.descripcion }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ url }}">
+<meta property="og:image" content="{{ url }}og.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ root }}assets/symbol.svg" type="image/svg+xml">
+<style>
+{% include "_estilos.j2" %}
+</style>
+<script type="application/ld+json">{{ schema|tojson }}</script>
+</head>
+<body>
+{% include "_cabecera.j2" %}
+
+<main>
+  <section class="p-hero {{ p.producto }}">
+    <div class="wrap p-grid">
+      <div class="p-intro">
+        <p class="crumbs"><a href="{{ root }}">Inicio</a> › Seguro de {{ p.nombre|lower }}</p>
+        <span class="kicker"><span class="dot"></span>Seguro de {{ p.nombre|lower }}</span>
+        <h1>{{ p.h1 }}</h1>
+        <p class="lead">{{ p.entradilla }}</p>
+        <ul class="p-puntos">
+          {% for punto in p.puntos %}<li>{{ punto }}</li>
+          {% endfor %}
+        </ul>
+        <div class="trust">
+          <span><span class="dot"></span>Correduría desde {{ brand.empresa.desde }}</span>
+          <span><span class="dot"></span>Varias aseguradoras, un solo asesor</span>
+          <span><span class="dot"></span>Pedir precio es gratis</span>
+        </div>
+      </div>
+      <div class="p-form">
+        {% include "_formulario.j2" %}
+      </div>
+    </div>
+  </section>
+
+  <article class="article p-body">
+    <div class="wrap">
+      <div class="prose">
+        {{ p.html|safe }}
+      </div>
+    </div>
+  </article>
+
+  {% if guias %}
+  <section class="news" aria-labelledby="t-guias">
+    <div class="wrap">
+      <span class="kicker"><span class="dot"></span>Guías y noticias</span>
+      <h2 class="sec-title" id="t-guias">Lo que conviene saber del seguro de {{ p.nombre|lower }}</h2>
+      <div class="news-grid">
+        {% for a in guias %}{% include "_tarjeta.j2" %}{% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="faq" aria-labelledby="t-faq">
+    <div class="wrap">
+      <span class="kicker"><span class="dot"></span>Preguntas frecuentes</span>
+      <h2 class="sec-title" id="t-faq">Seguro de {{ p.nombre|lower }}: lo que más nos preguntáis</h2>
+      {% for q in p.faq %}
+      <details>
+        <summary>{{ q.pregunta }}</summary>
+        <div class="answer">{{ q.respuesta }}</div>
+      </details>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section aria-labelledby="t-close">
+    <div class="wrap">
+      <div class="closing">
+        <h2 id="t-close">¿<em>Te&nbsp;cubrimos</em>? Te damos precio sin compromiso.</h2>
+        <p>Comparamos varias aseguradoras y te explicamos las diferencias antes de que firmes. Si ya tienes un seguro, te ayudamos a revisarlo.</p>
+        <div class="actions">
+          <a class="btn btn-light" href="#precio">Pide tu precio <span class="arr">&rarr;</span></a>
+          <a class="btn btn-ghost" style="color:var(--cream);border-color:rgba(251,245,236,.35)" href="tel:{{ brand.empresa.telefono_e164 }}">Llamar {{ brand.empresa.telefono }}</a>
+        </div>
+      </div>
+      <section class="sources" aria-labelledby="t-fuentes">
+        <h2 id="t-fuentes">Fuentes</h2>
+        <ul>
+          {% for f in p.fuentes %}<li><a href="{{ f.url }}" rel="noopener" target="_blank">{{ f.nombre }}</a></li>
+          {% endfor %}
+        </ul>
+      </section>
+      <p class="note">Información general y orientativa, revisada el {{ p.actualizado.day }}/{{ p.actualizado.month }}/{{ p.actualizado.year }}. Coberturas, carencias y precios dependen de cada aseguradora y de cada póliza.</p>
+    </div>
+  </section>
+</main>
+
+{% include "_pie.j2" %}
+<script src="{{ root }}assets/formulario.js" defer></script>
+</body>
+</html>

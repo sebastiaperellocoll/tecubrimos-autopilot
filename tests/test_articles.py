@@ -4,7 +4,8 @@ from datetime import date
 from xml.dom import minidom
 
 from tecubrimos.articles import load_article, load_articles, published, validate_articles
-from tecubrimos.build import articles_dir, build_site
+from tecubrimos.build import articles_dir, build_site, productos_dir
+from tecubrimos.productos import load_productos
 
 CUERPO = " ".join(["palabra"] * 260)
 
@@ -79,13 +80,14 @@ def test_build_site_publishes_news_by_date(settings, tmp_path):
         assert f'<link rel="canonical" href="https://media.example.org/{a.url_path}">' in page
         for bloque in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S):
             json.loads(bloque)
-        assert "utm_content=noticia-" + a.slug in page
+        assert f"?desde=noticia-{a.slug}#precio" in page
     for a in futuros:
         assert not (out / a.url_path).exists()
 
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     minidom.parseString(sitemap)
-    assert sitemap.count("<url>") == len(hoy_pub) + 2
+    productos = load_productos(productos_dir(settings))
+    assert sitemap.count("<url>") == len(hoy_pub) + 2 + len(productos)
     assert all(a.slug not in sitemap for a in futuros)
     minidom.parse(str(out / "noticias" / "feed.xml"))
     assert "Sitemap: https://media.example.org/sitemap.xml" in (out / "robots.txt").read_text()

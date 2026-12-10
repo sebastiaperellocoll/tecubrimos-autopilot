@@ -34,6 +34,7 @@ Instagram (bio) ──► tecubrimos.com ──► portal de cotización (con UT
 | `content/datos.yaml` | Datos verificados con su fuente (los únicos números que usa el redactor con IA). |
 | `templates/` | Diseño de las piezas (HTML/CSS). 8 plantillas: portada, dato, lista, mito, frase, compara, texto, cta. |
 | `site/` | Web de enlace (link en bio) que lleva al portal, y las plantillas de la sección de noticias. |
+| `content/productos/` | Páginas de producto de la web (salud, vida y decesos) con su formulario «Pide tu precio». |
 | `content/articulos/` | Noticias y guías de la web, una por archivo Markdown, con fecha de publicación y fuentes. |
 | `brand/` | Logotipo (el arco que cubre el «te»), foto de perfil para Instagram (`avatar-instagram.png`) y tipografías (licencia libre OFL). |
 | `src/tecubrimos/` | El programa. |
@@ -154,6 +155,25 @@ Todas admiten `fondo: claro | arena | suave | oscuro | color`. En los textos, `*
 **Cambiar horarios o festivos:** `config/schedule.yaml`.
 **Publicar algo ya:** *Actions → Publicar en Instagram → Run workflow* con el id de la pieza.
 **Ver qué ha salido:** `state/published.json` (con el enlace de cada publicación).
+
+---
+
+## Páginas de producto y formulario «Pide tu precio»
+
+La web tiene una página por producto, pensada para salir en Google y para captar peticiones de precio:
+**tecubrimos.com/seguro-de-salud/**, **/seguro-de-vida/** y **/seguro-de-decesos/**, más **/presupuesto/** (el formulario solo, sin indexar). Su texto está en `content/productos/*.md` (cabecera con título, descripción, puntos, preguntas frecuentes y fuentes; el formato está en `src/tecubrimos/productos.py`).
+
+Cada página lleva el formulario «Pide tu precio» (nombre, teléfono, edad, código postal, personas o capital, cuándo llamar, consentimiento de protección de datos). Todos los botones de la web, de los artículos y el botón flotante del móvil llevan a él.
+
+**A dónde llegan las solicitudes** (`config/brand.yaml`):
+
+| Configuración | Qué pasa al enviar |
+|---|---|
+| `formulario.endpoint` con la dirección de un servicio de formularios (por ejemplo, Formspree) o de tu CRM | La solicitud se envía sola y el cliente ve «¡Gracias!». Pon también `formulario.proveedor` para el aviso de protección de datos. |
+| Sin `endpoint`, con `empresa.whatsapp_e164` | Se abre WhatsApp con los datos escritos, dirigido a tu número. |
+| Sin `endpoint` ni WhatsApp (como está ahora) | Se abre el correo del cliente con los datos escritos, dirigido a `formulario.email`. |
+
+**Google Search Console:** pon el código de la etiqueta HTML en `seo.google_site_verification` y la portada la incluirá; después envía `tecubrimos.com/sitemap.xml`.
 
 ---
 
