@@ -163,15 +163,15 @@ Todas admiten `fondo: claro | arena | suave | oscuro | color`. En los textos, `*
 La web tiene una página por producto, pensada para salir en Google y para captar peticiones de precio:
 **tecubrimos.com/seguro-de-salud/**, **/seguro-de-vida/** y **/seguro-de-decesos/**, más **/presupuesto/** (el formulario solo, sin indexar). Su texto está en `content/productos/*.md` (cabecera con título, descripción, puntos, preguntas frecuentes y fuentes; el formato está en `src/tecubrimos/productos.py`).
 
-Cada página lleva el formulario «Pide tu precio» (nombre, teléfono, edad, código postal, personas o capital, cuándo llamar, consentimiento de protección de datos). Todos los botones de la web, de los artículos y el botón flotante del móvil llevan a él.
+Cada página tiene arriba el botón **«Calcula tu precio online»**, que lleva al tarificador de servibroker.es de ese producto (`portal` en `config/brand.yaml`, con UTM para saber que viene de Te Cubrimos), el botón de WhatsApp y la lista de aseguradoras (`empresa.aseguradoras`). Debajo va el formulario «¿Prefieres que te llamemos?» (nombre, teléfono, edad, código postal, personas o capital, cuándo llamar, consentimiento de protección de datos), para quien no quiere rellenar el tarificador.
 
 **A dónde llegan las solicitudes** (`config/brand.yaml`):
 
 | Configuración | Qué pasa al enviar |
 |---|---|
 | `formulario.endpoint` con la dirección de un servicio de formularios (por ejemplo, Formspree) o de tu CRM | La solicitud se envía sola y el cliente ve «¡Gracias!». Pon también `formulario.proveedor` para el aviso de protección de datos. |
-| Sin `endpoint`, con `empresa.whatsapp_e164` | Se abre WhatsApp con los datos escritos, dirigido a tu número. |
-| Sin `endpoint` ni WhatsApp (como está ahora) | Se abre el correo del cliente con los datos escritos, dirigido a `formulario.email`. |
+| Sin `endpoint`, con `empresa.whatsapp_e164` (como está ahora: 971 88 11 59) | Se abre WhatsApp con los datos escritos, dirigido a ese número; también puede elegir enviarlo por email. |
+| Sin `endpoint` ni WhatsApp | Se abre el correo del cliente con los datos escritos, dirigido a `formulario.email`. |
 
 **Google Search Console:** pon el código de la etiqueta HTML en `seo.google_site_verification` y la portada la incluirá; después envía `tecubrimos.com/sitemap.xml`.
 

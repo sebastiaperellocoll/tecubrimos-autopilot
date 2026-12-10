@@ -36,11 +36,16 @@
           {% for punto in p.puntos %}<li>{{ punto }}</li>
           {% endfor %}
         </ul>
+        <div class="actions p-actions">
+          <a class="btn btn-primary" data-portal="{{ p.producto }}" href="{{ calculadora }}">Calcula tu precio online <span class="arr">&rarr;</span></a>
+          {% if form.whatsapp %}<a class="btn btn-ghost" href="https://wa.me/{{ form.whatsapp }}?text={{ ('Hola, quiero información sobre el seguro de ' ~ p.nombre|lower ~ '.')|urlencode }}">Escríbenos por WhatsApp</a>{% endif %}
+        </div>
         <div class="trust">
           <span><span class="dot"></span>Correduría desde {{ brand.empresa.desde }}</span>
           <span><span class="dot"></span>Varias aseguradoras, un solo asesor</span>
           <span><span class="dot"></span>Pedir precio es gratis</span>
         </div>
+        {% if aseguradoras %}<p class="p-aseguradoras">Trabajamos con aseguradoras como {{ aseguradoras }}.</p>{% endif %}
       </div>
       <div class="p-form">
         {% include "_formulario.j2" %}
@@ -87,7 +92,8 @@
         <h2 id="t-close">¿<em>Te&nbsp;cubrimos</em>? Te damos precio sin compromiso.</h2>
         <p>Comparamos varias aseguradoras y te explicamos las diferencias antes de que firmes. Si ya tienes un seguro, te ayudamos a revisarlo.</p>
         <div class="actions">
-          <a class="btn btn-light" href="#precio">Pide tu precio <span class="arr">&rarr;</span></a>
+          <a class="btn btn-light" data-portal="{{ p.producto }}" href="{{ calculadora }}">Calcula tu precio online <span class="arr">&rarr;</span></a>
+          <a class="btn btn-ghost" style="color:var(--cream);border-color:rgba(251,245,236,.35)" href="#precio">Que me llaméis</a>
           <a class="btn btn-ghost" style="color:var(--cream);border-color:rgba(251,245,236,.35)" href="tel:{{ brand.empresa.telefono_e164 }}">Llamar {{ brand.empresa.telefono }}</a>
         </div>
       </div>

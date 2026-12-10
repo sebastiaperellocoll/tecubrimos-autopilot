@@ -2,8 +2,8 @@
 <form class="lead-form" id="pide-precio" method="post" action="{{ form.endpoint or '#' }}" novalidate
       data-endpoint="{{ form.endpoint }}" data-whatsapp="{{ form.whatsapp }}" data-email="{{ form.email }}"
       data-telefono="{{ brand.empresa.telefono }}" aria-labelledby="precio">
-  <h2 id="precio">Pide tu precio <em>sin compromiso</em></h2>
-  <p class="form-lead">Comparamos varias aseguradoras y te llamamos con las mejores opciones. Es gratis y solo te lleva un minuto.</p>
+  <h2 id="precio">{{ (titulo_form or 'Pide tu precio <em>sin compromiso</em>')|safe }}</h2>
+  <p class="form-lead">{{ lead_form or 'Comparamos varias aseguradoras y te llamamos con las mejores opciones. Es gratis y solo te lleva un minuto.' }}</p>
 
   {% if producto %}
   <input type="hidden" name="producto" value="{{ producto }}">
@@ -86,11 +86,12 @@
     <span>Quiero recibir novedades y ofertas de seguros por email o teléfono <span class="opt">(opcional)</span>.</span></label>
 
   <button class="btn btn-primary" type="submit">{% if form.endpoint %}Quiero mi precio{% elif form.whatsapp %}Enviar por WhatsApp{% else %}Quiero mi precio{% endif %} <span class="arr">&rarr;</span></button>
+  {% if form.whatsapp and not form.endpoint %}<button class="btn-alt" type="button" data-alt="email">Prefiero enviarlo por email</button>{% endif %}
   <p class="form-fine">{% if form.endpoint %}Sin compromiso. Te llamamos en horario de oficina.{% elif form.whatsapp %}Se abrirá WhatsApp con tus datos ya escritos: solo tendrás que enviarlo.{% else %}Se abrirá tu correo con los datos ya escritos: solo tendrás que enviarlo.{% endif %} ¿Prefieres hablar ya? <a href="tel:{{ brand.empresa.telefono_e164 }}">{{ brand.empresa.telefono }}</a></p>
   <div class="form-status" role="status" aria-live="polite"></div>
 
   <details class="rgpd" id="info-datos">
     <summary>Información básica sobre protección de datos</summary>
-    <p><b>Responsable:</b> {{ brand.empresa.razon_social }} (CIF {{ brand.empresa.cif }}). <b>Finalidad:</b> atender tu solicitud y prepararte un presupuesto y, solo si lo marcas, enviarte información comercial de seguros. <b>Legitimación:</b> tu solicitud de presupuesto y, para las comunicaciones comerciales, tu consentimiento. <b>Destinatarios:</b> las aseguradoras a las que pidamos precio para ti, cuando sea necesario{% if form.proveedor %}, y {{ form.proveedor }}, que recibe el formulario como encargado del tratamiento{% endif %}. No se ceden datos a terceros con otros fines. <b>Derechos:</b> acceso, rectificación, supresión, oposición, limitación y portabilidad, escribiendo a <a href="mailto:{{ brand.empresa.email }}">{{ brand.empresa.email }}</a>. <b>Más información:</b> <a href="{{ brand.empresa.privacidad_url }}" rel="noopener" target="_blank">política de privacidad</a>.</p>
+    <p><b>Responsable:</b> {{ brand.empresa.razon_social }} (CIF {{ brand.empresa.cif }}). <b>Finalidad:</b> atender tu solicitud y prepararte un presupuesto y, solo si lo marcas, enviarte información comercial de seguros. <b>Legitimación:</b> tu solicitud de presupuesto y, para las comunicaciones comerciales, tu consentimiento. <b>Destinatarios:</b> las aseguradoras a las que pidamos precio para ti, cuando sea necesario{% if form.proveedor %}, y {{ form.proveedor }}, que recibe el formulario como encargado del tratamiento{% endif %}. No se ceden datos a terceros con otros fines.{% if form.whatsapp and not form.endpoint %} Si envías la solicitud por WhatsApp o por email, el mensaje pasa por ese servicio.{% endif %} <b>Derechos:</b> acceso, rectificación, supresión, oposición, limitación y portabilidad, escribiendo a <a href="mailto:{{ brand.empresa.email }}">{{ brand.empresa.email }}</a>. <b>Más información:</b> <a href="{{ brand.empresa.privacidad_url }}" rel="noopener" target="_blank">política de privacidad</a>.</p>
   </details>
 </form>

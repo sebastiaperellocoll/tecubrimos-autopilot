@@ -102,8 +102,11 @@
       r.addEventListener("change", function () { sincronizarCampos(form); marcarError(form, "producto", ""); });
     });
 
-    form.addEventListener("submit", function (ev) {
-      ev.preventDefault();
+    var alt = form.querySelector('[data-alt="email"]');
+    if (alt) alt.addEventListener("click", function () { enviar("email"); });
+    form.addEventListener("submit", function (ev) { ev.preventDefault(); enviar("auto"); });
+
+    function enviar(modo) {
       var estado = form.querySelector(".form-status");
       if (form.elements._gotcha && form.elements._gotcha.value) { gracias(form, null); return; }
       var errores = validar(form);
@@ -138,7 +141,7 @@
         return;
       }
       var texto = mensaje(d);
-      if (wa) {
+      if (wa && modo !== "email") {
         window.location.href = "https://wa.me/" + wa + "?text=" + encodeURIComponent(texto);
         estado.textContent = "Hemos abierto WhatsApp con tus datos: solo falta pulsar Enviar.";
       } else {
@@ -147,6 +150,6 @@
         estado.textContent = "Hemos abierto tu correo con los datos: solo falta pulsar Enviar. Si no se ha abierto, escríbenos a " +
           email + " o llámanos al " + form.getAttribute("data-telefono") + ".";
       }
-    });
+    }
   });
 })();

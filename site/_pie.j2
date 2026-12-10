@@ -21,7 +21,8 @@
 </footer>
 
 <div class="sticky-cta">
-  <a class="btn btn-primary" href="{{ sticky_href or (root ~ 'presupuesto/') }}">Pide tu precio</a>
+  <a class="btn btn-primary"{% if sticky_portal %} data-portal="{{ sticky_portal }}"{% endif %} href="{{ sticky_href or (root ~ 'presupuesto/') }}">{{ sticky_label or 'Pide tu precio' }}</a>
+  {% if form.whatsapp %}<a class="btn btn-wa" href="https://wa.me/{{ form.whatsapp }}?text={{ 'Hola, vengo de tecubrimos.com y quiero información sobre seguros.'|urlencode }}">WhatsApp</a>{% endif %}
   <a class="btn btn-dark" href="tel:{{ brand.empresa.telefono_e164 }}" aria-label="Llamar al {{ brand.empresa.telefono }}">Llamar</a>
 </div>
 

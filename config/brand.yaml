@@ -31,20 +31,20 @@ empresa:
   telefono_e164: "+34971881142"
   # ⚠ Si tienes WhatsApp Business, pon el número en formato +34XXXXXXXXX.
   #   Vacío = el botón de WhatsApp no aparece en la web.
-  whatsapp_e164: ""
+  whatsapp_e164: "+34971881159"
   email: "info@servibroker.es"
   web: "https://servibroker.es"
   desde: 1996
   oficinas: ["Inca", "Llubí", "Lloseta", "Consell", "Alaró"]
+  # Aseguradoras con las que trabaja la correduría (se citan en la web como «aseguradoras como…»).
+  aseguradoras: ["AXA", "Adeslas", "Asisa", "Aura", "DKV", "Generali", "MAPFRE", "Occident", "Reale", "Sanitas", "Zurich"]
   # Línea de ubicación al pie de cada publicación (vacía = la lista de oficinas).
   pie_ubicacion: "Oficinas en Mallorca · atención por teléfono y online"
   aviso_legal_url: "https://servibroker.es/aviso-legal/"
   privacidad_url: "https://servibroker.es/politica-de-privacidad/"
   cookies_url: "https://servibroker.es/politica-de-cookies/"
 
-# ⚠ PORTAL DE COTIZACIÓN Y EMISIÓN
-#   Pon aquí la URL exacta de tu portal para cada producto. Hoy apuntan a las
-#   páginas de producto de servibroker.es, que funcionan como respaldo.
+# PORTAL DE COTIZACIÓN: los tarificadores de servibroker.es (envían la solicitud a la correduría).
 #   Todo el tráfico de Te Cubrimos sale hacia estas URL con parámetros UTM.
 portal:
   salud: "https://servibroker.es/seguro-de-salud/"

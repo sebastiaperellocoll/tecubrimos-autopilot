@@ -24,11 +24,11 @@ from .render import Renderer
 
 CTA_ARTICULO = {
     "salud": ("¿Buscas seguro de salud?", "Comparamos varias aseguradoras y te explicamos qué cubre cada póliza antes de que firmes.",
-              "Pide precio de salud"),
+              "Calcula tu seguro de salud"),
     "vida": ("¿Quieres proteger a los tuyos?", "Te ayudamos a calcular el capital que necesitas y comparamos varias compañías.",
-             "Pide precio de vida"),
+             "Calcula tu seguro de vida"),
     "decesos": ("¿Tienes el seguro de decesos al día?", "Revisamos la póliza que ya tienes o te buscamos una para toda la familia.",
-                "Pide precio de decesos"),
+                "Calcula tu seguro de decesos"),
     "general": ("¿Hablamos de tus seguros?", "Te explicamos tus opciones sin compromiso, con un asesor de verdad.",
                 "Pide tu precio"),
 }
@@ -40,6 +40,20 @@ def site_links(brand: dict) -> dict:
                         source=brand.get("utm", {}).get("campaign_prefix", "web"))
         for key in ("salud", "vida", "decesos", "cita", "general")
     }
+
+
+def _calculadora(brand: dict, producto: str, contenido: str) -> str:
+    """Enlace al tarificador online del producto (portal), con UTM para medir de dónde viene."""
+    return portal_url(brand, producto, content=contenido, medium="web",
+                      source=brand.get("utm", {}).get("campaign_prefix", "web"))
+
+
+def _lista(nombres: list[str]) -> str:
+    """«A, B y C»."""
+    nombres = [str(n) for n in nombres if str(n).strip()]
+    if len(nombres) <= 1:
+        return "".join(nombres)
+    return ", ".join(nombres[:-1]) + " y " + nombres[-1]
 
 
 def articles_dir(settings: Settings) -> Path:
@@ -120,7 +134,8 @@ def build_site(settings: Settings, out: Path, today=None) -> Path:
     productos = load_site_productos(settings, todos, today)
     org = _organizacion(settings, base)
     common = {"brand": brand, "links": links, "base_url": base, "now_year": today.year,
-              "productos_nav": productos, "form": form_settings(brand), "seo": brand.get("seo") or {}}
+              "productos_nav": productos, "form": form_settings(brand), "seo": brand.get("seo") or {},
+              "aseguradoras": _lista(brand.get("empresa", {}).get("aseguradoras") or [])}
     por_producto = {pr.producto: pr for pr in productos}
 
     html = env.get_template("index.html.j2").render(
@@ -142,9 +157,13 @@ def build_site(settings: Settings, out: Path, today=None) -> Path:
     for a in articulos:
         url = f"{base}/{a.url_path}"
         titulo, texto, boton = CTA_ARTICULO[a.producto]
-        destino = por_producto[a.producto].url_path if a.producto in por_producto else "presupuesto/"
-        cta = {"titulo": titulo, "texto": texto, "boton": boton,
-               "url": f"../../{destino}?desde=noticia-{a.slug}#precio"}
+        if a.producto in por_producto:
+            cta = {"titulo": titulo, "texto": texto, "boton": boton, "portal": a.producto,
+                   "url": _calculadora(brand, a.producto, f"noticia-{a.slug}"),
+                   "llamar": f"../../{por_producto[a.producto].url_path}?desde=noticia-{a.slug}#precio"}
+        else:
+            cta = {"titulo": titulo, "texto": texto, "boton": boton, "portal": None, "llamar": None,
+                   "url": f"../../presupuesto/?desde=noticia-{a.slug}#precio"}
         schema = {"@context": "https://schema.org", "@graph": [
             {"@type": "NewsArticle" if a.tipo == "noticia" else "BlogPosting",
              "headline": a.titulo, "description": a.descripcion, "inLanguage": "es-ES",
@@ -153,7 +172,8 @@ def build_site(settings: Settings, out: Path, today=None) -> Path:
              "author": {"@id": org["@id"]}, "publisher": {"@id": org["@id"]}},
             org, _migas(base, ("Inicio", f"{base}/"), ("Noticias", f"{base}/noticias/"), (a.titulo, url))]}
         page = plantilla.render(**common, root="../../", seccion="noticias", a=a, url=url, cta=cta,
-                                relacionados=related(a, articulos), schema=schema, sticky_href=cta["url"])
+                                relacionados=related(a, articulos), schema=schema, sticky_href=cta["url"],
+                                sticky_portal=cta["portal"], sticky_label="Calcula tu precio" if cta["portal"] else None)
         target = news_dir / a.slug
         target.mkdir(parents=True, exist_ok=True)
         (target / "index.html").write_text(page, encoding="utf-8")
@@ -170,8 +190,13 @@ def build_site(settings: Settings, out: Path, today=None) -> Path:
         schema = {"@context": "https://schema.org", "@graph": [
             servicio, faq, org, _migas(base, ("Inicio", f"{base}/"), (f"Seguro de {pr.nombre.lower()}", url))]}
         guias = [a for a in articulos if a.categoria == pr.producto][:3]
+        calculadora = _calculadora(brand, pr.producto, f"pagina-{pr.slug}")
         page = plantilla.render(**common, root="../", seccion=pr.producto, p=pr, url=url, schema=schema,
-                                guias=guias, producto=pr.producto, sticky_href="#precio")
+                                guias=guias, producto=pr.producto, calculadora=calculadora,
+                                titulo_form="¿Prefieres que <em>te llamemos</em>?",
+                                lead_form="Déjanos tus datos y te llamamos con precios de varias aseguradoras. "
+                                          "Es gratis y sin compromiso.",
+                                sticky_href=calculadora, sticky_portal=pr.producto, sticky_label="Calcula tu precio")
         (out / pr.slug).mkdir(parents=True, exist_ok=True)
         (out / pr.slug / "index.html").write_text(page, encoding="utf-8")
 
@@ -179,6 +204,7 @@ def build_site(settings: Settings, out: Path, today=None) -> Path:
     (out / "presupuesto").mkdir(parents=True, exist_ok=True)
     (out / "presupuesto" / "index.html").write_text(env.get_template("presupuesto.html.j2").render(
         **common, root="../", seccion="presupuesto", url=f"{base}/presupuesto/", productos=productos,
+        calculadoras={pr.producto: _calculadora(brand, pr.producto, "presupuesto") for pr in productos},
         producto="", sticky_href="#precio"), encoding="utf-8")
 
     _write_sitemap(out, base, articulos, today, productos)

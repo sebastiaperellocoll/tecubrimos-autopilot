@@ -71,6 +71,8 @@ def test_build_site_renders_product_pages_and_form(settings, tmp_path):
         assert f"<h1>{p.h1}</h1>" in page
         assert 'id="pide-precio"' in page and f'<input type="hidden" name="producto" value="{p.producto}">' in page
         assert 'data-email="info@servibroker.es"' in page and 'name="privacidad"' in page
+        assert f"utm_content=pagina-{p.slug}" in page and f'data-portal="{p.producto}"' in page
+        assert 'data-whatsapp="34971881159"' in page and "https://wa.me/34971881159?text=" in page
         tipos = []
         for bloque in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S):
             tipos += [g["@type"] for g in json.loads(bloque)["@graph"]]
@@ -83,7 +85,8 @@ def test_build_site_renders_product_pages_and_form(settings, tmp_path):
     assert "/presupuesto/" not in sitemap
 
     portada = (out / "index.html").read_text(encoding="utf-8")
-    assert 'href="seguro-de-salud/#precio"' in portada and 'href="presupuesto/"' in portada
+    assert 'href="seguro-de-salud/"' in portada and 'href="presupuesto/"' in portada
+    assert 'data-portal="salud"' in portada and "AXA, Adeslas" in portada and "Sanitas y Zurich" in portada
     assert "google-site-verification" not in portada
 
 

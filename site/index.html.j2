@@ -33,9 +33,9 @@
       <h1>¿Salud, vida o decesos? <em>Te&nbsp;cubrimos</em>.</h1>
       <p class="lead">Comparamos entre varias aseguradoras y te acompañamos con un asesor de verdad: antes de contratar, cuando hay que usar el seguro y cada vez que lo necesites.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="presupuesto/">Pide tu precio <span class="arr">&rarr;</span></a>
+        <a class="btn btn-primary" href="#seguros">Calcula tu precio <span class="arr">&darr;</span></a>
+        {% if form.whatsapp %}<a class="btn btn-ghost" href="https://wa.me/{{ form.whatsapp }}?text={{ 'Hola, vengo de Te Cubrimos y quiero información sobre seguros.'|urlencode }}">Escríbenos por WhatsApp</a>{% endif %}
         <a class="btn btn-ghost" href="tel:{{ brand.empresa.telefono_e164 }}">Llamar {{ brand.empresa.telefono }}</a>
-        {% if brand.empresa.whatsapp_e164 %}<a class="btn btn-ghost" href="https://wa.me/{{ brand.empresa.whatsapp_e164|replace('+','') }}?text=Hola%2C%20vengo%20de%20Te%20Cubrimos">WhatsApp</a>{% endif %}
       </div>
       <div class="trust">
         <span><span class="dot"></span>Empresa familiar de Inca desde {{ brand.empresa.desde }}</span>
@@ -49,7 +49,7 @@
     <div class="wrap">
       <span class="kicker"><span class="dot"></span>Elige tu seguro</span>
       <h2 class="sec-title" id="t-seguros">¿Qué quieres proteger?</h2>
-      <p class="sec-lead">Pídenos precio en un minuto: comparamos varias aseguradoras y te llamamos con las mejores opciones, sin compromiso.</p>
+      <p class="sec-lead">Calcula tu precio online en un momento o, si lo prefieres, pide que te llamemos: comparamos varias aseguradoras por ti, sin compromiso.</p>
       <div class="cards">
         <article class="card salud">
           <span class="tag">Salud</span>
@@ -60,8 +60,8 @@
             <li>Con o sin copago: te explicamos cuál te sale a cuenta</li>
             <li>Si eres autónomo, puede desgravar hasta 500 € por persona</li>
           </ul>
-          <a class="btn" href="seguro-de-salud/#precio">Pide precio de salud <span class="arr">&rarr;</span></a>
-          <a class="more-link" href="seguro-de-salud/">Todo sobre el seguro de salud</a>
+          <a class="btn" data-portal="salud" href="{{ links.salud }}">Calcula tu seguro de salud <span class="arr">&rarr;</span></a>
+          <a class="more-link" href="seguro-de-salud/">Más información o pide que te llamemos</a>
         </article>
         <article class="card vida">
           <span class="tag">Vida</span>
@@ -72,8 +72,8 @@
             <li>¿Tienes hipoteca? No tiene por qué ser el seguro del banco</li>
             <li>Comparamos varias compañías antes de que firmes</li>
           </ul>
-          <a class="btn" href="seguro-de-vida/#precio">Pide precio de vida <span class="arr">&rarr;</span></a>
-          <a class="more-link" href="seguro-de-vida/">Todo sobre el seguro de vida</a>
+          <a class="btn" data-portal="vida" href="{{ links.vida }}">Calcula tu seguro de vida <span class="arr">&rarr;</span></a>
+          <a class="more-link" href="seguro-de-vida/">Más información o pide que te llamemos</a>
         </article>
         <article class="card decesos">
           <span class="tag">Decesos</span>
@@ -84,8 +84,8 @@
             <li>Traslados, gestiones y asistencia, según coberturas</li>
             <li>Revisamos tu póliza actual si ya tienes una</li>
           </ul>
-          <a class="btn" href="seguro-de-decesos/#precio">Pide precio de decesos <span class="arr">&rarr;</span></a>
-          <a class="more-link" href="seguro-de-decesos/">Todo sobre el seguro de decesos</a>
+          <a class="btn" data-portal="decesos" href="{{ links.decesos }}">Calcula tu seguro de decesos <span class="arr">&rarr;</span></a>
+          <a class="more-link" href="seguro-de-decesos/">Más información o pide que te llamemos</a>
         </article>
       </div>
     </div>
@@ -102,6 +102,7 @@
         <div class="why-item"><b>Cuando hace falta</b><span>Te ayudamos con autorizaciones, siniestros y trámites, no solo al contratar.</span></div>
         <div class="why-item"><b>Desde {{ brand.empresa.desde }}</b><span>Empresa familiar de Inca (Mallorca) que asesora a familias, autónomos y empresas.</span></div>
       </div>
+      {% if aseguradoras %}<p class="p-aseguradoras">Trabajamos con aseguradoras como {{ aseguradoras }}.</p>{% endif %}
     </div>
   </section>
 

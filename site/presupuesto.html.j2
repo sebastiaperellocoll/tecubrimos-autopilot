@@ -35,6 +35,12 @@
           <li><span><b>Comparamos varias aseguradoras.</b> Somos correduría: no trabajamos para una sola.</span></li>
           <li><span><b>Te llamamos y decides.</b> Te explicamos las diferencias antes de que firmes.</span></li>
         </ol>
+        <p class="p-calc-title">¿Prefieres calcular tu precio tú mismo?</p>
+        <div class="actions p-actions">
+          {% for pr in productos %}<a class="btn btn-ghost" data-portal="{{ pr.producto }}" href="{{ calculadoras[pr.producto] }}">{{ pr.nombre }} <span class="arr">&rarr;</span></a>
+          {% endfor %}
+        </div>
+        {% if aseguradoras %}<p class="p-aseguradoras">Trabajamos con aseguradoras como {{ aseguradoras }}.</p>{% endif %}
         <p class="p-links">¿Quieres saber más antes? {% for pr in productos %}<a href="{{ root }}{{ pr.url_path }}">Seguro de {{ pr.nombre|lower }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
       </div>
       <div class="p-form">

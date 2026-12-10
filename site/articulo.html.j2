@@ -45,8 +45,9 @@
         <h2>{{ cta.titulo }}</h2>
         <p>{{ cta.texto }}</p>
         <div class="actions">
-          <a class="btn btn-primary" href="{{ cta.url }}">{{ cta.boton }} <span class="arr">&rarr;</span></a>
-          <a class="btn btn-light" href="tel:{{ brand.empresa.telefono_e164 }}">Llamar {{ brand.empresa.telefono }}</a>
+          <a class="btn btn-primary"{% if cta.portal %} data-portal="{{ cta.portal }}"{% endif %} href="{{ cta.url }}">{{ cta.boton }} <span class="arr">&rarr;</span></a>
+          {% if cta.llamar %}<a class="btn btn-light" href="{{ cta.llamar }}">Que me llaméis</a>
+          {% else %}<a class="btn btn-light" href="tel:{{ brand.empresa.telefono_e164 }}">Llamar {{ brand.empresa.telefono }}</a>{% endif %}
         </div>
       </aside>
 
