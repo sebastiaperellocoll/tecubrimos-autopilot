@@ -67,7 +67,7 @@ formulario:
 
 # SEO: códigos de verificación (solo el valor de content="…" de la etiqueta que te dan).
 seo:
-  google_site_verification: ""   # Google Search Console → Prefijo de URL → Etiqueta HTML
+  google_site_verification: ""   # opcional: la web ya está verificada por DNS (10/12/2026)
   bing_site_verification: ""     # Bing Webmaster Tools (o impórtalo desde Search Console)
 
 utm:

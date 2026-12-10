@@ -177,7 +177,7 @@ Cada página tiene arriba el botón **«Calcula tu precio online»**, que lleva 
 
 **Plan SEO:** `content/seo/plan.md` dice qué búsqueda trabaja cada página, los temas pendientes por prioridad y la temporada de cada mes. La tarea mensual de artículos lo sigue.
 
-**Google Search Console:** pon el código de la etiqueta HTML en `seo.google_site_verification` y la portada la incluirá; después envía `tecubrimos.com/sitemap.xml`.
+**Google Search Console:** tecubrimos.com está verificada por DNS desde el 10/12/2026 (el registro de Google está en el DNS del dominio en IONOS: no lo borres) y el sitemap ya está enviado. `seo.google_site_verification` solo hace falta si quieres añadir la etiqueta HTML como método de reserva. En Bing Webmaster Tools, la web se puede importar desde Search Console.
 
 ---
 
@@ -206,7 +206,7 @@ Texto en Markdown: ## subtítulos, listas, tablas, **negritas** y [enlaces](/not
 - **Programar:** pon una fecha futura. La web se regenera **cada mañana** (flujo «Web y piezas») y el artículo aparece solo ese día, con su imagen para compartir, en el sitemap y en el RSS.
 - **Comprobaciones automáticas:** si falta una fuente, la descripción no tiene la longitud correcta, el texto tiene menos de 250 palabras o un enlace interno apunta a un artículo que no existe o que se publica más tarde, «Validar contenidos» falla y la web no se toca.
 - **Cada artículo lleva** un recuadro con botón al portal del producto (con UTM `utm_source=tecubrimos`, `utm_medium=web`, `utm_content=noticia-…`; la portada usa `utm_content=landing`), el teléfono, sus fuentes y el aviso legal.
-- **Google:** el mapa del sitio está en `tecubrimos.com/sitemap.xml`. Darlo de alta en Google Search Console acelera que Google encuentre los artículos nuevos.
+- **Google:** el mapa del sitio está en `tecubrimos.com/sitemap.xml` y ya está enviado en Google Search Console; Google lo vuelve a leer por su cuenta, así que los artículos nuevos no necesitan ningún paso.
 
 ---
 
