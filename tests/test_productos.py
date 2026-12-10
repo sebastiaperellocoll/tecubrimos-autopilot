@@ -5,8 +5,8 @@ from datetime import date
 import pytest
 
 from tecubrimos.articles import load_articles
-from tecubrimos.build import articles_dir, build_site, form_settings, productos_dir
-from tecubrimos.productos import load_producto, load_productos, validate_productos
+from tecubrimos.build import articles_dir, build_site, form_settings, paginas_dir, productos_dir
+from tecubrimos.productos import load_paginas, load_producto, load_productos, validate_paginas, validate_productos
 
 HOY = date(2026, 12, 10)
 CUERPO = " ".join(["palabra"] * 420)
@@ -26,8 +26,13 @@ def _escribe(folder, nombre="seguro-de-salud.md", *, producto="salud", descripci
 
 def test_real_product_pages_are_valid(settings):
     productos = load_productos(productos_dir(settings))
-    assert [p.producto for p in productos] == ["salud", "vida", "decesos"]
-    assert validate_productos(productos, load_articles(articles_dir(settings)), HOY) == []
+    assert [p.slug for p in productos if p.principal] == ["seguro-de-salud", "seguro-de-vida", "seguro-de-decesos"]
+    assert {p.slug for p in productos if not p.principal} >= {
+        "seguro-de-salud-autonomos", "seguro-de-salud-empresas", "seguro-de-vida-hipoteca"}
+    otras = {pg.slug for pg in load_paginas(paginas_dir(settings))}
+    assert validate_productos(productos, load_articles(articles_dir(settings)), HOY, otras_paginas=otras) == []
+    validos = {p.slug for p in productos} | otras | {"noticias", "presupuesto"}
+    assert validate_paginas(load_paginas(paginas_dir(settings)), validos) == []
 
 
 def test_slug_comes_from_filename(tmp_path):
@@ -69,6 +74,11 @@ def test_build_site_renders_product_pages_and_form(settings, tmp_path):
         page = (out / p.url_path / "index.html").read_text(encoding="utf-8")
         assert f'<link rel="canonical" href="https://media.example.org/{p.url_path}">' in page
         assert f"<h1>{p.h1}</h1>" in page
+        if p.principal:
+            for s in [s for s in productos if s.producto == p.producto and not s.principal]:
+                assert f'href="../{s.url_path}"' in page
+        else:
+            assert f'› {p.caso}</p>' in page
         assert 'id="pide-precio"' in page and f'<input type="hidden" name="producto" value="{p.producto}">' in page
         assert 'data-email="info@servibroker.es"' in page and 'name="privacidad"' in page
         assert f"utm_content=pagina-{p.slug}" in page and f'data-portal="{p.producto}"' in page
@@ -95,3 +105,25 @@ def test_search_console_code_goes_in_home(settings, tmp_path):
     build_site(settings, tmp_path / "dist", today=HOY)
     portada = (tmp_path / "dist" / "index.html").read_text(encoding="utf-8")
     assert '<meta name="google-site-verification" content="abc123">' in portada
+
+
+def test_case_pages_need_a_main_page_and_a_label(tmp_path, settings):
+    articulos = load_articles(articles_dir(settings))
+    _escribe(tmp_path, "seguro-de-salud-autonomos.md")
+    texto = (tmp_path / "seguro-de-salud-autonomos.md").read_text(encoding="utf-8")
+    (tmp_path / "seguro-de-salud-autonomos.md").write_text(texto.replace("producto: salud", "producto: salud\nprincipal: false"),
+                                                           encoding="utf-8")
+    errores = "\n".join(validate_productos(load_productos(tmp_path), articulos, HOY))
+    assert "necesita «caso»" in errores
+    assert "«salud» no tiene página principal" in errores
+
+
+def test_about_page_404_and_sitemap(settings, tmp_path):
+    out = tmp_path / "dist"
+    build_site(settings, out, today=HOY)
+    sobre = (out / "correduria-de-seguros-mallorca" / "index.html").read_text(encoding="utf-8")
+    assert "IBS050MA" in sobre and "google.com/maps/search/?api=1&amp;query=Servibroker+Llub" in sobre
+    assert '"@type": "AboutPage"' in sobre or '"AboutPage"' in sobre
+    assert "correduria-de-seguros-mallorca/" in (out / "sitemap.xml").read_text(encoding="utf-8")
+    error = (out / "404.html").read_text(encoding="utf-8")
+    assert '<meta name="robots" content="noindex">' in error and 'href="/seguro-de-salud/"' in error

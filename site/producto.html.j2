@@ -16,6 +16,7 @@
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{{ root }}assets/symbol.svg" type="image/svg+xml">
+{% include "_precarga.j2" %}
 <style>
 {% include "_estilos.j2" %}
 </style>
@@ -28,8 +29,10 @@
   <section class="p-hero {{ p.producto }}">
     <div class="wrap p-grid">
       <div class="p-intro">
-        <p class="crumbs"><a href="{{ root }}">Inicio</a> › Seguro de {{ p.nombre|lower }}</p>
-        <span class="kicker"><span class="dot"></span>Seguro de {{ p.nombre|lower }}</span>
+        {% if padre %}<p class="crumbs"><a href="{{ root }}">Inicio</a> › <a href="{{ root }}{{ padre.url_path }}">Seguro de {{ p.nombre|lower }}</a> › {{ p.caso }}</p>
+        <span class="kicker"><span class="dot"></span>Seguro de {{ p.nombre|lower }} · {{ p.caso|lower }}</span>
+        {% else %}<p class="crumbs"><a href="{{ root }}">Inicio</a> › Seguro de {{ p.nombre|lower }}</p>
+        <span class="kicker"><span class="dot"></span>Seguro de {{ p.nombre|lower }}</span>{% endif %}
         <h1>{{ p.h1 }}</h1>
         <p class="lead">{{ p.entradilla }}</p>
         <ul class="p-puntos">
@@ -60,6 +63,19 @@
       </div>
     </div>
   </article>
+
+  {% if subpaginas %}
+  <section class="casos" aria-labelledby="t-casos">
+    <div class="wrap">
+      <span class="kicker"><span class="dot"></span>Según tu caso</span>
+      <h2 class="sec-title" id="t-casos">Seguro de {{ p.nombre|lower }} a tu medida</h2>
+      <div class="casos-grid">
+        {% for s in subpaginas %}<a class="caso {{ s.producto }}" href="{{ root }}{{ s.url_path }}"><b>{{ s.caso }}</b><span>{{ s.descripcion }}</span></a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
 
   {% if guias %}
   <section class="news" aria-labelledby="t-guias">

@@ -10,7 +10,7 @@ import json
 import shutil
 from datetime import date
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import quote_plus, urlparse
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from xml.sax.saxutils import escape as xml_escape
@@ -19,7 +19,8 @@ from .articles import Article, load_articles, published, related, today_madrid, 
 from .config import Settings, load_yaml
 from .content import Post, load_posts, validate_posts
 from .links import portal_url
-from .productos import Producto, load_productos, validate_productos
+from .productos import (Producto, casos, load_paginas, load_productos, principales, validate_paginas,
+                        validate_productos)
 from .render import Renderer
 
 CTA_ARTICULO = {
@@ -64,9 +65,14 @@ def productos_dir(settings: Settings) -> Path:
     return settings.root / "content" / "productos"
 
 
+def paginas_dir(settings: Settings) -> Path:
+    return settings.root / "content" / "paginas"
+
+
 def load_site_productos(settings: Settings, articulos: list[Article], today) -> list[Producto]:
     productos = load_productos(productos_dir(settings))
-    errors = validate_productos(productos, articulos, today)
+    otras = {pg.slug for pg in load_paginas(paginas_dir(settings))}
+    errors = validate_productos(productos, articulos, today, otras_paginas=otras)
     if errors:
         raise ValueError("Hay errores en content/productos:\n  - " + "\n  - ".join(errors))
     return productos
@@ -111,6 +117,9 @@ def _organizacion(settings: Settings, base: str) -> dict:
     if m:
         org["address"] = {"@type": "PostalAddress", "streetAddress": m.group(1), "postalCode": m.group(2),
                           "addressLocality": m.group(3), "addressRegion": m.group(4), "addressCountry": "ES"}
+    if empresa.get("telefono_e164"):
+        org["contactPoint"] = {"@type": "ContactPoint", "telephone": empresa["telefono_e164"],
+                               "contactType": "customer service", "availableLanguage": ["es"]}
     usuario = settings.brand.get("marca", {}).get("instagram_usuario")
     if usuario:
         org["sameAs"] = [f"https://www.instagram.com/{usuario}/"]
@@ -134,9 +143,10 @@ def build_site(settings: Settings, out: Path, today=None) -> Path:
     productos = load_site_productos(settings, todos, today)
     org = _organizacion(settings, base)
     common = {"brand": brand, "links": links, "base_url": base, "now_year": today.year,
-              "productos_nav": productos, "form": form_settings(brand), "seo": brand.get("seo") or {},
+              "productos_nav": principales(productos), "paginas_pie": productos,
+              "form": form_settings(brand), "seo": brand.get("seo") or {},
               "aseguradoras": _lista(brand.get("empresa", {}).get("aseguradoras") or [])}
-    por_producto = {pr.producto: pr for pr in productos}
+    por_producto = {pr.producto: pr for pr in principales(productos)}
 
     html = env.get_template("index.html.j2").render(
         **common, root="", seccion="inicio", ultimas=articulos[:3],
@@ -181,18 +191,24 @@ def build_site(settings: Settings, out: Path, today=None) -> Path:
     plantilla = env.get_template("producto.html.j2")
     for pr in productos:
         url = f"{base}/{pr.url_path}"
-        servicio = {"@type": "Service", "@id": f"{url}#servicio", "name": f"Seguro de {pr.nombre.lower()}",
+        padre = None if pr.principal else por_producto.get(pr.producto)
+        nombre = f"Seguro de {pr.nombre.lower()}" + ("" if pr.principal else f" {pr.caso.lower()}")
+        servicio = {"@type": "Service", "@id": f"{url}#servicio", "name": nombre,
                     "serviceType": f"Seguro de {pr.nombre.lower()}", "description": pr.descripcion, "url": url,
                     "provider": {"@id": org["@id"]}, "areaServed": {"@type": "Country", "name": "España"}}
         faq = {"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q["pregunta"], "acceptedAnswer": {"@type": "Answer", "text": q["respuesta"]}}
             for q in pr.faq]}
-        schema = {"@context": "https://schema.org", "@graph": [
-            servicio, faq, org, _migas(base, ("Inicio", f"{base}/"), (f"Seguro de {pr.nombre.lower()}", url))]}
+        migas = [("Inicio", f"{base}/")]
+        if padre:
+            migas.append((f"Seguro de {pr.nombre.lower()}", f"{base}/{padre.url_path}"))
+        migas.append((nombre if pr.principal else pr.caso, url))
+        schema = {"@context": "https://schema.org", "@graph": [servicio, faq, org, _migas(base, *migas)]}
         guias = [a for a in articulos if a.categoria == pr.producto][:3]
         calculadora = _calculadora(brand, pr.producto, f"pagina-{pr.slug}")
         page = plantilla.render(**common, root="../", seccion=pr.producto, p=pr, url=url, schema=schema,
-                                guias=guias, producto=pr.producto, calculadora=calculadora,
+                                guias=guias, producto=pr.producto, calculadora=calculadora, padre=padre,
+                                subpaginas=casos(productos, pr.producto) if pr.principal else [],
                                 titulo_form="¿Prefieres que <em>te llamemos</em>?",
                                 lead_form="Déjanos tus datos y te llamamos con precios de varias aseguradoras. "
                                           "Es gratis y sin compromiso.",
@@ -207,7 +223,33 @@ def build_site(settings: Settings, out: Path, today=None) -> Path:
         calculadoras={pr.producto: _calculadora(brand, pr.producto, "presupuesto") for pr in productos},
         producto="", sticky_href="#precio"), encoding="utf-8")
 
-    _write_sitemap(out, base, articulos, today, productos)
+    # Páginas institucionales (quiénes somos y oficinas)
+    paginas = load_paginas(paginas_dir(settings))
+    validos = {pr.slug for pr in productos} | {pg.slug for pg in paginas} | {"noticias", "presupuesto"}
+    errores = validate_paginas(paginas, validos)
+    if errores:
+        raise ValueError("Hay errores en content/paginas:\n  - " + "\n  - ".join(errores))
+    oficinas = [{"nombre": nombre, "mapa": "https://www.google.com/maps/search/?api=1&query="
+                 + quote_plus(f"Servibroker {nombre}, Mallorca")}
+                for nombre in brand.get("empresa", {}).get("oficinas") or []]
+    for pg in paginas:
+        url = f"{base}/{pg.url_path}"
+        schema = {"@context": "https://schema.org", "@graph": [
+            {"@type": "AboutPage", "name": pg.titulo, "url": url, "about": {"@id": org["@id"]}, "inLanguage": "es-ES"},
+            org, _migas(base, ("Inicio", f"{base}/"), (pg.titulo, url))]
+            + ([{"@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q["pregunta"], "acceptedAnswer": {"@type": "Answer", "text": q["respuesta"]}}
+                for q in pg.faq]}] if pg.faq else [])}
+        (out / pg.slug).mkdir(parents=True, exist_ok=True)
+        (out / pg.slug / "index.html").write_text(env.get_template("pagina.html.j2").render(
+            **common, root="../", seccion="quienes", pg=pg, url=url, schema=schema, oficinas=oficinas,
+            producto="", sticky_href="../presupuesto/"), encoding="utf-8")
+
+    # Página de error 404 (GitHub Pages la sirve para cualquier dirección que no exista)
+    (out / "404.html").write_text(env.get_template("404.html.j2").render(**common, root="/", seccion="404"),
+                                  encoding="utf-8")
+
+    _write_sitemap(out, base, articulos, today, productos, paginas)
     _write_feed(news_dir, base, articulos)
 
     assets = out / "assets"
@@ -237,10 +279,12 @@ def build_site(settings: Settings, out: Path, today=None) -> Path:
     return out / "index.html"
 
 
-def _write_sitemap(out: Path, base: str, articulos: list[Article], today, productos: list[Producto] = ()) -> None:
+def _write_sitemap(out: Path, base: str, articulos: list[Article], today, productos: list[Producto] = (),
+                   paginas=()) -> None:
     ultima = max([a.modificado for a in articulos], default=today)
     urls = [(f"{base}/", ultima)]
     urls += [(f"{base}/{p.url_path}", p.actualizado) for p in productos]
+    urls += [(f"{base}/{p.url_path}", p.actualizado) for p in paginas]
     urls += [(f"{base}/noticias/", ultima)]
     urls += [(f"{base}/{a.url_path}", a.modificado) for a in articulos]
     body = "".join(f"  <url><loc>{xml_escape(u)}</loc><lastmod>{d.isoformat()}</lastmod></url>\n" for u, d in urls)

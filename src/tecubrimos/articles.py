@@ -14,6 +14,9 @@ Cada artículo es un archivo Markdown con una cabecera YAML entre líneas «---�
     ---
     Texto del artículo en Markdown (## subtítulos, listas, tablas…).
 
+Para elegir temas, sigue content/seo/plan.md: qué búsqueda trabaja cada página (para no competir
+con ellas), los temas pendientes por prioridad, la temporada de cada mes y las reglas de escritura.
+
 El nombre del archivo da la dirección: «2026-12-10-seguro-vida-hipoteca.md» se publica en
 /noticias/seguro-vida-hipoteca/. Los artículos con fecha futura se quedan esperando: la web se
 regenera cada mañana y los publica el día que toca.

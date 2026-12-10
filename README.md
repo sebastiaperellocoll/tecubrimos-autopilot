@@ -173,6 +173,10 @@ Cada página tiene arriba el botón **«Calcula tu precio online»**, que lleva 
 | Sin `endpoint`, con `empresa.whatsapp_e164` (como está ahora: 971 88 11 59) | Se abre WhatsApp con los datos escritos, dirigido a ese número; también puede elegir enviarlo por email. |
 | Sin `endpoint` ni WhatsApp | Se abre el correo del cliente con los datos escritos, dirigido a `formulario.email`. |
 
+**Páginas para casos concretos:** además de la principal de cada producto, hay páginas para búsquedas concretas (`/seguro-de-salud-autonomos/`, `/seguro-de-salud-empresas/`, `/seguro-de-vida-hipoteca/`). Son archivos de `content/productos/` con `principal: false` y `caso: "Para autónomos"`; la página principal las enlaza sola en «Según tu caso». La página de la correduría y sus oficinas está en `content/paginas/`.
+
+**Plan SEO:** `content/seo/plan.md` dice qué búsqueda trabaja cada página, los temas pendientes por prioridad y la temporada de cada mes. La tarea mensual de artículos lo sigue.
+
 **Google Search Console:** pon el código de la etiqueta HTML en `seo.google_site_verification` y la portada la incluirá; después envía `tecubrimos.com/sitemap.xml`.
 
 ---

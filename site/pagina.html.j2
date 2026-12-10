@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ pg.titulo }} | Te Cubrimos</title>
+<meta name="description" content="{{ pg.descripcion }}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="{{ url }}">
+<meta name="theme-color" content="#1C2431">
+<meta property="og:title" content="{{ pg.titulo }}">
+<meta property="og:description" content="{{ pg.descripcion }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ url }}">
+<meta property="og:image" content="{{ base_url }}/assets/og.jpg">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="{{ root }}assets/symbol.svg" type="image/svg+xml">
+{% include "_precarga.j2" %}
+<style>
+{% include "_estilos.j2" %}
+</style>
+<script type="application/ld+json">{{ schema|tojson }}</script>
+</head>
+<body>
+{% include "_cabecera.j2" %}
+
+<main>
+  <section class="p-hero">
+    <div class="wrap p-grid">
+      <div class="p-intro">
+        <p class="crumbs"><a href="{{ root }}">Inicio</a> › Quiénes somos</p>
+        <span class="kicker"><span class="dot"></span>Quiénes somos</span>
+        <h1>{{ pg.h1 }}</h1>
+        <p class="lead">{{ pg.entradilla }}</p>
+        <div class="actions p-actions">
+          <a class="btn btn-primary" href="tel:{{ brand.empresa.telefono_e164 }}">Llamar {{ brand.empresa.telefono }}</a>
+          {% if form.whatsapp %}<a class="btn btn-ghost" href="https://wa.me/{{ form.whatsapp }}?text={{ 'Hola, quiero información sobre seguros.'|urlencode }}">Escríbenos por WhatsApp</a>{% endif %}
+        </div>
+        <h2 class="p-oficinas-t">Nuestras oficinas en Mallorca</h2>
+        <ul class="p-oficinas">
+          {% for o in oficinas %}<li><b>{{ o.nombre }}</b> <a href="{{ o.mapa }}" rel="noopener" target="_blank">Ver en el mapa</a></li>
+          {% endfor %}
+        </ul>
+        {% if aseguradoras %}<p class="p-aseguradoras">Trabajamos con aseguradoras como {{ aseguradoras }}.</p>{% endif %}
+      </div>
+      <div class="p-form">
+        {% include "_formulario.j2" %}
+      </div>
+    </div>
+  </section>
+
+  <article class="article p-body">
+    <div class="wrap">
+      <div class="prose">
+        {{ pg.html|safe }}
+      </div>
+    </div>
+  </article>
+
+  {% if pg.faq %}
+  <section class="faq" aria-labelledby="t-faq">
+    <div class="wrap">
+      <span class="kicker"><span class="dot"></span>Preguntas frecuentes</span>
+      <h2 class="sec-title" id="t-faq">Lo que más nos preguntáis</h2>
+      {% for q in pg.faq %}
+      <details>
+        <summary>{{ q.pregunta }}</summary>
+        <div class="answer">{{ q.respuesta }}</div>
+      </details>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</main>
+
+{% include "_pie.j2" %}
+<script src="{{ root }}assets/formulario.js" defer></script>
+</body>
+</html>

@@ -5,6 +5,9 @@ Cada archivo es Markdown con una cabecera YAML entre líneas «---»:
 
     ---
     producto: salud                     # salud | vida | decesos
+    principal: true                     # la página principal del producto (una por producto);
+                                        # false = página para un caso concreto (autónomos, hipoteca…)
+    caso: "Para autónomos"              # solo en las de caso concreto: nombre corto para enlaces y migas
     titulo: "Texto de la pestaña y de Google (se añade « | Te Cubrimos»)"
     h1: "Título visible de la página"
     descripcion: "Entre 70 y 170 caracteres: lo que enseña Google bajo el título."
@@ -53,6 +56,8 @@ class Producto:
     faq: list[dict] = field(default_factory=list)
     fuentes: list[dict] = field(default_factory=list)
     actualizado: date | None = None
+    principal: bool = True
+    caso: str = ""
     archivo: Path | None = None
 
     @property
@@ -86,6 +91,8 @@ def load_producto(path: Path) -> Producto:
         faq=list(meta.get("faq") or []),
         fuentes=list(meta.get("fuentes") or []),
         actualizado=_as_date(meta.get("actualizado")),
+        principal=bool(meta.get("principal", True)),
+        caso=str(meta.get("caso") or "").strip(),
         archivo=path,
     )
 
@@ -95,23 +102,35 @@ def load_productos(folder: Path) -> list[Producto]:
         return []
     orden = list(PRODUCTOS)
     items = [load_producto(p) for p in sorted(folder.glob("*.md"))]
-    return sorted(items, key=lambda p: orden.index(p.producto) if p.producto in orden else 99)
+    return sorted(items, key=lambda p: (orden.index(p.producto) if p.producto in orden else 99, not p.principal, p.slug))
 
 
-def validate_productos(productos: list[Producto], articulos: list[Article], today: date) -> list[str]:
+def principales(productos: list[Producto]) -> list[Producto]:
+    return [p for p in productos if p.principal]
+
+
+def casos(productos: list[Producto], producto: str) -> list[Producto]:
+    return [p for p in productos if p.producto == producto and not p.principal]
+
+
+def validate_productos(productos: list[Producto], articulos: list[Article], today: date,
+                       otras_paginas: set[str] | None = None) -> list[str]:
     """Errores que impedirían publicar las páginas de producto tal como están hoy."""
     errors: list[str] = []
     publicados = {a.slug for a in published(articulos, today)}
     existentes = {a.slug for a in articulos}
-    paginas = {p.slug for p in productos} | {"noticias", "presupuesto"}
+    paginas = {p.slug for p in productos} | {"noticias", "presupuesto"} | set(otras_paginas or ())
     vistos: set[str] = set()
     for p in productos:
         name = p.archivo.name if p.archivo else p.slug
         if p.producto not in PRODUCTOS:
             errors.append(f"{name}: producto «{p.producto}» desconocido ({', '.join(PRODUCTOS)})")
-        elif p.producto in vistos:
-            errors.append(f"{name}: ya hay otra página para «{p.producto}»")
-        vistos.add(p.producto)
+        elif p.principal and p.producto in vistos:
+            errors.append(f"{name}: ya hay otra página principal para «{p.producto}» (las demás llevan principal: false)")
+        if p.principal:
+            vistos.add(p.producto)
+        elif not p.caso:
+            errors.append(f"{name}: una página de caso concreto necesita «caso» (por ejemplo «Para autónomos»)")
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", p.slug):
             errors.append(f"{name}: el nombre del archivo solo puede llevar minúsculas, números y guiones")
         if not p.titulo or len(p.titulo) > 70:
@@ -146,4 +165,65 @@ def validate_productos(productos: list[Producto], articulos: list[Article], toda
         for destino in _ENLACE_PAGINA.findall(p.cuerpo):
             if destino != "noticias" and destino not in paginas:
                 errors.append(f"{name}: enlaza a /{destino}/, que no existe")
+    for producto in {p.producto for p in productos if p.producto in PRODUCTOS} - vistos:
+        errors.append(f"«{producto}» no tiene página principal (principal: true)")
+    return errors
+
+
+@dataclass
+class Pagina:
+    """Página institucional (por ejemplo, /correduria-de-seguros-mallorca/): content/paginas/*.md."""
+    slug: str
+    titulo: str
+    h1: str
+    descripcion: str
+    entradilla: str
+    cuerpo: str
+    faq: list[dict] = field(default_factory=list)
+    actualizado: date | None = None
+    archivo: Path | None = None
+
+    @property
+    def url_path(self) -> str:
+        return f"{self.slug}/"
+
+    @property
+    def html(self) -> str:
+        return markdown.markdown(self.cuerpo, extensions=["tables", "sane_lists"], output_format="html")
+
+
+def load_paginas(folder: Path) -> list[Pagina]:
+    paginas = []
+    for path in sorted(folder.glob("*.md")) if folder.exists() else []:
+        m = _FRONT.match(path.read_text(encoding="utf-8"))
+        if not m:
+            raise ValueError(f"{path.name}: falta la cabecera entre líneas «---»")
+        meta = yaml.safe_load(m.group(1)) or {}
+        paginas.append(Pagina(
+            slug=path.stem, titulo=str(meta.get("titulo", "")).strip(), h1=str(meta.get("h1", "")).strip(),
+            descripcion=" ".join(str(meta.get("descripcion", "")).split()),
+            entradilla=" ".join(str(meta.get("entradilla", "")).split()),
+            cuerpo=m.group(2).strip() + "\n", faq=list(meta.get("faq") or []),
+            actualizado=_as_date(meta.get("actualizado")), archivo=path))
+    return paginas
+
+
+def validate_paginas(paginas: list[Pagina], slugs_validos: set[str]) -> list[str]:
+    errors: list[str] = []
+    for p in paginas:
+        name = p.archivo.name if p.archivo else p.slug
+        if not p.titulo or len(p.titulo) > 70:
+            errors.append(f"{name}: el título debe tener entre 1 y 70 caracteres (tiene {len(p.titulo)})")
+        if not p.h1 or not p.entradilla or p.actualizado is None:
+            errors.append(f"{name}: faltan h1, entradilla o la fecha «actualizado»")
+        if not 70 <= len(p.descripcion) <= 170:
+            errors.append(f"{name}: la descripción tiene {len(p.descripcion)} caracteres (entre 70 y 170)")
+        if len(re.findall(r"\w+", p.cuerpo)) < 250:
+            errors.append(f"{name}: el texto es demasiado corto (mínimo 250 palabras)")
+        for destino in _ENLACE_PAGINA.findall(p.cuerpo):
+            if destino not in slugs_validos:
+                errors.append(f"{name}: enlaza a /{destino}/, que no existe o aún no se ha publicado")
+        for q in p.faq:
+            if not isinstance(q, dict) or not q.get("pregunta") or not q.get("respuesta"):
+                errors.append(f"{name}: cada pregunta frecuente necesita «pregunta» y «respuesta»")
     return errors

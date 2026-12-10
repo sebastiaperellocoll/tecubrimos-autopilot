@@ -7,8 +7,9 @@
       <p>Servicio de atención al cliente: {{ brand.empresa.servicio_atencion_cliente }}.</p>
       <p>La información de esta página es orientativa y no constituye una oferta vinculante. Coberturas, carencias y precios dependen de cada aseguradora y de la póliza contratada.</p>
       <nav aria-label="Información legal">
-        {% for pr in productos_nav %}<a href="{{ root }}{{ pr.url_path }}">Seguro de {{ pr.nombre|lower }}</a>
+        {% for pr in paginas_pie %}<a href="{{ root }}{{ pr.url_path }}">{% if pr.principal %}Seguro de {{ pr.nombre|lower }}{% else %}{{ pr.nombre }} {{ pr.caso|lower }}{% endif %}</a>
         {% endfor %}<a href="{{ root }}presupuesto/">Pide tu precio</a>
+        <a href="{{ root }}correduria-de-seguros-mallorca/">Quiénes somos</a>
         <a href="{{ root }}noticias/">Noticias y guías</a>
         <a href="{{ brand.empresa.aviso_legal_url }}">Aviso legal</a>
         <a href="{{ brand.empresa.privacidad_url }}">Privacidad</a>

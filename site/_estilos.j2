@@ -267,3 +267,20 @@ footer img { height: 30px; width: auto; margin-bottom: 14px; }
 .sticky-cta .btn-wa, .sticky-cta .btn-dark { flex: 0 0 auto; }
 @media (max-width: 400px) { .sticky-cta { left: 8px; right: 8px; gap: 6px; } .sticky-cta .btn { padding: 10px 11px; font-size: 14.5px; min-height: 50px; } }
 @media (max-width: 339px) { .sticky-cta .btn-wa { display: none; } }
+
+/* Según tu caso y oficinas */
+.casos { padding: 40px 0 8px; }
+.casos-grid { display: grid; gap: 14px; margin-top: 22px; }
+@media (min-width: 760px) { .casos-grid { grid-template-columns: repeat(2, 1fr); } }
+.caso { display: grid; gap: 6px; padding: 20px 22px; border-radius: 20px; background: #fff; border: 1px solid rgba(28,36,49,.08); text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
+.caso:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(28,36,49,.10); }
+.caso b { font-family: var(--serif); font-size: 22px; font-weight: 600; font-variation-settings: "SOFT" 100, "opsz" 144; }
+.caso b::after { content: " →"; color: var(--ember-deep); }
+.caso span { color: var(--ink-2); font-size: 15px; }
+.caso.salud { background: linear-gradient(180deg, var(--salud-soft), #fff 70%); }
+.caso.vida { background: linear-gradient(180deg, var(--vida-soft), #fff 70%); }
+.caso.decesos { background: linear-gradient(180deg, var(--decesos-soft), #fff 70%); }
+.p-oficinas-t { font-family: var(--serif); font-weight: 600; font-size: 24px; margin: 26px 0 10px; font-variation-settings: "SOFT" 100, "opsz" 144; }
+.p-oficinas { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.p-oficinas li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; background: rgba(255,255,255,.7); border-radius: 14px; }
+.p-oficinas a, .p-aseguradoras a { color: var(--ember-deep); font-weight: 600; }

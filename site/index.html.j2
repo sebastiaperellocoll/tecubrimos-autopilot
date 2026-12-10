@@ -18,6 +18,7 @@
 <link rel="canonical" href="{{ base_url }}/">
 <link rel="alternate" type="application/rss+xml" title="Noticias de Te Cubrimos" href="{{ base_url }}/noticias/feed.xml">
 <link rel="icon" href="assets/symbol.svg" type="image/svg+xml">
+{% include "_precarga.j2" %}
 <style>
 {% include "_estilos.j2" %}
 </style>
@@ -102,7 +103,7 @@
         <div class="why-item"><b>Cuando hace falta</b><span>Te ayudamos con autorizaciones, siniestros y trámites, no solo al contratar.</span></div>
         <div class="why-item"><b>Desde {{ brand.empresa.desde }}</b><span>Empresa familiar de Inca (Mallorca) que asesora a familias, autónomos y empresas.</span></div>
       </div>
-      {% if aseguradoras %}<p class="p-aseguradoras">Trabajamos con aseguradoras como {{ aseguradoras }}.</p>{% endif %}
+      {% if aseguradoras %}<p class="p-aseguradoras">Trabajamos con aseguradoras como {{ aseguradoras }}. <a href="correduria-de-seguros-mallorca/">Conoce la correduría y nuestras oficinas</a>.</p>{% endif %}
     </div>
   </section>
 
