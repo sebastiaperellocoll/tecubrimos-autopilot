@@ -115,7 +115,7 @@ def build_site(settings: Settings, out: Path, today=None) -> Path:
         titulo, texto, boton = CTA_ARTICULO[a.producto]
         cta = {"titulo": titulo, "texto": texto, "boton": boton,
                "url": portal_url(brand, a.producto, content=f"noticia-{a.slug}", medium="web",
-                                 source=urlparse(base).hostname or "web")}
+                                 source=brand.get("utm", {}).get("campaign_prefix", "web"))}
         schema = {"@context": "https://schema.org", "@graph": [
             {"@type": "NewsArticle" if a.tipo == "noticia" else "BlogPosting",
              "headline": a.titulo, "description": a.descripcion, "inLanguage": "es-ES",

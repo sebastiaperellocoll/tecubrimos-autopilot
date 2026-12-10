@@ -181,7 +181,7 @@ Texto en Markdown: ## subtítulos, listas, tablas, **negritas** y [enlaces](/not
 
 - **Programar:** pon una fecha futura. La web se regenera **cada mañana** (flujo «Web y piezas») y el artículo aparece solo ese día, con su imagen para compartir, en el sitemap y en el RSS.
 - **Comprobaciones automáticas:** si falta una fuente, la descripción no tiene la longitud correcta, el texto tiene menos de 250 palabras o un enlace interno apunta a un artículo que no existe o que se publica más tarde, «Validar contenidos» falla y la web no se toca.
-- **Cada artículo lleva** un recuadro con botón al portal del producto (con UTM `utm_source=tecubrimos.com`, `utm_content=noticia-…`), el teléfono, sus fuentes y el aviso legal.
+- **Cada artículo lleva** un recuadro con botón al portal del producto (con UTM `utm_source=tecubrimos`, `utm_medium=web`, `utm_content=noticia-…`; la portada usa `utm_content=landing`), el teléfono, sus fuentes y el aviso legal.
 - **Google:** el mapa del sitio está en `tecubrimos.com/sitemap.xml`. Darlo de alta en Google Search Console acelera que Google encuentre los artículos nuevos.
 
 ---
