@@ -2,7 +2,7 @@
   <div class="wrap">
     <a class="brand" href="{{ root or './' }}" aria-label="Te Cubrimos, inicio">
       <img src="{{ root }}assets/logo.svg" alt="Te Cubrimos" width="321" height="56">
-      <small>una marca de<br>{{ brand.empresa.nombre_corto }}</small>
+      <small><span>una marca de</span> <span>{{ brand.empresa.nombre_corto }}</span></small>
     </a>
     <nav class="menu" aria-label="Principal">
       {% for pr in productos_nav %}<a class="menu-link menu-prod" href="{{ root }}{{ pr.url_path }}"{% if seccion == pr.producto %} aria-current="page"{% endif %}>{{ pr.nombre }}</a>
