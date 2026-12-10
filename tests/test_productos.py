@@ -127,3 +127,29 @@ def test_about_page_404_and_sitemap(settings, tmp_path):
     assert "correduria-de-seguros-mallorca/" in (out / "sitemap.xml").read_text(encoding="utf-8")
     error = (out / "404.html").read_text(encoding="utf-8")
     assert '<meta name="robots" content="noindex">' in error and 'href="/seguro-de-salud/"' in error
+
+
+def test_bases_del_sorteo_y_aviso_en_portada(settings, tmp_path):
+    from tecubrimos.build import avisos_portada, legal_dir
+    from tecubrimos.content import load_posts
+    from tecubrimos.productos import load_paginas
+
+    out = tmp_path / "dist"
+    build_site(settings, out, today=HOY)
+    bases = (out / "sorteo" / "index.html").read_text(encoding="utf-8")
+    assert '<meta name="robots" content="noindex, follow">' in bases
+    assert "B07775638" in bases and "libera a Instagram" in bases and "Easypromos" in bases
+    assert "/sorteo/" not in (out / "sitemap.xml").read_text(encoding="utf-8")
+    # mientras la pieza sea un borrador, la portada no anuncia el sorteo
+    assert 'class="aviso"' not in (out / "index.html").read_text(encoding="utf-8")
+
+    legales = load_paginas(legal_dir(settings))
+    posts = load_posts(settings.content_file)
+    for p in posts:
+        if p.id == "sorteo-navidad-smartbox":
+            p.borrador = False
+    avisos = avisos_portada(legales, posts, HOY)
+    assert avisos and avisos[0]["bases"] == "sorteo/" and avisos[0]["desde"].startswith("2026-12-14T13:30")
+    # pasado el último día, el aviso ya no se genera
+    from datetime import date
+    assert avisos_portada(legales, posts, date(2026, 12, 21)) == []

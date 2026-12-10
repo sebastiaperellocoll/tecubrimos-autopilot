@@ -62,6 +62,7 @@ class Post:
     hasta: str | None = None
     fuentes: list[str] = field(default_factory=list)
     raw: dict = field(default_factory=dict)
+    borrador: bool = False   # se valida y se renderiza, pero nunca se programa hasta quitarlo
 
     @property
     def is_vertical(self) -> bool:
@@ -140,6 +141,7 @@ def post_from_dict(raw: dict) -> Post:
         hasta=(str(raw["hasta"]) if raw.get("hasta") else None),
         fuentes=list(raw.get("fuentes") or []),
         raw=raw,
+        borrador=bool(raw.get("borrador")),
     )
 
 

@@ -30,7 +30,7 @@ def hashtags_for(post: Post, hashtag_sets: dict, limit: int = 8) -> list[str]:
 def cta_lines(post: Post, brand: dict) -> list[str]:
     producto = brand.get("productos", {}).get(post.producto, {})
     empresa = brand.get("empresa", {})
-    cta = producto.get("cta") or "Calcula tu precio"
+    cta = str(post.raw.get("cta") or "").strip() or producto.get("cta") or "Calcula tu precio"
     emoji = CTA_EMOJI.get(post.producto, "👉")
     lines = [f"{emoji} {cta}: enlace en la bio."]
     oficinas = empresa.get("pie_ubicacion") or " · ".join(empresa.get("oficinas", []))

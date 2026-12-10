@@ -69,7 +69,7 @@ def upcoming_slot(now: datetime, schedule: dict, within_minutes: int) -> Slot | 
 
 
 def eligible(post: Post, day: date, formats: tuple[str, ...] | None, done: set[str]) -> bool:
-    if post.id in done:
+    if post.id in done or post.borrador:
         return False
     if formats and post.formato not in formats:
         return False

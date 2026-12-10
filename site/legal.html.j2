@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ pg.titulo }} | Te Cubrimos</title>
+<meta name="description" content="{{ pg.descripcion }}">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{{ url }}">
+<meta name="theme-color" content="#1C2431">
+<meta property="og:title" content="{{ pg.titulo }}">
+<meta property="og:description" content="{{ pg.descripcion }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ url }}">
+<meta property="og:image" content="{{ base_url }}/assets/og.jpg">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="{{ root }}assets/symbol.svg" type="image/svg+xml">
+{% include "_precarga.j2" %}
+<style>
+{% include "_estilos.j2" %}
+</style>
+<script type="application/ld+json">{{ schema|tojson }}</script>
+</head>
+<body>
+{% include "_cabecera.j2" %}
+
+<main>
+  <article class="article legal">
+    <div class="wrap">
+      <header class="article-head">
+        <p class="crumbs"><a href="{{ root }}">Inicio</a> › {{ pg.meta.miga or pg.titulo }}</p>
+        <h1>{{ pg.h1 }}</h1>
+        <p class="lead">{{ pg.entradilla }}</p>
+      </header>
+      {% if pg.meta.aviso_enlace %}
+      <div class="actions">
+        <a class="btn btn-primary" href="{{ pg.meta.aviso_enlace }}" rel="noopener">{{ pg.meta.boton or "Ir a la publicación" }}</a>
+      </div>
+      {% endif %}
+      <div class="prose">
+        {{ pg.html|safe }}
+      </div>
+      {% if pg.actualizado %}<p class="note">Última actualización: {{ pg.actualizado.strftime("%d/%m/%Y") }}.</p>{% endif %}
+    </div>
+  </article>
+</main>
+
+{% include "_pie.j2" %}
+</body>
+</html>

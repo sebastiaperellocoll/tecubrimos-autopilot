@@ -182,6 +182,7 @@ class Pagina:
     faq: list[dict] = field(default_factory=list)
     actualizado: date | None = None
     archivo: Path | None = None
+    meta: dict = field(default_factory=dict)
 
     @property
     def url_path(self) -> str:
@@ -204,7 +205,7 @@ def load_paginas(folder: Path) -> list[Pagina]:
             descripcion=" ".join(str(meta.get("descripcion", "")).split()),
             entradilla=" ".join(str(meta.get("entradilla", "")).split()),
             cuerpo=m.group(2).strip() + "\n", faq=list(meta.get("faq") or []),
-            actualizado=_as_date(meta.get("actualizado")), archivo=path))
+            actualizado=_as_date(meta.get("actualizado")), archivo=path, meta=meta))
     return paginas
 
 

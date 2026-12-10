@@ -131,6 +131,33 @@ def _migas(base: str, *items: tuple[str, str]) -> dict:
         {"@type": "ListItem", "position": i + 1, "name": name, "item": url} for i, (name, url) in enumerate(items)]}
 
 
+def legal_dir(settings: Settings) -> Path:
+    return settings.root / "content" / "legal"
+
+
+def _iso(value) -> str:
+    return value.isoformat() if hasattr(value, "isoformat") else str(value or "")
+
+
+def avisos_portada(legales, posts: list[Post], today) -> list[dict]:
+    """Avisos de la portada (p. ej. un sorteo en marcha): solo si su pieza existe y ya no es un borrador.
+
+    El aviso se muestra en el navegador entre «aviso_desde» y «aviso_hasta» (hora con zona).
+    """
+    listas = {p.id for p in posts if not p.borrador}
+    avisos = []
+    for lg in legales:
+        m = lg.meta
+        if not m.get("aviso") or m.get("pieza") not in listas:
+            continue
+        hasta = _iso(m.get("aviso_hasta"))
+        if hasta and date.fromisoformat(hasta[:10]) < today:
+            continue
+        avisos.append({"texto": str(m["aviso"]).strip(), "bases": lg.url_path,
+                       "enlace": str(m.get("aviso_enlace") or ""), "desde": _iso(m.get("aviso_desde")), "hasta": hasta})
+    return avisos
+
+
 def build_site(settings: Settings, out: Path, today=None) -> Path:
     out.mkdir(parents=True, exist_ok=True)
     env = Environment(loader=FileSystemLoader(str(settings.site_dir)), autoescape=select_autoescape(["html", "j2"]))
@@ -147,9 +174,11 @@ def build_site(settings: Settings, out: Path, today=None) -> Path:
               "form": form_settings(brand), "seo": brand.get("seo") or {},
               "aseguradoras": _lista(brand.get("empresa", {}).get("aseguradoras") or [])}
     por_producto = {pr.producto: pr for pr in principales(productos)}
+    legales = load_paginas(legal_dir(settings))
+    avisos = avisos_portada(legales, load_posts(settings.content_file), today)
 
     html = env.get_template("index.html.j2").render(
-        **common, root="", seccion="inicio", ultimas=articulos[:3],
+        **common, root="", seccion="inicio", ultimas=articulos[:3], avisos=avisos,
         schema={"@context": "https://schema.org", "@graph": [org]})
     (out / "index.html").write_text(html, encoding="utf-8")
 
@@ -243,6 +272,20 @@ def build_site(settings: Settings, out: Path, today=None) -> Path:
         (out / pg.slug).mkdir(parents=True, exist_ok=True)
         (out / pg.slug / "index.html").write_text(env.get_template("pagina.html.j2").render(
             **common, root="../", seccion="quienes", pg=pg, url=url, schema=schema, oficinas=oficinas,
+            producto="", sticky_href="../presupuesto/"), encoding="utf-8")
+
+    # Páginas legales (bases de sorteos…): sin indexar y fuera del sitemap.
+    errores = validate_paginas(legales, validos | {lg.slug for lg in legales})
+    if errores:
+        raise ValueError("Hay errores en content/legal:\n  - " + "\n  - ".join(errores))
+    for lg in legales:
+        url = f"{base}/{lg.url_path}"
+        schema = {"@context": "https://schema.org", "@graph": [
+            {"@type": "WebPage", "name": lg.titulo, "url": url, "inLanguage": "es-ES", "publisher": {"@id": org["@id"]}},
+            org, _migas(base, ("Inicio", f"{base}/"), (lg.titulo, url))]}
+        (out / lg.slug).mkdir(parents=True, exist_ok=True)
+        (out / lg.slug / "index.html").write_text(env.get_template("legal.html.j2").render(
+            **common, root="../", seccion="legal", pg=lg, url=url, schema=schema,
             producto="", sticky_href="../presupuesto/"), encoding="utf-8")
 
     # Página de error 404 (GitHub Pages la sirve para cualquier dirección que no exista)

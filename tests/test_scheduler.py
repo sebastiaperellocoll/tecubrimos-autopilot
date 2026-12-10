@@ -63,4 +63,17 @@ def test_calendar_places_everything_once(settings):
     posts = load_posts(settings.content_file)
     cal = project_calendar(posts, set(), date(2026, 12, 14), settings.schedule, days=200)
     ids = [p.id for _, p in cal]
-    assert len(ids) == len(set(ids)) == len(posts)
+    # todas salen una sola vez, menos los borradores, que no se programan
+    assert len(ids) == len(set(ids)) == len([p for p in posts if not p.borrador])
+
+
+def test_borradores_nunca_se_programan(settings):
+    from tecubrimos.content import load_posts
+
+    posts = load_posts(settings.content_file)
+    sorteo = next(p for p in posts if p.id == "sorteo-navidad-smartbox")
+    assert sorteo.borrador
+    # el día de su ventana, la franja se la lleva otra pieza
+    assert next_post(posts, set(), date(2026, 12, 14), ("imagen", "carrusel")).id != sorteo.id
+    sorteo.borrador = False
+    assert next_post(posts, set(), date(2026, 12, 14), ("imagen", "carrusel")).id == sorteo.id

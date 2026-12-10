@@ -26,6 +26,12 @@
 </head>
 <body>
 {% include "_cabecera.j2" %}
+{% for av in avisos or [] %}
+<div class="aviso" data-desde="{{ av.desde }}" data-hasta="{{ av.hasta }}" hidden>
+  <div class="wrap">{{ av.texto }} {% if av.enlace %}<a href="{{ av.enlace }}" rel="noopener">Participa</a> · {% endif %}<a href="{{ av.bases }}">Bases</a></div>
+</div>
+{% endfor %}
+{% if avisos %}<script>document.querySelectorAll('.aviso[data-desde]').forEach(function(e){var n=Date.now(),d=Date.parse(e.dataset.desde),h=Date.parse(e.dataset.hasta);if((isNaN(d)||n>=d)&&(isNaN(h)||n<=h))e.hidden=false;});</script>{% endif %}
 
 <main id="inicio">
   <section class="hero">

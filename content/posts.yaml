@@ -8,6 +8,57 @@
 # ─────────────────────────────────────────────────────────────────────────────
 publicaciones:
 
+# ═══════════════════════ SORTEO DE NAVIDAD (borrador hasta que Sebas lo confirme) ═══════════════════════
+
+- id: sorteo-navidad-smartbox
+  titulo: "Sorteo de Navidad: una Smartbox para dos"
+  producto: marca
+  formato: carrusel
+  borrador: true          # quítalo para programarla: sale en la primera franja del 14-12-2026
+  desde: "2026-12-14"
+  hasta: "2026-12-14"
+  hashtags: sorteo
+  cta: "Bases y más información"
+  diapositivas:
+    - plantilla: portada
+      fondo: oscuro
+      etiqueta: Sorteo de Navidad
+      titulo: Te regalamos *una Smartbox para dos*.
+      subtitulo: Una experiencia para disfrutar en buena compañía.
+    - plantilla: lista
+      titulo: Para participar
+      puntos:
+        - Sigue a @tecubrimosseguros
+        - Dale a «me gusta» a esta publicación
+        - Menciona a un amigo en los comentarios
+        - Un amigo distinto en cada comentario es una papeleta más (hasta 5)
+    - plantilla: dato
+      etiqueta: Último día
+      cifra: "20"
+      unidad: de diciembre
+      texto: Puedes participar hasta las 23:59. El lunes 21 sorteamos al ganador y lo anunciamos en historias.
+    - plantilla: cta
+      titulo: ¡Mucha *suerte*!
+      texto: "Sorteo gratuito para mayores de 18 años residentes en España. Bases: tecubrimos.com/sorteo"
+      boton: Participa en los comentarios
+      pista: No hace falta contratar nada
+      contacto: false
+  texto:
+    gancho: "🎁 SORTEO DE NAVIDAD: te regalamos una Smartbox para dos"
+    cuerpo: |
+      Este año queremos darte las gracias con un regalo para disfrutar en buena compañía: una Smartbox «Día de spa y masaje para 2», con acceso a spa y masaje para dos personas en centros de toda España.
+
+      Para participar:
+      1️⃣ Sigue a @tecubrimosseguros
+      2️⃣ Dale a «me gusta» a esta publicación
+      3️⃣ Menciona a un amigo en los comentarios. Cada comentario con un amigo distinto es una participación más (hasta 5).
+
+      📅 Tienes hasta el domingo 20 de diciembre a las 23:59. El lunes 21 sortearemos al ganador y lo anunciaremos en nuestras historias.
+
+      Sorteo gratuito para mayores de 18 años residentes en España: no hace falta comprar ni contratar nada. Bases legales: tecubrimos.com/sorteo
+
+      Este sorteo no está patrocinado, avalado ni administrado por Instagram, ni asociado a Instagram. Al participar, liberas a Instagram de toda responsabilidad.
+
 # ═══════════════════════ TEMPORADA (esperan a su ventana) ═══════════════════════
 
 - id: navidad-tranquilidad
