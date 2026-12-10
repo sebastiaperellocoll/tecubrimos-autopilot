@@ -22,7 +22,7 @@ from .captions import build_caption, caption_problems
 from .config import load_settings, load_yaml
 from .content import load_posts, validate_posts
 from .links import bio_link, portal_url
-from .publisher import preflight, publish_due, publish_now
+from .publisher import preflight, publish_due, publish_now, wait_for_slot
 from .scheduler import tz
 from .state import State
 
@@ -156,6 +156,21 @@ def cmd_publish_due(args) -> int:
     s = _settings(args)
     now = datetime.fromisoformat(args.now).replace(tzinfo=tz(s.schedule)) if args.now else None
     return _print_outcome(publish_due(s, now=now, dry_run=args.dry_run))
+
+
+def cmd_esperar_franja(args) -> int:
+    import time
+
+    s = _settings(args)
+    res = wait_for_slot(s, max_minutes=args.max_minutos)
+    if res is None:
+        print("No hay ninguna franja pendiente que empiece pronto: no hace falta esperar.")
+        return 0
+    seconds, slot = res
+    print(f"La franja {slot.key} empieza dentro de {seconds / 60:.0f} minutos: espero para publicar a su hora.",
+          flush=True)
+    time.sleep(max(0.0, seconds) + 5)
+    return 0
 
 
 def cmd_publish(args) -> int:
@@ -305,6 +320,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--now", help="simular otra hora: AAAA-MM-DDTHH:MM (hora de Mallorca)")
     p.set_defaults(func=cmd_publish_due)
+
+    p = sub.add_parser("esperar-franja", help="si la próxima franja empieza pronto, espera a su hora exacta")
+    p.add_argument("--max-minutos", type=int, default=140)
+    p.set_defaults(func=cmd_esperar_franja)
 
     p = sub.add_parser("publish", help="publica una pieza concreta ahora")
     p.add_argument("post_id")

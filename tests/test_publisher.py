@@ -81,3 +81,20 @@ def test_dry_run_does_not_touch_state(settings):
     out = publish_now(settings, "espera-124-dias", dry_run=True)
     assert out.status == "dry-run" and "124 días" in out.message
     assert not settings.state_file.exists()
+
+
+def test_wait_for_slot_only_before_an_uncovered_slot(settings):
+    from tecubrimos.publisher import wait_for_slot
+
+    now = datetime(2026, 12, 10, 18, 45, tzinfo=MAD)
+    seconds, slot = wait_for_slot(settings, now=now, max_minutes=140)
+    assert slot.key == "2026-12-10T20:30" and seconds == 105 * 60
+    # demasiado pronto: no espera
+    assert wait_for_slot(settings, now=now, max_minutes=60) is None
+    # con una franja abierta tampoco espera: se publica ya
+    assert wait_for_slot(settings, now=datetime(2026, 12, 11, 13, 40, tzinfo=MAD)) is None
+    # si otra ejecución ya cubrió la franja, no espera
+    st = State.load(settings.state_file)
+    st.record("hola-somos-tecubrimos", "2026-12-10T20:30", "M1", None, "carrusel", now)
+    st.save()
+    assert wait_for_slot(settings, now=now, max_minutes=140) is None

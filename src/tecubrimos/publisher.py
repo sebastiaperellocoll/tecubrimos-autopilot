@@ -11,7 +11,7 @@ from .captions import build_caption, caption_problems
 from .config import Settings, load_yaml
 from .content import Post, load_posts, validate_posts
 from .instagram import InstagramClient, InstagramError
-from .scheduler import Slot, next_post, open_slot, tz
+from .scheduler import Slot, next_post, open_slot, tz, upcoming_slot
 from .state import State
 
 MAX_FAILURES_PER_POST = 3
@@ -125,6 +125,22 @@ def publish_post(settings: Settings, post: Post, hashtags: dict, *, client: Inst
     else:  # pragma: no cover - validado antes
         raise ValueError(f"Formato desconocido: {post.formato}")
     return (res.media_id, res.permalink, caption)
+
+
+def wait_for_slot(settings: Settings, now: datetime | None = None, max_minutes: int = 140) -> tuple[float, Slot] | None:
+    """Segundos que faltan para la próxima franja, si empieza dentro de `max_minutes` y aún no está cubierta.
+
+    GitHub no lanza el cron con puntualidad (a veces pasa dos horas sin lanzarlo). El publicador que llega
+    antes de la hora espera dormido hasta la franja y así la pieza sale a su hora exacta.
+    """
+    schedule = settings.schedule
+    now = (now or datetime.now(tz(schedule))).astimezone(tz(schedule))
+    if open_slot(now, schedule) is not None:
+        return None
+    slot = upcoming_slot(now, schedule, max_minutes)
+    if slot is None or State.load(settings.state_file).slot_done(slot.key):
+        return None
+    return ((slot.start - now).total_seconds(), slot)
 
 
 def publish_due(settings: Settings, now: datetime | None = None, *, dry_run: bool = False,

@@ -56,6 +56,18 @@ def open_slot(now: datetime, schedule: dict) -> Slot | None:
     return active[-1] if active else None
 
 
+def upcoming_slot(now: datetime, schedule: dict, within_minutes: int) -> Slot | None:
+    """La próxima franja que empieza dentro de `within_minutes` (para esperar a su hora exacta)."""
+    zone = tz(schedule)
+    now = now.astimezone(zone)
+    limit = now + timedelta(minutes=within_minutes)
+    candidates: list[Slot] = []
+    for d in (now.date(), now.date() + timedelta(days=1)):
+        candidates += slots_for_day(d, schedule)
+    upcoming = [s for s in candidates if now < s.start <= limit]
+    return upcoming[0] if upcoming else None
+
+
 def eligible(post: Post, day: date, formats: tuple[str, ...] | None, done: set[str]) -> bool:
     if post.id in done:
         return False

@@ -2,7 +2,7 @@ from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
 from tecubrimos.content import load_posts
-from tecubrimos.scheduler import next_post, open_slot, project_calendar
+from tecubrimos.scheduler import next_post, open_slot, project_calendar, upcoming_slot
 
 MAD = ZoneInfo("Europe/Madrid")
 
@@ -18,8 +18,26 @@ def test_open_slot_winter_and_summer(settings):
     utc = datetime(2027, 6, 14, 11, 37, tzinfo=ZoneInfo("UTC"))
     slot = open_slot(utc, sch)
     assert slot and slot.key == "2027-06-14T13:30"
-    # fuera de la ventana de 90 minutos
-    assert open_slot(datetime(2027, 1, 11, 15, 5, tzinfo=MAD), sch) is None
+    # si GitHub lanza tarde el publicador, la franja sigue abierta 3 horas…
+    slot = open_slot(datetime(2027, 1, 11, 16, 25, tzinfo=MAD), sch)
+    assert slot and slot.key == "2027-01-11T13:30"
+    # …y después se cierra
+    assert open_slot(datetime(2027, 1, 11, 16, 35, tzinfo=MAD), sch) is None
+
+
+def test_upcoming_slot_for_early_runs(settings):
+    sch = settings.schedule
+    # jueves 18:45: la franja de las 20:30 empieza dentro de 105 minutos
+    slot = upcoming_slot(datetime(2026, 12, 10, 18, 45, tzinfo=MAD), sch, 140)
+    assert slot and slot.key == "2026-12-10T20:30"
+    assert upcoming_slot(datetime(2026, 12, 10, 18, 45, tzinfo=MAD), sch, 60) is None
+    # una franja ya empezada no es «próxima»
+    assert upcoming_slot(datetime(2026, 12, 10, 20, 35, tzinfo=MAD), sch, 140) is None
+    # viernes por la mañana: la de las 13:30
+    slot = upcoming_slot(datetime(2026, 12, 11, 11, 30, tzinfo=MAD), sch, 140)
+    assert slot and slot.key == "2026-12-11T13:30"
+    # festivo: no hay nada que esperar
+    assert upcoming_slot(datetime(2026, 12, 25, 12, 0, tzinfo=MAD), sch, 140) is None
 
 
 def test_paused_days(settings):

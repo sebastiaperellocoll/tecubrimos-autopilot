@@ -1,5 +1,8 @@
 # Publica en Instagram la pieza que toque según config/schedule.yaml.
-# Se ejecuta cada 30 minutos en horario diurno; solo publica si hay una franja abierta sin cubrir.
+# Se programa cada 30 minutos en horario diurno, pero GitHub no lo lanza con puntualidad (a veces pasa
+# dos horas sin lanzarlo). Por eso, si llega antes de una franja, espera dormido a su hora exacta; si
+# llega después, publica mientras la franja siga abierta (ventana_minutos). Nunca publica dos veces la
+# misma franja: antes de publicar trae el registro más reciente.
 name: Publicar en Instagram
 
 on:
@@ -26,7 +29,7 @@ concurrency:
 jobs:
   publicar:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 170   # hasta 140 de espera a la franja + la publicación
     steps:
       - uses: actions/checkout@v4
 
@@ -38,6 +41,18 @@ jobs:
 
       - name: Instalar dependencias
         run: pip install -r requirements-publish.txt
+
+      - name: Esperar a la hora de la franja
+        # Si la próxima franja empieza en menos de 140 minutos y aún no está cubierta, espera a su hora.
+        if: github.event_name == 'schedule'
+        run: PYTHONPATH=src python -m tecubrimos esperar-franja --max-minutos 140
+
+      - name: Traer el último registro de publicaciones
+        # Otra ejecución puede haber publicado mientras esta esperaba: se trabaja siempre con el
+        # registro más reciente para no publicar dos veces en la misma franja.
+        run: |
+          git fetch --depth=1 origin main
+          git reset --hard FETCH_HEAD
 
       - name: Publicar
         env:

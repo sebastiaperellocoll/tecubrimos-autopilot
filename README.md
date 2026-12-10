@@ -248,4 +248,5 @@ python -m pytest -q                                # pruebas
 | *Instagram no podrá descargar estos archivos* | La web no está desplegada o `PUBLIC_BASE_URL` está mal. Ejecuta **Web y piezas** y revisa la variable. |
 | *Falta empresa.clave_registro* | Rellénala en `config/brand.yaml`. |
 | *no hay ninguna franja abierta* | Normal: el flujo se ejecuta cada 30 min y solo publica en las franjas. |
+| *espero para publicar a su hora* | Normal: GitHub no lanza el flujo con puntualidad (a veces cada 2 horas), así que, si llega hasta 140 minutos antes de una franja, espera a su hora exacta. Si llega tarde, publica mientras la franja siga abierta (3 horas). |
 | Una pieza falla 3 veces | Se aparta automáticamente y sigue la siguiente; mira el error en `state/published.json → failures`. |
