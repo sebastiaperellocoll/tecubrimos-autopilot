@@ -7,7 +7,8 @@ Lo que hace, sin que nadie tenga que tocarlo:
 1. **Diseña las piezas** (imágenes, carruseles y reels) a partir de los textos de `content/posts.yaml`, con la identidad de Te Cubrimos y el pie legal de la correduría en cada imagen.
 2. **Publica en Instagram** en las franjas programadas (5 publicaciones + 1 reel por semana por defecto), con texto, hashtags, llamada a la acción y aviso legal.
 3. **Lleva el tráfico a tu portal**: la web de enlace (link en bio) manda cada visita al cotizador de salud, vida o decesos con parámetros UTM, para que sepas qué pólizas vienen de Instagram.
-4. **Se mantiene solo**: renueva el token de Instagram, no repite nunca una publicación, se salta festivos y, si quieres, cada mes pide a Claude piezas nuevas para que las apruebes con un clic.
+4. **Publica noticias y guías en la web** (tecubrimos.com/noticias) para posicionar en Google: cada artículo sale solo el día que le toca, con su sitemap, RSS, datos estructurados e imagen para compartir.
+5. **Se mantiene solo**: renueva el token de Instagram, no repite nunca una publicación, se salta festivos y, si quieres, cada mes pide a Claude piezas nuevas para que las apruebes con un clic.
 
 Viene con **60 publicaciones listas** (10 semanas de contenido) y todo funciona con herramientas gratuitas (GitHub Actions y GitHub Pages).
 
@@ -32,7 +33,8 @@ Instagram (bio) ──► tecubrimos.com ──► portal de cotización (con UT
 | `content/hashtags.yaml` | Conjuntos de hashtags por producto. |
 | `content/datos.yaml` | Datos verificados con su fuente (los únicos números que usa el redactor con IA). |
 | `templates/` | Diseño de las piezas (HTML/CSS). 8 plantillas: portada, dato, lista, mito, frase, compara, texto, cta. |
-| `site/` | Web de enlace (link en bio) que lleva al portal. |
+| `site/` | Web de enlace (link en bio) que lleva al portal, y las plantillas de la sección de noticias. |
+| `content/articulos/` | Noticias y guías de la web, una por archivo Markdown, con fecha de publicación y fuentes. |
 | `brand/` | Logotipo (el arco que cubre el «te»), foto de perfil para Instagram (`avatar-instagram.png`) y tipografías (licencia libre OFL). |
 | `src/tecubrimos/` | El programa. |
 | `state/published.json` | Registro de lo publicado (lo actualiza el sistema). |
@@ -152,6 +154,35 @@ Todas admiten `fondo: claro | arena | suave | oscuro | color`. En los textos, `*
 **Cambiar horarios o festivos:** `config/schedule.yaml`.
 **Publicar algo ya:** *Actions → Publicar en Instagram → Run workflow* con el id de la pieza.
 **Ver qué ha salido:** `state/published.json` (con el enlace de cada publicación).
+
+---
+
+## Noticias y guías de la web (SEO)
+
+La web tiene una sección **tecubrimos.com/noticias** con noticias y guías sobre seguros de salud, vida y decesos. Cada artículo es un archivo en `content/articulos/` cuyo nombre empieza por la fecha en que debe publicarse:
+
+```
+content/articulos/2027-01-15-tramites-fallecimiento-familiar.md   →   tecubrimos.com/noticias/tramites-fallecimiento-familiar/
+```
+
+```markdown
+---
+titulo: "Qué hacer cuando fallece un familiar: los trámites paso a paso"   # máx. 90 caracteres
+fecha: 2027-01-15            # antes de esta fecha no aparece en la web
+categoria: decesos           # salud | vida | decesos | general
+tipo: guia                   # guia | noticia
+descripcion: "Entre 70 y 170 caracteres: es el texto que enseña Google."
+fuentes:                     # obligatorio: al menos una, con enlace https
+  - nombre: "Ministerio de Justicia: certificado de últimas voluntades"
+    url: "https://www.mjusticia.gob.es/..."
+---
+Texto en Markdown: ## subtítulos, listas, tablas, **negritas** y [enlaces](/noticias/otro-articulo/).
+```
+
+- **Programar:** pon una fecha futura. La web se regenera **cada mañana** (flujo «Web y piezas») y el artículo aparece solo ese día, con su imagen para compartir, en el sitemap y en el RSS.
+- **Comprobaciones automáticas:** si falta una fuente, la descripción no tiene la longitud correcta, el texto tiene menos de 250 palabras o un enlace interno apunta a un artículo que no existe o que se publica más tarde, «Validar contenidos» falla y la web no se toca.
+- **Cada artículo lleva** un recuadro con botón al portal del producto (con UTM `utm_source=tecubrimos.com`, `utm_content=noticia-…`), el teléfono, sus fuentes y el aviso legal.
+- **Google:** el mapa del sitio está en `tecubrimos.com/sitemap.xml`. Darlo de alta en Google Search Console acelera que Google encuentre los artículos nuevos.
 
 ---
 

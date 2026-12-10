@@ -15,9 +15,25 @@ datos:
     fuente: "UNESPA, Memoria Social del Seguro 2025 (junio 2026)"
     url: "https://www.elespanol.com/observatorio-seguros/20260611/capitales-asegurados-espana-superan-billones-veces-pib-espanol/1003744282532_0.html"
   - id: asegurados_decesos_espana
-    dato: "22,3 millones de personas (45,6 % de la población) tenían seguro de decesos al cierre de 2024."
-    fuente: "UNESPA, nota de prensa de 23/10/2025"
-    url: "https://www.unespa.es/main-files/uploads/2025/10/2025-10-NdP-El-seguro-de-decesos-Datos-2024-FINAL.pdf"
+    dato: "21,8 millones de personas (44,3 % de la población) tenían seguro de decesos al cierre de 2025; un año antes eran 22,3 millones (45,6 %)."
+    fuente: "UNESPA, datos de 2025 difundidos el 26/10/2026 (Demócrata); datos de 2024: nota de prensa de 23/10/2025"
+    url: "https://www.democrata.es/economia/el-seguro-de-decesos-se-acerca-a-22-millones-de-polizas-y-protege-al-44-de-la-poblacion-espanola-segun-unespa/"
+  - id: decesos_provincias
+    dato: "Más seguro de decesos: Cádiz (75,6 %), Ávila (72,6 %), Ciudad Real (72 %) y Badajoz (70,2 %). Menos: Teruel (20 %), Soria (20,3 %) y Baleares (21 %). Datos de 2025."
+    fuente: "UNESPA, datos de 2025 difundidos el 26/10/2026 (Demócrata)"
+    url: "https://www.democrata.es/economia/el-seguro-de-decesos-se-acerca-a-22-millones-de-polizas-y-protege-al-44-de-la-poblacion-espanola-segun-unespa/"
+  - id: decesos_fallecimientos
+    dato: "En 2025 el seguro de decesos estuvo detrás de casi 294.000 inhumaciones, el 65,4 % de los fallecimientos: dos de cada tres."
+    fuente: "UNESPA, datos de 2025 difundidos el 26/10/2026 (Demócrata)"
+    url: "https://www.democrata.es/economia/el-seguro-de-decesos-se-acerca-a-22-millones-de-polizas-y-protege-al-44-de-la-poblacion-espanola-segun-unespa/"
+  - id: asegurados_vida_riesgo_espana
+    dato: "22 millones de personas tienen un seguro de vida riesgo en España."
+    fuente: "UNESPA, Memoria Social del Seguro 2025 (junio 2026)"
+    url: "https://www.elespanol.com/observatorio-seguros/20260611/capitales-asegurados-espana-superan-billones-veces-pib-espanol/1003744282532_0.html"
+  - id: registro_seguros_vida
+    dato: "El certificado de contratos de seguros de cobertura de fallecimiento se pide al Ministerio de Justicia pasados 15 días hábiles desde el fallecimiento; los datos se conservan 5 años. El seguro de decesos no figura en ese registro."
+    fuente: "Ministerio de Justicia; Ley 20/2005"
+    url: "https://www.mjusticia.gob.es/es/ciudadania/tramites/certificado-contratos-seguros"
   - id: coste_funeral_2026
     dato: "Un funeral completo cuesta en España entre 3.500 € y 6.500 € de media en 2026, según la provincia."
     fuente: "Zurich Seguros, «¿Cuánto cuesta morirse en España en 2026?»"

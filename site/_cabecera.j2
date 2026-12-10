@@ -1,0 +1,12 @@
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="{{ root or './' }}" aria-label="Te Cubrimos, inicio">
+      <img src="{{ root }}assets/logo.svg" alt="Te Cubrimos" width="321" height="56">
+      <small>una marca de<br>{{ brand.empresa.nombre_corto }}</small>
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a class="menu-link" href="{{ root }}noticias/"{% if seccion == 'noticias' %} aria-current="page"{% endif %}>Noticias</a>
+      <a class="call" href="tel:{{ brand.empresa.telefono_e164 }}">Llamar {{ brand.empresa.telefono }}</a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ a.titulo }} | Te Cubrimos</title>
+<meta name="description" content="{{ a.descripcion }}">
+<link rel="canonical" href="{{ url }}">
+<link rel="alternate" type="application/rss+xml" title="Noticias de Te Cubrimos" href="{{ base_url }}/noticias/feed.xml">
+<meta name="theme-color" content="#1C2431">
+<meta property="og:title" content="{{ a.titulo }}">
+<meta property="og:description" content="{{ a.descripcion }}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="{{ url }}">
+<meta property="og:image" content="{{ url }}og.jpg">
+<meta property="og:locale" content="es_ES">
+<meta property="article:published_time" content="{{ a.fecha.isoformat() }}">
+<meta property="article:modified_time" content="{{ a.modificado.isoformat() }}">
+<meta property="article:section" content="{{ a.categoria_nombre }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ root }}assets/symbol.svg" type="image/svg+xml">
+<style>
+{% include "_estilos.j2" %}
+</style>
+<script type="application/ld+json">{{ schema|tojson }}</script>
+</head>
+<body>
+{% include "_cabecera.j2" %}
+
+<main>
+  <article class="article">
+    <div class="wrap">
+      <header class="article-head">
+        <p class="crumbs"><a href="{{ root }}">Inicio</a> › <a href="{{ root }}noticias/">Noticias</a> › {{ a.categoria_nombre }}</p>
+        <h1>{{ a.titulo }}</h1>
+        <p class="meta"><span class="pill {{ a.categoria }}">{{ a.categoria_nombre }} · {{ a.tipo_nombre }}</span>&nbsp; <time datetime="{{ a.fecha.isoformat() }}">{{ a.fecha_larga }}</time>{% if a.actualizado %} · actualizado el {{ a.actualizado.day }}/{{ a.actualizado.month }}/{{ a.actualizado.year }}{% endif %} · {{ a.minutos }} min de lectura</p>
+      </header>
+
+      <div class="prose">
+        {{ a.html|safe }}
+      </div>
+
+      <aside class="cta-box" aria-label="Calcula tu precio">
+        <h2>{{ cta.titulo }}</h2>
+        <p>{{ cta.texto }}</p>
+        <div class="actions">
+          <a class="btn btn-primary" data-portal="{{ a.producto }}" href="{{ cta.url }}">{{ cta.boton }} <span class="arr">&rarr;</span></a>
+          <a class="btn btn-light" href="tel:{{ brand.empresa.telefono_e164 }}">Llamar {{ brand.empresa.telefono }}</a>
+        </div>
+      </aside>
+
+      <section class="sources" aria-labelledby="t-fuentes">
+        <h2 id="t-fuentes">Fuentes</h2>
+        <ul>
+          {% for f in a.fuentes %}<li><a href="{{ f.url }}" rel="noopener" target="_blank">{{ f.nombre }}</a></li>
+          {% endfor %}
+        </ul>
+      </section>
+      <p class="note">Información general y orientativa, publicada por {{ brand.empresa.razon_social }}{{ '' if brand.empresa.razon_social.endswith('.') else '.' }} No sustituye al asesoramiento personalizado: coberturas, carencias, precios e impuestos dependen de cada póliza y de cada caso.</p>
+    </div>
+  </article>
+
+  {% if relacionados %}
+  <section class="news" aria-labelledby="t-mas">
+    <div class="wrap">
+      <span class="kicker"><span class="dot"></span>Sigue leyendo</span>
+      <h2 class="sec-title" id="t-mas">Te puede interesar</h2>
+      <div class="news-grid">
+        {% for a in relacionados %}{% include "_tarjeta.j2" %}{% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+</main>
+
+{% include "_pie.j2" %}
+</body>
+</html>

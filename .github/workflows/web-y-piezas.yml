@@ -1,4 +1,4 @@
-# Genera la web de enlace (link en bio) y todas las imágenes/reels, y los publica en GitHub Pages
+# Genera la web (link en bio y noticias) y todas las imágenes/reels, y los publica en GitHub Pages
 # a través de la rama gh-pages (con el archivo CNAME del dominio propio).
 # Instagram descarga las piezas desde aquí, así que debe estar desplegado antes de publicar.
 name: Web y piezas (GitHub Pages)
@@ -8,6 +8,10 @@ on:
     branches: [main]
     paths: ["content/**", "templates/**", "config/**", "brand/**", "site/**", "src/**", "requirements.txt", ".github/workflows/web-y-piezas.yml"]
   workflow_dispatch:
+  schedule:
+    # Cada mañana (05:07 en invierno, 06:07 en verano, hora de Madrid), antes de la primera
+    # franja de Instagram: publica las noticias programadas para ese día (content/articulos).
+    - cron: "7 4 * * *"
 
 permissions:
   contents: write

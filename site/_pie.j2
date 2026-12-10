@@ -1,0 +1,46 @@
+<footer>
+  <div class="wrap">
+    <img src="{{ root }}assets/logo.svg" alt="Te Cubrimos" width="264" height="46">
+    <div class="legal">
+      <p><strong>Te Cubrimos</strong> es una marca comercial de <strong>{{ brand.empresa.razon_social }}</strong>, correduría de seguros · CIF {{ brand.empresa.cif }} · {{ brand.empresa.domicilio }}.</p>
+      <p>Inscrita en el {{ brand.empresa.registro_distribuidores }} con la clave <strong>{{ brand.empresa.clave_registro }}</strong> · {{ brand.empresa.registro_mercantil }}.</p>
+      <p>Servicio de atención al cliente: {{ brand.empresa.servicio_atencion_cliente }}.</p>
+      <p>La información de esta página es orientativa y no constituye una oferta vinculante. Coberturas, carencias y precios dependen de cada aseguradora y de la póliza contratada.</p>
+      <nav aria-label="Información legal">
+        <a href="{{ root }}noticias/">Noticias y guías</a>
+        <a href="{{ brand.empresa.aviso_legal_url }}">Aviso legal</a>
+        <a href="{{ brand.empresa.privacidad_url }}">Privacidad</a>
+        <a href="{{ brand.empresa.cookies_url }}">Cookies</a>
+        <a href="mailto:{{ brand.empresa.email }}">{{ brand.empresa.email }}</a>
+        <a href="{{ brand.empresa.web }}">{{ brand.empresa.web|replace('https://','') }}</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  {% if sticky_portal %}<a class="btn btn-primary" data-portal="{{ sticky_portal }}" href="{{ sticky_href }}">Calcula tu precio</a>
+  {% else %}<a class="btn btn-primary" href="{{ (root ~ '#seguros') if root else '#seguros' }}">Calcula tu precio</a>{% endif %}
+  <a class="btn btn-dark" href="tel:{{ brand.empresa.telefono_e164 }}" aria-label="Llamar al {{ brand.empresa.telefono }}">Llamar</a>
+</div>
+
+<script>
+/* Pasa los parámetros UTM con los que llega la visita (p. ej. desde la bio de Instagram)
+   a todos los enlaces del portal, para medir qué ventas vienen de Te Cubrimos. */
+(function () {
+  var incoming = new URLSearchParams(window.location.search);
+  var keys = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "fbclid"];
+  document.querySelectorAll("a[data-portal]").forEach(function (a) {
+    try {
+      var url = new URL(a.getAttribute("href"), window.location.href);
+      keys.forEach(function (k) {
+        var v = incoming.get(k);
+        if (v && k !== "utm_campaign" && k !== "utm_content") url.searchParams.set(k, v);
+      });
+      var camp = incoming.get("utm_campaign");
+      if (camp) url.searchParams.set("utm_term", camp);
+      a.setAttribute("href", url.toString());
+    } catch (e) {}
+  });
+})();
+</script>

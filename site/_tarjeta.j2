@@ -1,0 +1,6 @@
+<article class="news-card">
+  <span class="pill {{ a.categoria }}">{{ a.categoria_nombre }} · {{ a.tipo_nombre }}</span>
+  <h3><a href="{{ root }}{{ a.url_path }}">{{ a.titulo }}</a></h3>
+  <p>{{ a.descripcion }}</p>
+  <time datetime="{{ a.fecha.isoformat() }}">{{ a.fecha_larga }} · {{ a.minutos }} min de lectura</time>
+</article>

@@ -44,8 +44,15 @@ def cmd_check(args) -> int:
             portal_url(s.brand, key)
         except ValueError as exc:
             errors.append(str(exc))
+    from .articles import load_articles, published, validate_articles
+    from .build import articles_dir
+
+    articulos = load_articles(articles_dir(s))
+    errors += [f"[noticias] {e}" for e in validate_articles(articulos)]
     warn = preflight(s, need_credentials=False)
     print(f"Publicaciones en cola: {len(posts)}")
+    ya = published(articulos)
+    print(f"Noticias de la web: {len(ya)} publicadas, {len(articulos) - len(ya)} programadas")
     state = State.load(s.state_file)
     print(f"Ya publicadas: {len(state.published_ids())}")
     print(f"Enlace para la bio de Instagram: {bio_link(s.brand)}")

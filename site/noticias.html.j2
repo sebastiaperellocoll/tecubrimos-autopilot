@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Noticias y guías de seguros de salud, vida y decesos | Te Cubrimos</title>
+<meta name="description" content="Noticias, datos oficiales y guías claras sobre seguros de salud, vida y decesos en España, explicados por la correduría Te Cubrimos.">
+<link rel="canonical" href="{{ base_url }}/noticias/">
+<link rel="alternate" type="application/rss+xml" title="Noticias de Te Cubrimos" href="{{ base_url }}/noticias/feed.xml">
+<meta name="theme-color" content="#1C2431">
+<meta property="og:title" content="Noticias y guías de seguros | Te Cubrimos">
+<meta property="og:description" content="Noticias, datos oficiales y guías claras sobre seguros de salud, vida y decesos.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ base_url }}/noticias/">
+<meta property="og:image" content="{{ base_url }}/assets/og.jpg">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="{{ root }}assets/symbol.svg" type="image/svg+xml">
+<style>
+{% include "_estilos.j2" %}
+</style>
+<script type="application/ld+json">{{ schema|tojson }}</script>
+</head>
+<body>
+{% include "_cabecera.j2" %}
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumbs"><a href="{{ root }}">Inicio</a> › Noticias</p>
+      <h1>Noticias y guías de <em>seguros</em></h1>
+      <p class="lead">Datos oficiales y explicaciones claras sobre seguros de salud, vida y decesos, para que decidas con números y no con miedo.</p>
+    </div>
+  </section>
+
+  <section class="news" aria-label="Artículos">
+    <div class="wrap">
+      {% if articulos %}
+      <div class="news-grid">
+        {% for a in articulos %}{% include "_tarjeta.j2" %}{% endfor %}
+      </div>
+      {% else %}
+      <p>Muy pronto publicaremos aquí las primeras noticias.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="article">
+    <div class="wrap">
+      <div class="cta-box">
+        <h2>¿Quieres saber cuánto te costaría?</h2>
+        <p>Calcula tu precio de salud, vida o decesos en nuestro portal, o llámanos y lo vemos juntos.</p>
+        <div class="actions">
+          <a class="btn btn-primary" data-portal="general" href="{{ links.general }}">Calcula tu precio <span class="arr">&rarr;</span></a>
+          <a class="btn btn-light" href="tel:{{ brand.empresa.telefono_e164 }}">Llamar {{ brand.empresa.telefono }}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+{% include "_pie.j2" %}
+</body>
+</html>

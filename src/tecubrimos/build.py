@@ -13,11 +13,24 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from xml.sax.saxutils import escape as xml_escape
 
+from .articles import Article, load_articles, published, related, today_madrid, validate_articles
 from .config import Settings, load_yaml
 from .content import Post, load_posts, validate_posts
 from .links import portal_url
 from .render import Renderer
+
+CTA_ARTICULO = {
+    "salud": ("¿Buscas seguro de salud?", "Comparamos varias aseguradoras y te explicamos qué cubre cada póliza antes de que firmes.",
+              "Calcula tu seguro de salud"),
+    "vida": ("¿Quieres proteger a los tuyos?", "Te ayudamos a calcular el capital que necesitas y comparamos varias compañías.",
+             "Calcula tu seguro de vida"),
+    "decesos": ("¿Tienes el seguro de decesos al día?", "Revisamos la póliza que ya tienes o te buscamos una para toda la familia.",
+                "Calcula tu seguro de decesos"),
+    "general": ("¿Hablamos de tus seguros?", "Te explicamos tus opciones sin compromiso, con un asesor de verdad.",
+                "Calcula tu precio"),
+}
 
 
 def site_links(brand: dict) -> dict:
@@ -28,17 +41,106 @@ def site_links(brand: dict) -> dict:
     }
 
 
-def build_site(settings: Settings, out: Path) -> Path:
+def articles_dir(settings: Settings) -> Path:
+    return settings.root / "content" / "articulos"
+
+
+def load_site_articles(settings: Settings) -> list[Article]:
+    articles = load_articles(articles_dir(settings))
+    errors = validate_articles(articles)
+    if errors:
+        raise ValueError("Hay errores en content/articulos:\n  - " + "\n  - ".join(errors))
+    return articles
+
+
+def _organizacion(settings: Settings, base: str) -> dict:
+    import re
+
+    empresa = settings.brand.get("empresa", {})
+    org = {
+        "@type": "InsuranceAgency",
+        "@id": f"{base}/#organizacion",
+        "name": "Te Cubrimos",
+        "url": f"{base}/",
+        "logo": f"{base}/assets/logo-512.png",
+        "image": f"{base}/assets/og.jpg",
+        "telephone": empresa.get("telefono_e164"),
+        "email": empresa.get("email"),
+        "parentOrganization": {"@type": "Organization", "name": empresa.get("razon_social")},
+    }
+    m = re.match(r"^(.*?) · (\d{5}) (.*?) \((.*?)\)$", str(empresa.get("domicilio", "")))
+    if m:
+        org["address"] = {"@type": "PostalAddress", "streetAddress": m.group(1), "postalCode": m.group(2),
+                          "addressLocality": m.group(3), "addressRegion": m.group(4), "addressCountry": "ES"}
+    usuario = settings.brand.get("marca", {}).get("instagram_usuario")
+    if usuario:
+        org["sameAs"] = [f"https://www.instagram.com/{usuario}/"]
+    return org
+
+
+def _migas(base: str, *items: tuple[str, str]) -> dict:
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": name, "item": url} for i, (name, url) in enumerate(items)]}
+
+
+def build_site(settings: Settings, out: Path, today=None) -> Path:
     out.mkdir(parents=True, exist_ok=True)
     env = Environment(loader=FileSystemLoader(str(settings.site_dir)), autoescape=select_autoescape(["html", "j2"]))
-    html = env.get_template("index.html.j2").render(brand=settings.brand, links=site_links(settings.brand),
-                                                     now_year=date.today().year)
+    brand = settings.brand
+    base = settings.public_base_url or "https://tecubrimos.com"
+    links = site_links(brand)
+    today = today or today_madrid()
+    articulos = published(load_site_articles(settings), today)
+    org = _organizacion(settings, base)
+    common = {"brand": brand, "links": links, "base_url": base, "now_year": today.year}
+
+    html = env.get_template("index.html.j2").render(
+        **common, root="", seccion="inicio", ultimas=articulos[:3],
+        schema={"@context": "https://schema.org", "@graph": [org]})
     (out / "index.html").write_text(html, encoding="utf-8")
+
+    # Noticias: listado, un artículo por carpeta, sitemap y RSS.
+    news_dir = out / "noticias"
+    news_dir.mkdir(parents=True, exist_ok=True)
+    listado = env.get_template("noticias.html.j2").render(
+        **common, root="../", seccion="noticias", articulos=articulos,
+        schema={"@context": "https://schema.org", "@graph": [
+            {"@type": "CollectionPage", "name": "Noticias y guías de seguros", "url": f"{base}/noticias/",
+             "inLanguage": "es-ES", "publisher": {"@id": org["@id"]}},
+            org, _migas(base, ("Inicio", f"{base}/"), ("Noticias", f"{base}/noticias/"))]})
+    (news_dir / "index.html").write_text(listado, encoding="utf-8")
+    plantilla = env.get_template("articulo.html.j2")
+    for a in articulos:
+        url = f"{base}/{a.url_path}"
+        titulo, texto, boton = CTA_ARTICULO[a.producto]
+        cta = {"titulo": titulo, "texto": texto, "boton": boton,
+               "url": portal_url(brand, a.producto, content=f"noticia-{a.slug}", medium="web",
+                                 source=urlparse(base).hostname or "web")}
+        schema = {"@context": "https://schema.org", "@graph": [
+            {"@type": "NewsArticle" if a.tipo == "noticia" else "BlogPosting",
+             "headline": a.titulo, "description": a.descripcion, "inLanguage": "es-ES",
+             "datePublished": a.fecha.isoformat(), "dateModified": a.modificado.isoformat(),
+             "mainEntityOfPage": url, "url": url, "image": [f"{url}og.jpg"], "articleSection": a.categoria_nombre,
+             "author": {"@id": org["@id"]}, "publisher": {"@id": org["@id"]}},
+            org, _migas(base, ("Inicio", f"{base}/"), ("Noticias", f"{base}/noticias/"), (a.titulo, url))]}
+        page = plantilla.render(**common, root="../../", seccion="noticias", a=a, url=url, cta=cta,
+                                relacionados=related(a, articulos), schema=schema,
+                                sticky_portal=a.producto, sticky_href=cta["url"])
+        target = news_dir / a.slug
+        target.mkdir(parents=True, exist_ok=True)
+        (target / "index.html").write_text(page, encoding="utf-8")
+    _write_sitemap(out, base, articulos, today)
+    _write_feed(news_dir, base, articulos)
+
     assets = out / "assets"
     (assets / "fonts").mkdir(parents=True, exist_ok=True)
     brand_dir = settings.root / "brand"
     for name in ("logo.svg", "logo-cream.svg", "symbol.svg"):
         shutil.copy2(brand_dir / name, assets / name)
+    if (brand_dir / "avatar-instagram.png").exists():
+        from PIL import Image
+
+        Image.open(brand_dir / "avatar-instagram.png").convert("RGB").resize((512, 512)).save(assets / "logo-512.png")
     for font in settings.fonts_dir.glob("*.woff2"):
         shutil.copy2(font, assets / "fonts" / font.name)
     for lic in settings.fonts_dir.glob("OFL-*.txt"):
@@ -48,7 +150,8 @@ def build_site(settings: Settings, out: Path) -> Path:
             if f.is_file():
                 shutil.copy2(f, assets / f.name)
     (out / ".nojekyll").write_text("", encoding="utf-8")
-    (out / "robots.txt").write_text("User-agent: *\nDisallow: /media/\n", encoding="utf-8")
+    (out / "robots.txt").write_text(f"User-agent: *\nDisallow: /media/\n\nSitemap: {base}/sitemap.xml\n",
+                                    encoding="utf-8")
     # Dominio propio para GitHub Pages (rama gh-pages): el archivo CNAME lo configura solo.
     host = urlparse(str(settings.brand.get("marca", {}).get("web") or "")).hostname or ""
     if host and not host.endswith(".github.io"):
@@ -56,13 +159,58 @@ def build_site(settings: Settings, out: Path) -> Path:
     return out / "index.html"
 
 
-def render_og(settings: Settings, out: Path) -> Path:
-    """Imagen para compartir la web (1200×630)."""
+def _write_sitemap(out: Path, base: str, articulos: list[Article], today) -> None:
+    ultima = max([a.modificado for a in articulos], default=today)
+    urls = [(f"{base}/", ultima), (f"{base}/noticias/", ultima)]
+    urls += [(f"{base}/{a.url_path}", a.modificado) for a in articulos]
+    body = "".join(f"  <url><loc>{xml_escape(u)}</loc><lastmod>{d.isoformat()}</lastmod></url>\n" for u, d in urls)
+    (out / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + body + "</urlset>\n", encoding="utf-8")
+
+
+def _write_feed(news_dir: Path, base: str, articulos: list[Article]) -> None:
+    from email.utils import format_datetime
+    from datetime import datetime, time, timezone
+
+    def rfc(d):
+        return format_datetime(datetime.combine(d, time(7, 0), tzinfo=timezone.utc))
+
+    items = "".join(
+        f"    <item><title>{xml_escape(a.titulo)}</title><link>{base}/{a.url_path}</link>"
+        f"<guid>{base}/{a.url_path}</guid><pubDate>{rfc(a.fecha)}</pubDate>"
+        f"<category>{xml_escape(a.categoria_nombre)}</category><description>{xml_escape(a.descripcion)}</description></item>\n"
+        for a in articulos[:20])
+    (news_dir / "feed.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>\n'
+        f"    <title>Te Cubrimos · Noticias y guías de seguros</title><link>{base}/noticias/</link>\n"
+        "    <description>Noticias y guías sobre seguros de salud, vida y decesos.</description><language>es-es</language>\n"
+        + items + "</channel></rss>\n", encoding="utf-8")
+
+
+def render_og(settings: Settings, out: Path, today=None) -> Path:
+    """Imágenes para compartir (1200×630): la de la web y una por cada artículo publicado."""
+    import html as htmlmod
+
     from playwright.sync_api import sync_playwright
+
+    from .render import to_jpeg
 
     logo = (settings.root / "brand" / "logo-cream.svg").read_text(encoding="utf-8")
     fonts = settings.fonts_dir.resolve().as_uri()
-    html = f"""<!doctype html><html><head><meta charset="utf-8"><style>
+    razon = settings.brand["empresa"]["razon_social"]
+    jobs = [(out / "assets" / "og.jpg", "¿Salud, vida o decesos?<br><em>Te cubrimos.</em>", f"Una marca de {razon}", 76)]
+    for a in published(load_site_articles(settings), today or today_madrid()):
+        size = 64 if len(a.titulo) <= 50 else 56 if len(a.titulo) <= 72 else 50
+        jobs.append((out / "noticias" / a.slug / "og.jpg", htmlmod.escape(a.titulo),
+                     f"{a.categoria_nombre} · {a.tipo_nombre} · tecubrimos.com", size))
+    tmp = settings.root / "build" / "_html" / "og.html"
+    tmp.parent.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        page = browser.new_page(viewport={"width": 1200, "height": 630})
+        for target, titulo, pie, size in jobs:
+            html = f"""<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face {{ font-family: 'Fraunces'; src: url('{fonts}/fraunces-latin-full-normal.woff2'); font-weight: 100 900; }}
 @font-face {{ font-family: 'Fraunces'; font-style: italic; src: url('{fonts}/fraunces-latin-full-italic.woff2'); font-weight: 100 900; }}
 @font-face {{ font-family: 'Inter'; src: url('{fonts}/inter-latin-opsz-normal.woff2'); font-weight: 100 900; }}
@@ -71,31 +219,23 @@ body {{ margin:0; width:1200px; height:630px; background:#1C2431; color:#FBF5EC;
   background: radial-gradient(circle at 40% 40%, rgba(242,177,76,.5), rgba(226,100,58,.22) 45%, rgba(226,100,58,0) 70%); }}
 .w {{ position:absolute; left:80px; top:80px; right:80px; bottom:70px; display:flex; flex-direction:column; }}
 .w svg {{ height:78px; width:auto; align-self:flex-start; }}
-h1 {{ font-family:Fraunces; font-weight:600; font-size:76px; line-height:1.02; margin:auto 0 18px; letter-spacing:-.02em; font-variation-settings:"SOFT" 100, "opsz" 144; }}
+h1 {{ font-family:Fraunces; font-weight:600; font-size:{size}px; line-height:1.06; margin:auto 0 18px; letter-spacing:-.02em; font-variation-settings:"SOFT" 100, "opsz" 144; }}
 h1 em {{ color:#F2B14C; font-weight:560; }}
 p {{ font-size:26px; margin:0; color:rgba(251,245,236,.82); }}
 </style></head><body><div class="g"></div><div class="w">{logo}
-<h1>¿Salud, vida o decesos?<br><em>Te cubrimos.</em></h1>
-<p>Una marca de {settings.brand['empresa']['razon_social']}</p></div></body></html>"""
-    tmp = settings.root / "build" / "_html" / "og.html"
-    tmp.parent.mkdir(parents=True, exist_ok=True)
-    tmp.write_text(html, encoding="utf-8")
-    target = out / "assets" / "og.jpg"
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with sync_playwright() as pw:
-        browser = pw.chromium.launch()
-        page = browser.new_page(viewport={"width": 1200, "height": 630})
-        page.goto(tmp.resolve().as_uri())
-        page.evaluate("document.fonts.ready")
-        page.wait_for_timeout(150)
-        png = target.with_suffix(".png")
-        page.screenshot(path=str(png))
+<h1>{titulo}</h1>
+<p>{pie}</p></div></body></html>"""
+            tmp.write_text(html, encoding="utf-8")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            page.goto(tmp.resolve().as_uri())
+            page.evaluate("document.fonts.ready")
+            page.wait_for_timeout(150)
+            png = target.with_suffix(".png")
+            page.screenshot(path=str(png))
+            to_jpeg(png, target, quality=88)
+            png.unlink()
         browser.close()
-    from .render import to_jpeg
-
-    to_jpeg(png, target, quality=88)
-    png.unlink()
-    return target
+    return out / "assets" / "og.jpg"
 
 
 def _digest(post: Post, settings: Settings) -> str:

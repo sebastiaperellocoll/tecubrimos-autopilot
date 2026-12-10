@@ -571,23 +571,23 @@ publicaciones:
       Guárdalo y hazlo este fin de semana 📌
 
 - id: dato-decesos-22m
-  titulo: "Dato: 22,3 millones con decesos"
+  titulo: "Dato: 21,8 millones con decesos"
   producto: decesos
   formato: imagen
-  fuentes: ["UNESPA, nota de prensa de 23/10/2025 (datos de 2024)"]
+  fuentes: ["UNESPA, datos a cierre de 2025 (Memoria Social del Seguro 2025 y datos de decesos difundidos en octubre de 2026)"]
   diapositivas:
     - plantilla: dato
       etiqueta: "España"
-      cifra: "22,3"
+      cifra: "21,8"
       unidad: "millones"
-      texto: "de personas tienen seguro de decesos: casi la mitad de la población."
-      fuente: "UNESPA, datos de 2024"
+      texto: "de personas tienen seguro de decesos: más de 4 de cada 10."
+      fuente: "UNESPA, datos de 2025"
   texto:
-    gancho: "22,3 millones de personas en España tienen seguro de decesos. Casi 1 de cada 2."
+    gancho: "21,8 millones de personas en España tienen seguro de decesos. Más de 4 de cada 10."
     cuerpo: |
-      Es uno de los seguros más extendidos del país, y tiene sentido: evita que la familia tenga que organizar y pagar todo en el peor momento.
+      Es uno de los seguros más extendidos del país, y tiene sentido: evita que la familia tenga que organizar y pagar todo en el peor momento. En 2025 estuvo detrás de dos de cada tres fallecimientos.
 
-      ¿Lo tienes tú? ¿Sabes qué incluye? Si quieres, lo revisamos juntos.
+      ¿Lo tienes tú? ¿Sabes qué incluye? Si quieres, lo revisamos juntos. Y en nuestra web tienes los datos por provincias (enlace en la bio).
 
 - id: salud-preguntas-antes
   titulo: "5 preguntas antes de contratar salud"
