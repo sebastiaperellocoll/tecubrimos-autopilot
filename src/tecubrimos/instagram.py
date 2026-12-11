@@ -8,6 +8,7 @@ Flujo: crear contenedor → esperar a que esté listo → publicar.
 """
 from __future__ import annotations
 
+import json
 import time
 from dataclasses import dataclass
 from typing import Any, Callable
@@ -77,6 +78,7 @@ class InstagramClient:
         self.sleep = sleep
         self.mark_ai = mark_ai
         self.timeout = timeout
+        self.warnings: list[str] = []
 
     # ── HTTP ─────────────────────────────────────────────────
     def _request(self, method: str, path: str, params: dict | None = None, retries: int = 4) -> dict:
@@ -136,7 +138,8 @@ class InstagramClient:
         params = {"media_type": "CAROUSEL", "children": ",".join(children), "caption": caption}
         return self._request("POST", f"{self.ig_user_id}/media", params)["id"]
 
-    def create_reel(self, video_url: str, caption: str, cover_url: str | None = None, share_to_feed: bool = True) -> str:
+    def create_reel(self, video_url: str, caption: str, cover_url: str | None = None, share_to_feed: bool = True,
+                    audio_id: str | None = None) -> str:
         params = {
             "media_type": "REELS",
             "video_url": video_url,
@@ -145,7 +148,17 @@ class InstagramClient:
             "cover_url": cover_url,
             **self._ai(),
         }
+        if audio_id:
+            # Música de Instagram en lugar de la pista silenciosa del vídeo.
+            params["audio_configuration"] = json.dumps({"audio_id": str(audio_id), "audio_volume": 100, "video_volume": 0})
         return self._request("POST", f"{self.ig_user_id}/media", params)["id"]
+
+    # ── Música para reels (API de audio; solo con Facebook Login: graph.facebook.com) ──
+    def search_audio(self, query: str | None = None, audio_type: str = "music") -> list[dict]:
+        data = self._request("GET", "ig_audio", {"audio_type": audio_type, "user_id": self.ig_user_id,
+                                                  "search_query": query or None}, retries=1)
+        items = data.get("audio") or data.get("data") or []
+        return [a for a in items if isinstance(a, dict) and a.get("audio_id")]
 
     def wait_ready(self, container_id: str, timeout: float = 600, interval: float = 5) -> None:
         waited = 0.0
@@ -188,9 +201,20 @@ class InstagramClient:
         mid = self.publish_container(cid)
         return PublishResult(mid, self.permalink(mid), cid)
 
-    def publish_reel(self, video_url: str, caption: str, cover_url: str | None = None) -> PublishResult:
-        cid = self.create_reel(video_url, caption, cover_url)
-        self.wait_ready(cid, timeout=900, interval=10)
+    def publish_reel(self, video_url: str, caption: str, cover_url: str | None = None,
+                     audio_id: str | None = None) -> PublishResult:
+        cid = None
+        if audio_id:
+            try:
+                cid = self.create_reel(video_url, caption, cover_url, audio_id=audio_id)
+                self.wait_ready(cid, timeout=900, interval=10)
+            except InstagramError as exc:
+                # Si la música falla, el reel sale igual, sin música (nunca se pierde la franja por esto).
+                self.warnings.append(f"El reel sale sin música: {exc}")
+                cid = None
+        if cid is None:
+            cid = self.create_reel(video_url, caption, cover_url)
+            self.wait_ready(cid, timeout=900, interval=10)
         mid = self.publish_container(cid)
         return PublishResult(mid, self.permalink(mid), cid)
 

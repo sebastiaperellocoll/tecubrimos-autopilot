@@ -1,13 +1,17 @@
-# Conjuntos de hashtags. Cada publicación usa el de su producto (o el que indique en «hashtags:»)
-# más los de «siempre». Instagram admite como máximo 5 por publicación: mejor pocos y concretos.
+# Conjuntos de hashtags. Cada publicación usa el de su tema («hashtags:») o, si no tiene, el de su producto,
+# más los de «siempre». Instagram admite como máximo 5 por publicación: los usa sobre todo para entender
+# de qué va la pieza y para su buscador, así que mejor pocos, concretos y relacionados con el texto.
 siempre: ["#tecubrimos"]
 
-salud: ["#segurodesalud", "#saludprivada", "#seguromedico", "#seguros"]
-vida: ["#segurodevida", "#familia", "#proteccionfamiliar", "#seguros"]
-decesos: ["#segurodedecesos", "#familia", "#tranquilidad", "#seguros"]
-marca: ["#correduriadeseguros", "#seguros", "#corredordeseguros", "#asesordeseguros"]
+salud: ["#segurodesalud", "#seguromedico", "#saludprivada", "#sanidad"]
+vida: ["#segurodevida", "#finanzaspersonales", "#educacionfinanciera", "#protegeatufamilia"]
+decesos: ["#segurodedecesos", "#decesos", "#familia", "#tranquilidad"]
+marca: ["#correduriadeseguros", "#corredordeseguros", "#asesordeseguros", "#seguros"]
 
-autonomos: ["#autonomos", "#segurodesalud", "#emprendedores", "#pymes"]
-hipoteca: ["#hipoteca", "#segurodevida", "#vivienda", "#comprarcasa"]
-empresas: ["#empresas", "#segurodesalud", "#beneficiossociales", "#pymes"]
-familias: ["#familia", "#segurodesalud", "#crianza", "#hijos"]
+listas: ["#listasdeespera", "#sanidadpublica", "#segurodesalud", "#sanidad"]
+tramites: ["#herencia", "#tramites", "#segurodevida", "#familia"]
+finanzas: ["#finanzaspersonales", "#educacionfinanciera", "#ahorro", "#seguros"]
+autonomos: ["#autonomos", "#emprendedores", "#segurodesalud", "#fiscalidad"]
+hipoteca: ["#hipoteca", "#segurodevida", "#comprarcasa", "#finanzaspersonales"]
+empresas: ["#empresas", "#recursoshumanos", "#beneficiossociales", "#pymes"]
+familias: ["#familia", "#maternidad", "#crianza", "#segurodesalud"]

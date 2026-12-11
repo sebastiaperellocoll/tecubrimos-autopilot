@@ -1,6 +1,7 @@
 """Orquestación: decide qué toca publicar ahora y lo publica en Instagram."""
 from __future__ import annotations
 
+import hashlib
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
@@ -97,6 +98,37 @@ def _load(settings: Settings) -> tuple[list[Post], dict]:
     return posts, hashtags
 
 
+def music_query(post: Post, brand: dict) -> tuple[bool, str | None, bool]:
+    """(activa, búsqueda, si vale la música en tendencia cuando la búsqueda no da nada) para un reel."""
+    cfg = (brand.get("instagram") or {}).get("musica_reels") or {}
+    propia = post.raw.get("musica")
+    if not cfg.get("activa") or propia is False:
+        return (False, None, False)
+    query = str(propia).strip() if propia else (cfg.get("busquedas") or {}).get(post.producto) or cfg.get("busqueda")
+    tendencias = post.producto not in (cfg.get("sin_tendencias") or [])
+    return (True, query or None, tendencias)
+
+
+def pick_music(client, post: Post, brand: dict) -> tuple[str | None, str | None]:
+    """Elige música autorizada de Instagram para un reel. Nunca falla: si algo va mal, el reel sale sin música."""
+    activa, query, tendencias = music_query(post, brand)
+    if not activa or not str(getattr(client, "host", "")).endswith("facebook.com"):
+        return (None, None)
+    try:
+        tracks = client.search_audio(query) if query else []
+        if not tracks and tendencias:
+            tracks = client.search_audio(None)
+    except (InstagramError, requests.RequestException) as exc:
+        print(f"Aviso: no se pudo buscar música ({exc}); el reel sale sin música.")
+        return (None, None)
+    if not tracks:
+        return (None, None)
+    # Elección estable por pieza entre las primeras opciones, para no repetir siempre la misma canción.
+    track = tracks[int(hashlib.sha1(post.id.encode()).hexdigest(), 16) % min(len(tracks), 5)]
+    nombre = " · ".join(x for x in (track.get("title"), track.get("display_artist")) if x)
+    return (str(track["audio_id"]), nombre or str(track["audio_id"]))
+
+
 def publish_post(settings: Settings, post: Post, hashtags: dict, *, client: InstagramClient | None = None,
                  dry_run: bool = False, http: Any = None, verify_urls: bool = True) -> tuple[str, str | None, str]:
     """Publica una pieza concreta. Devuelve (media_id, permalink, caption)."""
@@ -119,7 +151,12 @@ def publish_post(settings: Settings, post: Post, hashtags: dict, *, client: Inst
     elif post.formato == "imagen":
         res = client.publish_image(urls["images"][0], caption)
     elif post.formato == "reel":
-        res = client.publish_reel(urls["video"], caption, urls.get("cover"))
+        audio_id, musica = pick_music(client, post, settings.brand)
+        if musica:
+            print(f"Música del reel: {musica}")
+        res = client.publish_reel(urls["video"], caption, urls.get("cover"), audio_id=audio_id)
+        for aviso in getattr(client, "warnings", []):
+            print(f"Aviso: {aviso}")
     elif post.formato == "historia":
         res = client.publish_story(urls["images"][0])
     else:  # pragma: no cover - validado antes

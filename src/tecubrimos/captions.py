@@ -50,6 +50,9 @@ def build_caption(post: Post, brand: dict, hashtag_sets: dict) -> str:
     parts: list[str] = [post.gancho.strip()]
     if post.cuerpo:
         parts += ["", post.cuerpo.strip()]
+    compartir = str(post.raw.get("compartir") or "").strip()
+    if compartir:
+        parts += ["", f"📩 {compartir}"]
     parts += [""] + cta_lines(post, brand)
     if post.fuentes:
         parts += ["", "Fuentes: " + "; ".join(post.fuentes) + "."]

@@ -130,6 +130,18 @@ instagram:
   # Este valor solo se usa si el token no empieza por ninguno de los dos.
   api_host: "graph.instagram.com"
   api_version: "v25.0"
+  # Música de los reels con la API de audio de Instagram (solo con token «EAA…», graph.facebook.com).
+  # Se busca por producto; si no hay resultados se usa la música en tendencia, salvo en los productos de
+  # «sin_tendencias». Si algo falla, el reel sale sin música. Una pieza puede fijar su búsqueda con
+  # «musica: "piano"» o quitarla con «musica: false».
+  musica_reels:
+    activa: true
+    busquedas:
+      salud: "uplifting"
+      vida: "acoustic"
+      decesos: "piano"
+      marca: "happy"
+    sin_tendencias: [decesos]
   # Las imágenes de Te Cubrimos son diseños gráficos, no fotos generadas por IA.
   # Si algún día publicas imágenes o vídeos generados con IA, ponlo a true.
   marcar_contenido_ia: false

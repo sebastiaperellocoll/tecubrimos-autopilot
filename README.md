@@ -5,7 +5,7 @@ Sistema de **creación y publicación automática en Instagram** para **Te Cubri
 Lo que hace, sin que nadie tenga que tocarlo:
 
 1. **Diseña las piezas** (imágenes, carruseles y reels) a partir de los textos de `content/posts.yaml`, con la identidad de Te Cubrimos y el pie legal de la correduría en cada imagen.
-2. **Publica en Instagram** en las franjas programadas (5 publicaciones + 1 reel por semana por defecto), con texto, hashtags, llamada a la acción y aviso legal.
+2. **Publica en Instagram** en las franjas programadas (4 publicaciones + 2 reels por semana por defecto; los reels, con música), con texto, hashtags, llamada a la acción y aviso legal.
 3. **Lleva el tráfico a tu portal**: la web de enlace (link en bio) manda cada visita al cotizador de salud, vida o decesos con parámetros UTM, para que sepas qué pólizas vienen de Instagram.
 4. **Publica noticias y guías en la web** (tecubrimos.com/noticias) para posicionar en Google: cada artículo sale solo el día que le toca, con su sitemap, RSS, datos estructurados e imagen para compartir.
 5. **Se mantiene solo**: renueva el token de Instagram, no repite nunca una publicación, se salta festivos y, si quieres, cada mes pide a Claude piezas nuevas para que las apruebes con un clic.
@@ -119,7 +119,11 @@ Todo se puede hacer desde la web de GitHub (lápiz ✏️ sobre el archivo → *
   titulo: "Nota interna"
   producto: salud                    # salud | vida | decesos | marca
   formato: carrusel                  # imagen | carrusel | reel
-  hashtags: autonomos                # opcional (ver hashtags.yaml)
+  hashtags: autonomos                # opcional: tema de hashtags (ver content/hashtags.yaml)
+  compartir: "Envíaselo a…"          # opcional: línea 📩 para que la reenvíen por mensaje
+  cta: "Bases y más información"     # opcional: cambia el «Calcula tu precio» del texto
+  musica: "piano"                    # opcional, solo reels: otra búsqueda de música, o false
+  borrador: true                     # opcional: se prepara, pero no se programa hasta quitarlo
   desde: "04-01"                     # opcional: ventana de fechas (MM-DD se repite cada año)
   hasta: "06-30"
   fuentes: ["Fuente del dato"]       # si das cifras
@@ -150,6 +154,8 @@ Todo se puede hacer desde la web de GitHub (lápiz ✏️ sobre el archivo → *
 | `cta` | etiqueta, titulo, texto, boton, pista |
 
 Todas admiten `fondo: claro | arena | suave | oscuro | color`. En los textos, `*así*` destaca en cursiva y color, y `**así**` en negrita. Si un texto es demasiado largo, la letra se reduce sola; si aun así no cabe, el flujo avisa.
+
+**Para llegar a más gente:** Instagram reparte cada pieza sobre todo según el tiempo de visionado, los «me gusta» y las veces que se reenvía por mensaje. Por eso hay 2 reels a la semana (jueves 20:30 y sábado 11:00), los reels llevan música autorizada de Instagram (`config/brand.yaml → instagram.musica_reels`; si algo falla, salen sin música) y las piezas más útiles terminan con una línea `compartir`. Los hashtags (máximo 5) sirven para que Instagram entienda el tema y para su buscador: usa el tema más concreto de `content/hashtags.yaml`. Para ver qué música se pondría: *Actions → Comprobar cuenta de Instagram*.
 
 **Pausar todo** (luto, crisis, vacaciones): `config/schedule.yaml → pausa_total: true`.
 **Cambiar horarios o festivos:** `config/schedule.yaml`.

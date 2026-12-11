@@ -27,7 +27,7 @@ class FakeClient:
         self.published.append(("imagen", [url], caption))
         return PublishResult("M2", "https://www.instagram.com/p/2/", "C2")
 
-    def publish_reel(self, url, caption, cover=None):
+    def publish_reel(self, url, caption, cover=None, audio_id=None):
         self.published.append(("reel", [url], caption))
         return PublishResult("M3", "https://www.instagram.com/p/3/", "C3")
 

@@ -130,3 +130,66 @@ def test_unified_login_una_sola_cuenta_y_ninguna():
     vacio = InstagramClient("", "EAAGTOKEN", host="graph.facebook.com", session=UnifiedGraph({}), sleep=lambda s: None)
     with pytest.raises(InstagramError):
         vacio.resolve_facebook_account("tecubrimosseguros")
+
+
+class MusicGraph(FakeGraph):
+    """Graph API con búsqueda de música; puede rechazar el contenedor que lleva música."""
+
+    def __init__(self, tracks=None, audio_falla=False):
+        super().__init__()
+        self.tracks = tracks if tracks is not None else [
+            {"audio_id": "A1", "title": "Sunrise", "display_artist": "Meta Sound"},
+            {"audio_id": "A2", "title": "Morning", "display_artist": "Meta Sound"}]
+        self.audio_falla = audio_falla
+
+    def get(self, url, params=None, timeout=None):
+        if url.endswith("/ig_audio"):
+            self.calls.append(("GET", url, dict(params)))
+            return Resp(200, {"audio": self.tracks})
+        return super().get(url, params, timeout)
+
+    def post(self, url, data=None, timeout=None):
+        if self.audio_falla and "audio_configuration" in (data or {}):
+            self.calls.append(("POST", url, dict(data)))
+            return Resp(400, {"error": {"message": "audio no disponible", "code": 100}})
+        return super().post(url, data, timeout)
+
+
+def test_reel_con_musica_y_vuelta_atras_sin_musica():
+    import json
+
+    g = MusicGraph()
+    c = InstagramClient("1784", "EAATOKEN", host="graph.facebook.com", session=g, sleep=lambda s: None)
+    assert [t["audio_id"] for t in c.search_audio("uplifting")] == ["A1", "A2"]
+    busqueda = [x for x in g.calls if x[1].endswith("/ig_audio")][0][2]
+    assert busqueda["audio_type"] == "music" and busqueda["user_id"] == "1784" and busqueda["search_query"] == "uplifting"
+    c.publish_reel("https://x/reel.mp4", "Hola", "https://x/cover.jpg", audio_id="A1")
+    reel = [x for x in g.calls if x[0] == "POST" and x[2].get("media_type") == "REELS"][0][2]
+    assert json.loads(reel["audio_configuration"]) == {"audio_id": "A1", "audio_volume": 100, "video_volume": 0}
+
+    # si Instagram rechaza la música, el reel se publica igual, sin ella
+    g = MusicGraph(audio_falla=True)
+    c = InstagramClient("1784", "EAATOKEN", host="graph.facebook.com", session=g, sleep=lambda s: None)
+    res = c.publish_reel("https://x/reel.mp4", "Hola", None, audio_id="A1")
+    reels = [x for x in g.calls if x[0] == "POST" and x[2].get("media_type") == "REELS"]
+    assert len(reels) == 2 and "audio_configuration" not in reels[1][2]
+    assert res.media_id.startswith("MEDIA") and c.warnings
+
+
+def test_eleccion_de_musica_por_producto(settings):
+    from tecubrimos.content import load_posts
+    from tecubrimos.publisher import pick_music
+
+    posts = {p.id: p for p in load_posts(settings.content_file)}
+    g = MusicGraph()
+    c = InstagramClient("1784", "EAATOKEN", host="graph.facebook.com", session=g, sleep=lambda s: None)
+    audio_id, nombre = pick_music(c, posts["reel-mitos-dinero"], settings.brand)
+    assert audio_id in {"A1", "A2"} and "Meta Sound" in nombre
+    # decesos: si la búsqueda no da nada, no se usa la música en tendencia
+    g = MusicGraph(tracks=[])
+    c = InstagramClient("1784", "EAATOKEN", host="graph.facebook.com", session=g, sleep=lambda s: None)
+    assert pick_music(c, posts["reel-entierro-precio"], settings.brand) == (None, None)
+    # con token de Instagram Login no hay API de audio: sin música y sin llamadas
+    g = MusicGraph()
+    c = InstagramClient("1784", "IGTOKEN", session=g, sleep=lambda s: None)
+    assert pick_music(c, posts["reel-mitos-dinero"], settings.brand) == (None, None) and not g.calls

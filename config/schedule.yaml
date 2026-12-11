@@ -3,7 +3,7 @@
 #  cada 30 minutos, aunque GitHub a veces tarda hasta 2 horas en lanzarlo:
 #  si llega antes de una franja, espera a su hora exacta; si llega después,
 #  publica la siguiente pieza de la cola mientras la franja siga abierta.
-#  Ritmo por defecto: 5 publicaciones de feed + 1 reel a la semana.
+#  Ritmo por defecto: 4 publicaciones de feed + 2 reels a la semana.
 # ─────────────────────────────────────────────────────────────────────────────
 zona_horaria: "Europe/Madrid"
 
@@ -16,9 +16,13 @@ franjas:
   - dias: [lun, mie, vie]
     hora: "13:30"
     formatos: [imagen, carrusel]
-  - dias: [mar, jue]
+  - dias: [mar]
     hora: "20:30"
     formatos: [imagen, carrusel]
+  # Dos reels a la semana: son el formato que más llega a quien aún no os sigue.
+  - dias: [jue]
+    hora: "20:30"
+    formatos: [reel]
   - dias: [sab]
     hora: "11:00"
     formatos: [reel]

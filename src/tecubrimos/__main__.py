@@ -204,6 +204,37 @@ def cmd_refresh_token(args) -> int:
     return 0
 
 
+def cmd_musica(args) -> int:
+    """Muestra la música que se pondría a los reels (solo lectura: no publica nada)."""
+    from .instagram import InstagramError
+    from .publisher import make_client, music_query
+
+    s = _settings(args)
+    client = make_client(s)
+    if not client.host.endswith("facebook.com"):
+        print("La música para reels solo está disponible con un token de graph.facebook.com («EAA…»).")
+        return 0
+    productos = [args.producto] if args.producto else ["salud", "vida", "decesos", "marca"]
+    for producto in productos:
+        from .content import Post
+        _, query, tendencias = music_query(Post(id="prueba", titulo="", producto=producto, formato="reel",
+                                                slides=[], gancho="", cuerpo=""), s.brand)
+        query = args.buscar or query
+        try:
+            tracks = client.search_audio(query) if query else []
+            origen = f"búsqueda «{query}»"
+            if not tracks and tendencias:
+                tracks, origen = client.search_audio(None), "en tendencia"
+        except InstagramError as exc:
+            print(f"✗ {producto}: la API de audio respondió con un error: {exc}")
+            return 1
+        print(f"{producto} ({origen}): {len(tracks)} canciones")
+        for t in tracks[:5]:
+            dur = int(t.get("duration_in_ms") or 0) // 1000
+            print(f"  · {t.get('title')} — {t.get('display_artist') or t.get('ig_username') or ''} ({dur} s)")
+    return 0
+
+
 def cmd_cuenta(args) -> int:
     """Comprueba el token y muestra el IG_USER_ID y el uso del límite de publicación."""
     from .instagram import InstagramError
@@ -320,6 +351,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--now", help="simular otra hora: AAAA-MM-DDTHH:MM (hora de Mallorca)")
     p.set_defaults(func=cmd_publish_due)
+
+    p = sub.add_parser("musica", help="muestra la música que se pondría a los reels (solo lectura)")
+    p.add_argument("--producto", choices=["salud", "vida", "decesos", "marca"])
+    p.add_argument("--buscar", help="busca otra palabra en lugar de la configurada")
+    p.set_defaults(func=cmd_musica)
 
     p = sub.add_parser("esperar-franja", help="si la próxima franja empieza pronto, espera a su hora exacta")
     p.add_argument("--max-minutos", type=int, default=140)
