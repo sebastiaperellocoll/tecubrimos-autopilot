@@ -4,3 +4,4 @@ PyYAML>=6.0
 requests>=2.31
 cryptography>=42
 Pillow>=10.0
+Markdown>=3.5   # «check» valida también las noticias y las páginas de la web

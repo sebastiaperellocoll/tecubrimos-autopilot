@@ -26,10 +26,11 @@ jobs:
         run: |
           PYTHONPATH=src python -m tecubrimos cuenta
           PYTHONPATH=src python -m tecubrimos probar-meta
-          PYTHONPATH=src python -m tecubrimos check
       - name: Música para los reels (solo lectura)
         continue-on-error: true
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
         run: PYTHONPATH=src python -m tecubrimos musica
+      - name: Contenido y configuración
+        run: PYTHONPATH=src python -m tecubrimos check
