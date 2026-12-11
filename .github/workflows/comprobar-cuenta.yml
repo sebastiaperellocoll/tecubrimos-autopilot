@@ -5,6 +5,11 @@ name: Comprobar cuenta de Instagram
 
 on:
   workflow_dispatch:
+    inputs:
+      buscar_musica:
+        description: "Opcional: palabra para buscar música de reels (p. ej. calm, inspiring)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -31,6 +36,9 @@ jobs:
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-        run: PYTHONPATH=src python -m tecubrimos musica
+          BUSCAR: ${{ inputs.buscar_musica }}
+        run: |
+          if [ -n "$BUSCAR" ]; then PYTHONPATH=src python -m tecubrimos musica --buscar "$BUSCAR" --n 12
+          else PYTHONPATH=src python -m tecubrimos musica; fi
       - name: Contenido y configuración
         run: PYTHONPATH=src python -m tecubrimos check

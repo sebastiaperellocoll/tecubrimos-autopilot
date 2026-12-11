@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import re
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
@@ -109,15 +110,30 @@ def music_query(post: Post, brand: dict) -> tuple[bool, str | None, bool]:
     return (True, query or None, tendencias)
 
 
+# Canciones que no encajan con una correduría (cumpleaños, Navidad, fiesta, letras de amor…).
+_MUSICA_DESCARTADA = re.compile(
+    r"birthday|cumplea|christmas|navidad|xmas|holiday|santa|halloween|wedding|boda|love|amor|disco|party|fiesta|"
+    r"la la|mariachi|bells|kids|baby|reggaet|trap|sexy|explicit|drunk|beer|vodka", re.I)
+
+
+def music_ok(track: dict) -> bool:
+    return not _MUSICA_DESCARTADA.search(f"{track.get('title') or ''} {track.get('display_artist') or ''}")
+
+
 def pick_music(client, post: Post, brand: dict) -> tuple[str | None, str | None]:
     """Elige música autorizada de Instagram para un reel. Nunca falla: si algo va mal, el reel sale sin música."""
     activa, query, tendencias = music_query(post, brand)
     if not activa or not str(getattr(client, "host", "")).endswith("facebook.com"):
         return (None, None)
+    fijas = [str(x) for x in (((brand.get("instagram") or {}).get("musica_reels") or {}).get("fijas") or {})
+             .get(post.producto) or []] if not post.raw.get("musica") else []
+    if fijas:
+        elegida = fijas[int(hashlib.sha1(post.id.encode()).hexdigest(), 16) % len(fijas)]
+        return (elegida, f"canción fija de {post.producto} ({elegida})")
     try:
-        tracks = client.search_audio(query) if query else []
+        tracks = [t for t in (client.search_audio(query) if query else []) if music_ok(t)]
         if not tracks and tendencias:
-            tracks = client.search_audio(None)
+            tracks = [t for t in client.search_audio(None) if music_ok(t)]
     except (InstagramError, requests.RequestException) as exc:
         print(f"Aviso: no se pudo buscar música ({exc}); el reel sale sin música.")
         return (None, None)

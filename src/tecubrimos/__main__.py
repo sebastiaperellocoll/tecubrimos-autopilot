@@ -207,19 +207,24 @@ def cmd_refresh_token(args) -> int:
 def cmd_musica(args) -> int:
     """Muestra la música que se pondría a los reels (solo lectura: no publica nada)."""
     from .instagram import InstagramError
-    from .publisher import make_client, music_query
+    from .publisher import make_client, music_ok, music_query
 
     s = _settings(args)
     client = make_client(s)
     if not client.host.endswith("facebook.com"):
         print("La música para reels solo está disponible con un token de graph.facebook.com («EAA…»).")
         return 0
-    productos = [args.producto] if args.producto else ["salud", "vida", "decesos", "marca"]
-    for producto in productos:
-        from .content import Post
-        _, query, tendencias = music_query(Post(id="prueba", titulo="", producto=producto, formato="reel",
-                                                slides=[], gancho="", cuerpo=""), s.brand)
-        query = args.buscar or query
+    from .content import Post
+
+    if args.buscar:   # una o varias búsquedas separadas por comas
+        tareas = [(f"«{q.strip()}»", q.strip(), False) for q in args.buscar.split(",") if q.strip()]
+    else:
+        tareas = []
+        for producto in ([args.producto] if args.producto else ["salud", "vida", "decesos", "marca"]):
+            _, query, tendencias = music_query(Post(id="prueba", titulo="", producto=producto, formato="reel",
+                                                    slides=[], gancho="", cuerpo=""), s.brand)
+            tareas.append((producto, query, tendencias))
+    for producto, query, tendencias in tareas:
         try:
             tracks = client.search_audio(query) if query else []
             origen = f"búsqueda «{query}»"
@@ -228,10 +233,11 @@ def cmd_musica(args) -> int:
         except InstagramError as exc:
             print(f"✗ {producto}: la API de audio respondió con un error: {exc}")
             return 1
-        print(f"{producto} ({origen}): {len(tracks)} canciones")
-        for t in tracks[:5]:
+        validas = [t for t in tracks if music_ok(t)]
+        print(f"{producto} ({origen}): {len(tracks)} canciones, {len(validas)} válidas para la marca")
+        for t in validas[:args.n]:
             dur = int(t.get("duration_in_ms") or 0) // 1000
-            print(f"  · {t.get('title')} — {t.get('display_artist') or t.get('ig_username') or ''} ({dur} s)")
+            print(f"  · {t.get('title')} — {t.get('display_artist') or t.get('ig_username') or ''} ({dur} s) · id {t.get('audio_id')}")
     return 0
 
 
@@ -355,6 +361,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("musica", help="muestra la música que se pondría a los reels (solo lectura)")
     p.add_argument("--producto", choices=["salud", "vida", "decesos", "marca"])
     p.add_argument("--buscar", help="busca otra palabra en lugar de la configurada")
+    p.add_argument("--n", type=int, default=8, help="cuántas canciones mostrar")
     p.set_defaults(func=cmd_musica)
 
     p = sub.add_parser("esperar-franja", help="si la próxima franja empieza pronto, espera a su hora exacta")
