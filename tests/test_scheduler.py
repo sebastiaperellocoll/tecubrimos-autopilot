@@ -67,13 +67,14 @@ def test_calendar_places_everything_once(settings):
     assert len(ids) == len(set(ids)) == len([p for p in posts if not p.borrador])
 
 
-def test_borradores_nunca_se_programan(settings):
-    from tecubrimos.content import load_posts
 
+def test_borradores_nunca_se_programan(settings):
     posts = load_posts(settings.content_file)
-    sorteo = next(p for p in posts if p.id == "sorteo-navidad-smartbox")
-    assert sorteo.borrador
-    # el día de su ventana, la franja se la lleva otra pieza
-    assert next_post(posts, set(), date(2026, 12, 14), ("imagen", "carrusel")).id != sorteo.id
-    sorteo.borrador = False
-    assert next_post(posts, set(), date(2026, 12, 14), ("imagen", "carrusel")).id == sorteo.id
+    dia = date(2026, 12, 14)
+    primera = next_post(posts, set(), dia, ("imagen", "carrusel"))
+    primera.borrador = True
+    # mientras sea un borrador, la franja se la lleva la siguiente pieza
+    assert next_post(posts, set(), dia, ("imagen", "carrusel")).id != primera.id
+    assert primera.id not in {p.id for _, p in project_calendar(posts, set(), dia, settings.schedule, days=200)}
+    primera.borrador = False
+    assert next_post(posts, set(), dia, ("imagen", "carrusel")).id == primera.id

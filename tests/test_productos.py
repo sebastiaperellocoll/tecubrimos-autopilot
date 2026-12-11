@@ -129,27 +129,48 @@ def test_about_page_404_and_sitemap(settings, tmp_path):
     assert '<meta name="robots" content="noindex">' in error and 'href="/seguro-de-salud/"' in error
 
 
-def test_bases_del_sorteo_y_aviso_en_portada(settings, tmp_path):
+
+BASES_PRUEBA = """---
+titulo: "Bases de un sorteo de prueba"
+h1: "Bases del sorteo de prueba"
+descripcion: "Bases de un sorteo de prueba en Instagram: quién puede participar, cómo hacerlo, fechas, premio, entrega y protección de datos."
+entradilla: "Sorteo gratuito de prueba."
+actualizado: 2026-12-10
+pieza: "hola-somos-tecubrimos"
+aviso: "Sorteo de prueba en marcha."
+aviso_enlace: "https://www.instagram.com/tecubrimosseguros/"
+aviso_desde: "2026-12-14T13:30:00+01:00"
+aviso_hasta: "2026-12-20T23:59:59+01:00"
+---
+## Bases
+
+""" + ("Texto de las bases del sorteo de prueba con Servibroker Perelló como organizador. " * 30) + "\n"
+
+
+def test_paginas_legales_y_aviso_en_portada(settings, tmp_path):
+    from datetime import date
+
     from tecubrimos.build import avisos_portada, legal_dir
     from tecubrimos.content import load_posts
     from tecubrimos.productos import load_paginas
 
+    legal_dir(settings).mkdir(parents=True, exist_ok=True)
+    (legal_dir(settings) / "sorteo-prueba.md").write_text(BASES_PRUEBA, encoding="utf-8")
     out = tmp_path / "dist"
     build_site(settings, out, today=HOY)
-    bases = (out / "sorteo" / "index.html").read_text(encoding="utf-8")
-    assert '<meta name="robots" content="noindex, follow">' in bases
-    assert "B07775638" in bases and "libera a Instagram" in bases and "Easypromos" in bases
-    assert "/sorteo/" not in (out / "sitemap.xml").read_text(encoding="utf-8")
-    # mientras la pieza sea un borrador, la portada no anuncia el sorteo
-    assert 'class="aviso"' not in (out / "index.html").read_text(encoding="utf-8")
+    bases = (out / "sorteo-prueba" / "index.html").read_text(encoding="utf-8")
+    assert '<meta name="robots" content="noindex, follow">' in bases and "Servibroker Perelló" in bases
+    assert "sorteo-prueba" not in (out / "sitemap.xml").read_text(encoding="utf-8")
+    assert 'class="aviso"' in (out / "index.html").read_text(encoding="utf-8")
 
     legales = load_paginas(legal_dir(settings))
     posts = load_posts(settings.content_file)
-    for p in posts:
-        if p.id == "sorteo-navidad-smartbox":
-            p.borrador = False
     avisos = avisos_portada(legales, posts, HOY)
-    assert avisos and avisos[0]["bases"] == "sorteo/" and avisos[0]["desde"].startswith("2026-12-14T13:30")
-    # pasado el último día, el aviso ya no se genera
-    from datetime import date
+    assert avisos and avisos[0]["bases"] == "sorteo-prueba/" and avisos[0]["desde"].startswith("2026-12-14T13:30")
+    # si la pieza es un borrador, o ya pasó el último día, no hay aviso
+    for p in posts:
+        p.borrador = p.id == "hola-somos-tecubrimos"
+    assert avisos_portada(legales, posts, HOY) == []
+    for p in posts:
+        p.borrador = False
     assert avisos_portada(legales, posts, date(2026, 12, 21)) == []
