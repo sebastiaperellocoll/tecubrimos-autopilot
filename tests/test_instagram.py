@@ -176,19 +176,34 @@ def test_reel_con_musica_y_vuelta_atras_sin_musica():
     assert res.media_id.startswith("MEDIA") and c.warnings
 
 
+
 def test_eleccion_de_musica_por_producto(settings):
+    import copy
+
     from tecubrimos.content import load_posts
-    from tecubrimos.publisher import pick_music
+    from tecubrimos.publisher import music_ok, pick_music
 
     posts = {p.id: p for p in load_posts(settings.content_file)}
+    fijas = settings.brand["instagram"]["musica_reels"]["fijas"]
+    # con canciones fijas no hace falta buscar
     g = MusicGraph()
     c = InstagramClient("1784", "EAATOKEN", host="graph.facebook.com", session=g, sleep=lambda s: None)
-    audio_id, nombre = pick_music(c, posts["reel-mitos-dinero"], settings.brand)
-    assert audio_id in {"A1", "A2"} and "Meta Sound" in nombre
+    audio_id, _ = pick_music(c, posts["reel-entierro-precio"], settings.brand)
+    assert audio_id in fijas["decesos"] and not g.calls
+
+    # sin canciones fijas: busca y descarta las que no encajan con la marca
+    brand = copy.deepcopy(settings.brand)
+    brand["instagram"]["musica_reels"]["fijas"] = {}
+    g = MusicGraph(tracks=[{"audio_id": "X", "title": "Happy Birthday Piano"},
+                           {"audio_id": "A1", "title": "Sunrise", "display_artist": "Meta Sound"}])
+    c = InstagramClient("1784", "EAATOKEN", host="graph.facebook.com", session=g, sleep=lambda s: None)
+    audio_id, nombre = pick_music(c, posts["reel-mitos-dinero"], brand)
+    assert audio_id == "A1" and "Meta Sound" in nombre
+    assert not music_ok({"title": "Holiday Bells"}) and music_ok({"title": "Peaceful Piano"})
     # decesos: si la búsqueda no da nada, no se usa la música en tendencia
     g = MusicGraph(tracks=[])
     c = InstagramClient("1784", "EAATOKEN", host="graph.facebook.com", session=g, sleep=lambda s: None)
-    assert pick_music(c, posts["reel-entierro-precio"], settings.brand) == (None, None)
+    assert pick_music(c, posts["reel-entierro-precio"], brand) == (None, None)
     # con token de Instagram Login no hay API de audio: sin música y sin llamadas
     g = MusicGraph()
     c = InstagramClient("1784", "IGTOKEN", session=g, sleep=lambda s: None)

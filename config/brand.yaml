@@ -131,11 +131,17 @@ instagram:
   api_host: "graph.instagram.com"
   api_version: "v25.0"
   # Música de los reels con la API de audio de Instagram (solo con token «EAA…», graph.facebook.com).
-  # Se busca por producto; si no hay resultados se usa la música en tendencia, salvo en los productos de
-  # «sin_tendencias». Si algo falla, el reel sale sin música. Una pieza puede fijar su búsqueda con
-  # «musica: "piano"» o quitarla con «musica: false».
+  # Cada producto usa una de sus canciones «fijas» (instrumentales elegidas del catálogo autorizado de
+  # Instagram el 11-12-2026; para ver otras: Actions → Comprobar cuenta de Instagram → buscar_musica).
+  # Una pieza puede pedir otra búsqueda con «musica: "piano"» o quitarla con «musica: false»; las búsquedas
+  # descartan canciones de cumpleaños, Navidad, fiesta o amor. Si algo falla, el reel sale sin música.
   musica_reels:
     activa: true
+    fijas:
+      salud:   ["1540755600953104", "617195401283615", "976299230340697"]     # Stardust · Catch The Spirit · Someday (instrumentales)
+      vida:    ["177945734116924", "1598698241796540", "4067782200155864"]    # Beautiful (Instrumental) · Acoustic Daybreak · Morning Magic
+      decesos: ["2477944699150252", "134367083941949", "2901292166597584"]   # Peaceful Piano · Moments Emotional · Luna
+      marca:   ["1579921342191993", "1704551184273568", "9513789255356881"]   # Motive · Waves · Power On (instrumentales)
     busquedas:
       salud: "uplifting"
       vida: "acoustic"
