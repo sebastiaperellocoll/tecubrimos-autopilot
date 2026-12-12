@@ -1,0 +1,675 @@
+{
+  "posts": {
+    "navidad-tranquilidad": {
+      "formato": "imagen",
+      "files": [
+        "01.jpg"
+      ],
+      "digest": "cb6a1eb313caf8e9",
+      "cache": true
+    },
+    "fin-ano-checklist": {
+      "formato": "imagen",
+      "files": [
+        "01.jpg"
+      ],
+      "digest": "920ca1c9b2eef76f",
+      "cache": true
+    },
+    "reel-propositos-2027": {
+      "formato": "reel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "cover.jpg",
+        "reel.mp4"
+      ],
+      "digest": "79525fe7ac7675b6",
+      "cache": true
+    },
+    "cuesta-enero-revisa": {
+      "formato": "carrusel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg"
+      ],
+      "digest": "5fde727b7b0113bd",
+      "cache": true
+    },
+    "san-valentin-vida": {
+      "formato": "imagen",
+      "files": [
+        "01.jpg"
+      ],
+      "digest": "8c85b2aca50b8fa0",
+      "cache": true
+    },
+    "hola-somos-tecubrimos": {
+      "formato": "carrusel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg",
+        "05.jpg"
+      ],
+      "digest": "a7b056fbff4eb241",
+      "cache": true
+    },
+    "espera-124-dias": {
+      "formato": "imagen",
+      "files": [
+        "01.jpg"
+      ],
+      "digest": "9901246d9a54d9c1",
+      "cache": true
+    },
+    "hipoteca-seguro-banco": {
+      "formato": "carrusel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg",
+        "05.jpg"
+      ],
+      "digest": "f8ac4aaa4aa149f7",
+      "cache": true
+    },
+    "que-cubre-decesos": {
+      "formato": "carrusel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg",
+        "05.jpg"
+      ],
+      "digest": "a5404e916cef04d5",
+      "cache": true
+    },
+    "autonomo-desgrava-500": {
+      "formato": "imagen",
+      "files": [
+        "01.jpg"
+      ],
+      "digest": "47f2fc562476792b",
+      "cache": true
+    },
+    "reel-te-cubrimos": {
+      "formato": "reel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg",
+        "cover.jpg",
+        "reel.mp4"
+      ],
+      "digest": "8817f00f86fb872b",
+      "cache": true
+    },
+    "reel-mitos-dinero": {
+      "formato": "reel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg",
+        "05.jpg",
+        "cover.jpg",
+        "reel.mp4"
+      ],
+      "digest": "be4de7eaf5cb1d4e",
+      "cache": true
+    },
+    "mito-vida-no-paga": {
+      "formato": "imagen",
+      "files": [
+        "01.jpg"
+      ],
+      "digest": "4151b79d0e7cdaae",
+      "cache": true
+    },
+    "copago-si-o-no": {
+      "formato": "carrusel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg"
+      ],
+      "digest": "05bca0520fda8d7c",
+      "cache": true
+    },
+    "que-es-correduria": {
+      "formato": "carrusel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg",
+        "05.jpg"
+      ],
+      "digest": "71e09061ed70892f",
+      "cache": true
+    },
+    "decesos-padres-poliza": {
+      "formato": "imagen",
+      "files": [
+        "01.jpg"
+      ],
+      "digest": "c2d09f3db0600172",
+      "cache": true
+    },
+    "salud-empresa-retribucion": {
+      "formato": "carrusel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg",
+        "05.jpg"
+      ],
+      "digest": "1f507edfd82a837d",
+      "cache": true
+    },
+    "reel-3-errores-vida": {
+      "formato": "reel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg",
+        "05.jpg",
+        "cover.jpg",
+        "reel.mp4"
+      ],
+      "digest": "4cdb0a55597f88c8",
+      "cache": true
+    },
+    "reel-seguro-vida-oculto": {
+      "formato": "reel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg",
+        "05.jpg",
+        "cover.jpg",
+        "reel.mp4"
+      ],
+      "digest": "ac5ea43793bb6b17",
+      "cache": true
+    },
+    "carencias-explicadas": {
+      "formato": "carrusel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg",
+        "05.jpg"
+      ],
+      "digest": "0bdb9e1e2598e56e",
+      "cache": true
+    },
+    "frase-cuidar": {
+      "formato": "imagen",
+      "files": [
+        "01.jpg"
+      ],
+      "digest": "549bce043ed40be5",
+      "cache": true
+    },
+    "vida-cuanto-capital": {
+      "formato": "carrusel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg"
+      ],
+      "digest": "3d07dca4b5481130",
+      "cache": true
+    },
+    "dato-decesos-22m": {
+      "formato": "imagen",
+      "files": [
+        "01.jpg"
+      ],
+      "digest": "821c13f2dbcefba2",
+      "cache": true
+    },
+    "salud-preguntas-antes": {
+      "formato": "carrusel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg"
+      ],
+      "digest": "03e365d6eb3dda18",
+      "cache": true
+    },
+    "reel-decesos-abuelos": {
+      "formato": "reel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg",
+        "cover.jpg",
+        "reel.mp4"
+      ],
+      "digest": "7028996bb231ed49",
+      "cache": true
+    },
+    "revisamos-tus-seguros": {
+      "formato": "imagen",
+      "files": [
+        "01.jpg"
+      ],
+      "digest": "9acde28ab9bcb95f",
+      "cache": true
+    },
+    "vida-prima-edad": {
+      "formato": "imagen",
+      "files": [
+        "01.jpg"
+      ],
+      "digest": "28a22f3c13d19859",
+      "cache": true
+    },
+    "autonomo-requisitos": {
+      "formato": "carrusel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg",
+        "05.jpg"
+      ],
+      "digest": "91174040a2f9bdb8",
+      "cache": true
+    },
+    "mito-decesos-caro": {
+      "formato": "imagen",
+      "files": [
+        "01.jpg"
+      ],
+      "digest": "d3f65b9e899b3bda",
+      "cache": true
+    },
+    "checklist-familia-papeles": {
+      "formato": "carrusel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg"
+      ],
+      "digest": "d76faf499b1b3554",
+      "cache": true
+    },
+    "reel-salud-espera": {
+      "formato": "reel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg",
+        "cover.jpg",
+        "reel.mp4"
+      ],
+      "digest": "b801d5ec8159d3ea",
+      "cache": true
+    },
+    "reel-empresa-seguro-medico": {
+      "formato": "reel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg",
+        "05.jpg",
+        "cover.jpg",
+        "reel.mp4"
+      ],
+      "digest": "bed174520f6758cb",
+      "cache": true
+    },
+    "oficinas-cerca": {
+      "formato": "imagen",
+      "files": [
+        "01.jpg"
+      ],
+      "digest": "499e5210c44fe8b3",
+      "cache": true
+    },
+    "vida-fin-de-mes": {
+      "formato": "imagen",
+      "files": [
+        "01.jpg"
+      ],
+      "digest": "08369ce5843c0cd9",
+      "cache": true
+    },
+    "cuadro-medico-reembolso": {
+      "formato": "carrusel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg"
+      ],
+      "digest": "45eaad82880ef697",
+      "cache": true
+    },
+    "decesos-toda-familia": {
+      "formato": "imagen",
+      "files": [
+        "01.jpg"
+      ],
+      "digest": "74c97ad3466e436e",
+      "cache": true
+    },
+    "hipoteca-bonificacion": {
+      "formato": "carrusel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg",
+        "05.jpg"
+      ],
+      "digest": "d187f874839586ca",
+      "cache": true
+    },
+    "reel-correduria": {
+      "formato": "reel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg",
+        "05.jpg",
+        "cover.jpg",
+        "reel.mp4"
+      ],
+      "digest": "071083c285537522",
+      "cache": true
+    },
+    "salud-con-ninos": {
+      "formato": "carrusel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg"
+      ],
+      "digest": "316ccc8db915d047",
+      "cache": true
+    },
+    "frase-despedirse": {
+      "formato": "imagen",
+      "files": [
+        "01.jpg"
+      ],
+      "digest": "73400fdec928037f",
+      "cache": true
+    },
+    "vida-autonomos": {
+      "formato": "imagen",
+      "files": [
+        "01.jpg"
+      ],
+      "digest": "bec00fa957952901",
+      "cache": true
+    },
+    "diccionario-seguros": {
+      "formato": "carrusel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg"
+      ],
+      "digest": "67cddd8104f44258",
+      "cache": true
+    },
+    "decesos-primeras-horas": {
+      "formato": "carrusel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg",
+        "05.jpg"
+      ],
+      "digest": "421d8fb6287982ff",
+      "cache": true
+    },
+    "reel-hipoteca": {
+      "formato": "reel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg",
+        "cover.jpg",
+        "reel.mp4"
+      ],
+      "digest": "249ec27133657a73",
+      "cache": true
+    },
+    "reel-sin-beneficiario": {
+      "formato": "reel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg",
+        "05.jpg",
+        "cover.jpg",
+        "reel.mp4"
+      ],
+      "digest": "18483b68ae6d7a44",
+      "cache": true
+    },
+    "salud-despues-60": {
+      "formato": "carrusel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg"
+      ],
+      "digest": "234f8919464a7c7d",
+      "cache": true
+    },
+    "mito-vida-joven": {
+      "formato": "imagen",
+      "files": [
+        "01.jpg"
+      ],
+      "digest": "fe16dd1a574740d3",
+      "cache": true
+    },
+    "decesos-traslado-origen": {
+      "formato": "imagen",
+      "files": [
+        "01.jpg"
+      ],
+      "digest": "fbcc97fbe4e898dc",
+      "cache": true
+    },
+    "salud-que-no-cubre": {
+      "formato": "carrusel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg"
+      ],
+      "digest": "a0c4928feba8829b",
+      "cache": true
+    },
+    "como-trabajamos": {
+      "formato": "carrusel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg"
+      ],
+      "digest": "dff23c2da8f48a4b",
+      "cache": true
+    },
+    "reel-cuanto-cuesta-salud": {
+      "formato": "reel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "cover.jpg",
+        "reel.mp4"
+      ],
+      "digest": "279361e2e8d1bb6c",
+      "cache": true
+    },
+    "dato-especialista-97": {
+      "formato": "imagen",
+      "files": [
+        "01.jpg"
+      ],
+      "digest": "008374adde19ebe5",
+      "cache": true
+    },
+    "vida-beneficiarios": {
+      "formato": "imagen",
+      "files": [
+        "01.jpg"
+      ],
+      "digest": "efbd73c22840de73",
+      "cache": true
+    },
+    "decesos-tipos-prima": {
+      "formato": "carrusel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg"
+      ],
+      "digest": "e61e20579bc335e3",
+      "cache": true
+    },
+    "salud-cambiar-compania": {
+      "formato": "imagen",
+      "files": [
+        "01.jpg"
+      ],
+      "digest": "d2682dc93a5ebe7b",
+      "cache": true
+    },
+    "frase-vida-para-otros": {
+      "formato": "imagen",
+      "files": [
+        "01.jpg"
+      ],
+      "digest": "86327f6a71800c6b",
+      "cache": true
+    },
+    "reel-decesos-30s": {
+      "formato": "reel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg",
+        "cover.jpg",
+        "reel.mp4"
+      ],
+      "digest": "66abe9143d70f2aa",
+      "cache": true
+    },
+    "reel-entierro-precio": {
+      "formato": "reel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg",
+        "05.jpg",
+        "cover.jpg",
+        "reel.mp4"
+      ],
+      "digest": "373fd296061edd17",
+      "cache": true
+    },
+    "decesos-revisar-antigua": {
+      "formato": "imagen",
+      "files": [
+        "01.jpg"
+      ],
+      "digest": "77918ba5475a3ca0",
+      "cache": true
+    },
+    "vida-invalidez": {
+      "formato": "carrusel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg"
+      ],
+      "digest": "90e29aa0a747560c",
+      "cache": true
+    },
+    "salud-ampliar-familia": {
+      "formato": "imagen",
+      "files": [
+        "01.jpg"
+      ],
+      "digest": "76ba245677de08d8",
+      "cache": true
+    },
+    "personas-con-cara": {
+      "formato": "imagen",
+      "files": [
+        "01.jpg"
+      ],
+      "digest": "e24249a2a5b5ceb9",
+      "cache": true
+    },
+    "vida-capital-decreciente": {
+      "formato": "imagen",
+      "files": [
+        "01.jpg"
+      ],
+      "digest": "68fd1e2fa5905401",
+      "cache": true
+    },
+    "reel-autonomos": {
+      "formato": "reel",
+      "files": [
+        "01.jpg",
+        "02.jpg",
+        "03.jpg",
+        "04.jpg",
+        "cover.jpg",
+        "reel.mp4"
+      ],
+      "digest": "0eaad3e9ad59e6c4",
+      "cache": true
+    },
+    "pregunta-dudas": {
+      "formato": "imagen",
+      "files": [
+        "01.jpg"
+      ],
+      "digest": "9e098b8f9c112cb0",
+      "cache": true
+    }
+  }
+}
