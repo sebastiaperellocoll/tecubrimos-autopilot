@@ -323,3 +323,34 @@ body {
 .fmt-vertical .tpl-portada .title, .fmt-vertical.tpl-portada .title { font-size: 140px; }
 .fmt-vertical .big { font-size: 330px; }
 .fmt-vertical .bottom { font-size: 22px; }
+
+/* ── Vídeo real de fondo (reels) ──────────────────────────────
+   La diapositiva se captura con fondo transparente y va encima del clip (ya con el color de marca).
+   Degradado de tinta arriba (logo) y abajo (texto) para que todo se lea sobre cualquier imagen. */
+.bg-video { --bg: transparent; --fg: var(--cream); --fg-2: rgba(251,245,236,.88); --accent: var(--ochre); --line: rgba(251,245,236,.30); }
+.bg-video .glow { display: none; }
+.bg-video .canvas::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg,
+    rgba(28,36,49,.74) 0%, rgba(28,36,49,.56) 11%, rgba(28,36,49,.38) 18%, rgba(28,36,49,0) 28%,
+    rgba(28,36,49,0) 38%, rgba(28,36,49,.50) 54%, rgba(28,36,49,.84) 70%, rgba(28,36,49,.94) 100%);
+}
+/* Texto abajo; el pequeño margen evita que la cursiva de los títulos asome por debajo de la caja */
+.bg-video .main { justify-content: flex-end !important; padding-bottom: 16px; }
+/* Hilo de brasa encima del texto cuando no hay etiqueta (que ya lleva su punto de brasa) */
+.bg-video .main:not(:has(.kicker))::before {
+  content: ""; display: block; flex: 0 0 auto;
+  width: 108px; height: 9px; border-radius: 5px; margin-bottom: 40px;
+  background: linear-gradient(90deg, var(--ochre), var(--ember));
+}
+.bg-video .title, .bg-video .body, .bg-video .subtitle, .bg-video .kicker, .bg-video .big {
+  text-shadow: 0 2px 30px rgba(28,36,49,.45);
+}
+.bg-video .pill { --pill-bg: var(--p); --pill-fg: #fff; }
+.bg-video .button { --btn-bg: var(--cream); --btn-fg: var(--ink); }
+.bg-video .swipe .arrow { background: var(--cream); color: var(--ink); }
+.bg-video .item .n { background: var(--ochre); color: var(--ink); }
+.bg-video .item .dot { background: var(--ochre); }
+.fmt-vertical.bg-video .title { font-size: 112px; }
+.fmt-vertical.bg-video.tpl-portada .title { font-size: 128px; }
+.fmt-vertical.bg-video .big { font-size: 280px; }

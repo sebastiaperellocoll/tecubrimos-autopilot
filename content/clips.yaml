@@ -1,0 +1,177 @@
+# ─────────────────────────────────────────────────────────────
+# Vídeos reales para los reels (fondos de vídeo con la capa de marca encima)
+# ─────────────────────────────────────────────────────────────
+# Origen: Pexels (pexels.com). Licencia: uso comercial gratuito, sin atribución obligatoria
+# (aquí guardamos autor y página igualmente). Reglas que respetamos al elegir y rotular clips:
+#   · Nada de personas reconocibles en situación negativa o «enfermas» (pacientes, dolor, malas noticias).
+#     Para los mensajes de «error» o «problema», mejor manos y objetos que caras.
+#   · Nada que dé a entender que las personas del vídeo recomiendan la marca (no usarlas como «clientes»).
+#   · Nada de marcas o logotipos visibles.
+#
+# Uso en content/posts.yaml, en cualquier diapositiva de un reel:
+#     - plantilla: texto
+#       clip: calculadora-billetes
+#       titulo: ...
+# Si el clip no se ha podido descargar, esa diapositiva sale con el fondo de marca de siempre.
+#
+# Campos:
+#   pexels       id del vídeo en Pexels
+#   archivo      mp4 directo (videos.pexels.com); si falla se prueba la descarga normal de Pexels
+#                o la API (si existe el secreto PEXELS_API_KEY)
+#   inicio       segundo del vídeo desde el que se usa (por defecto 0)
+#   encuadre     solo para vídeos horizontales: qué parte se recorta para el 9:16
+#                (0 = izquierda, 0.5 = centro, 1 = derecha)
+#   productos    para qué productos encaja (orientativo)
+clips:
+
+  # ── Familia y hogar (vida, marca) ──────────────────────────
+  familia-puzle:
+    pexels: 8747770
+    autor: Pavel Danilyuk
+    pagina: https://www.pexels.com/video/a-father-solving-a-puzzle-with-his-kids-8747770/
+    archivo: https://videos.pexels.com/video-files/8747770/8747770-uhd_1440_2560_25fps.mp4
+    inicio: 2
+    descripcion: Padre y dos hijos haciendo un puzle en el suelo de casa.
+    productos: [vida, marca]
+
+  familia-cocina:
+    pexels: 5429648
+    autor: Werner Pfennig
+    pagina: https://www.pexels.com/video/young-woman-kissing-her-child-and-husband-5429648/
+    archivo: https://videos.pexels.com/video-files/5429648/5429648-uhd_1440_2560_25fps.mp4
+    inicio: 1
+    descripcion: Familia joven en la cocina, abrazos y cariño.
+    productos: [vida, salud, marca]
+
+  familia-habitacion:
+    pexels: 9870994
+    autor: Ron Lach
+    pagina: https://www.pexels.com/video/family-of-three-sitting-on-bed-9870994/
+    archivo: https://videos.pexels.com/video-files/9870994/9870994-uhd_1440_2732_25fps.mp4
+    inicio: 4
+    descripcion: Padres e hija en una habitación infantil, ambiente cálido.
+    productos: [vida, salud, marca]
+
+  familia-casa-nueva:
+    pexels: 7646536
+    autor: Alena Darmel
+    pagina: https://www.pexels.com/video/a-family-looking-at-a-house-7646536/
+    archivo: https://videos.pexels.com/video-files/7646536/7646536-uhd_1440_2560_25fps.mp4
+    inicio: 0
+    descripcion: Familia abrazada delante de su casa nueva (vídeo corto, 4 s).
+    productos: [vida, marca]
+
+  # ── Dinero, papeles y firmas (vida, decesos, marca) ────────
+  calculadora-billetes:
+    pexels: 6266261
+    autor: Tima Miroshnichenko
+    pagina: https://www.pexels.com/video/close-up-shot-of-a-woman-counting-money-using-calculator-6266261/
+    archivo: https://videos.pexels.com/video-files/6266261/6266261-uhd_1440_2560_25fps.mp4
+    inicio: 1
+    descripcion: Mano con calculadora y billetes sobre la mesa (sin caras).
+    productos: [vida, decesos, marca]
+
+  calculadora-portatil:
+    pexels: 7688135
+    autor: Kindel Media
+    pagina: https://www.pexels.com/video/a-person-using-a-calculator-7688135/
+    archivo: https://videos.pexels.com/video-files/7688135/7688135-uhd_1440_2560_30fps.mp4
+    inicio: 1
+    descripcion: Manos con calculadora y portátil (sin caras).
+    productos: [vida, salud, marca]
+
+  formulario-boli:
+    pexels: 8478747
+    autor: ArtHouse Studio
+    pagina: https://www.pexels.com/video/a-person-filling-up-a-form-8478747/
+    archivo: https://videos.pexels.com/video-files/8478747/8478747-uhd_2560_1440_25fps.mp4
+    inicio: 3
+    encuadre: 0.5
+    descripcion: Mano escribiendo en un documento con bolígrafo (horizontal, se recorta).
+    productos: [vida, salud, decesos]
+
+  formulario-sol:
+    pexels: 7981941
+    autor: Kindel Media
+    pagina: https://www.pexels.com/video/a-person-assisting-another-person-in-filling-out-a-form-7981941/
+    archivo: https://videos.pexels.com/video-files/7981941/7981941-uhd_2560_1440_30fps.mp4
+    inicio: 1
+    encuadre: 0.5
+    descripcion: Manos rellenando un formulario en una mesa con luz natural (horizontal).
+    productos: [vida, salud, marca]
+
+  formulario-carpeta:
+    pexels: 8060739
+    autor: Pavel Danilyuk
+    pagina: https://www.pexels.com/video/close-up-footage-of-a-person-filling-up-the-form-8060739/
+    archivo: https://videos.pexels.com/video-files/8060739/8060739-uhd_2560_1440_25fps.mp4
+    inicio: 1
+    encuadre: 0.5
+    descripcion: Primer plano de una mano escribiendo en un formulario con carpeta (horizontal).
+    productos: [vida, salud]
+
+  firma-contrato:
+    pexels: 7735908
+    autor: Mikhail Nilov
+    pagina: https://www.pexels.com/video/person-signing-a-contract-7735908/
+    archivo: https://videos.pexels.com/video-files/7735908/7735908-hd_1080_1920_25fps.mp4
+    inicio: 1
+    descripcion: Firma de un documento en una oficina.
+    productos: [vida, decesos, marca]
+
+  firma-casa:
+    pexels: 7646360
+    autor: Alena Darmel
+    pagina: https://www.pexels.com/video/man-signing-a-contract-to-buy-a-house-7646360/
+    archivo: https://videos.pexels.com/video-files/7646360/7646360-uhd_2560_1440_25fps.mp4
+    inicio: 1
+    encuadre: 0.5
+    descripcion: Pareja firmando el contrato de su casa (horizontal).
+    productos: [vida, marca]
+
+  # ── Salud ──────────────────────────────────────────────────
+  medico-consulta:
+    pexels: 7579338
+    autor: cottonbro studio
+    pagina: https://www.pexels.com/video/doctor-talking-to-the-patient-7579338/
+    archivo: https://videos.pexels.com/video-files/7579338/7579338-uhd_1440_2732_25fps.mp4
+    inicio: 2
+    descripcion: Consulta tranquila entre médico y paciente.
+    productos: [salud]
+
+  medica-consulta:
+    pexels: 7581435
+    autor: cottonbro studio
+    pagina: https://www.pexels.com/video/a-doctor-talking-to-her-patient-7581435/
+    archivo: https://videos.pexels.com/video-files/7581435/7581435-uhd_1440_2732_25fps.mp4
+    inicio: 2
+    descripcion: Médica preparando una revisión en consulta.
+    productos: [salud]
+
+  # ── El tiempo y la espera ──────────────────────────────────
+  reloj-arena:
+    pexels: 7944932
+    autor: Ron Lach
+    pagina: https://www.pexels.com/video/a-hourglass-7944932/
+    archivo: https://videos.pexels.com/video-files/7944932/7944932-uhd_1440_2732_25fps.mp4
+    inicio: 2
+    descripcion: Reloj de arena con una rama, tono sepia.
+    productos: [salud, vida, decesos]
+
+  reloj-arena-antiguo:
+    pexels: 31112120
+    autor: Israyosoy S.
+    pagina: https://www.pexels.com/video/antique-hourglass-with-flowing-sand-31112120/
+    archivo: https://videos.pexels.com/video-files/31112120/13293234_1080_1920_30fps.mp4
+    inicio: 3
+    descripcion: Reloj de arena antiguo con la arena cayendo, primer plano.
+    productos: [salud, vida, decesos]
+
+  reloj-agujas:
+    pexels: 7034335
+    autor: Tima Miroshnichenko
+    pagina: https://www.pexels.com/video/close-up-of-clock-hands-7034335/
+    archivo: https://videos.pexels.com/video-files/7034335/7034335-hd_1080_1920_25fps.mp4
+    inicio: 1
+    descripcion: Agujas de un reloj en primer plano.
+    productos: [salud, vida, decesos]

@@ -10,6 +10,7 @@ from jinja2 import Environment, FileSystemLoader, Undefined, select_autoescape
 from markupsafe import Markup, escape
 from PIL import Image
 
+from .clips import available, load_clips
 from .config import Settings
 from .content import Post
 
@@ -98,7 +99,8 @@ class RenderResult:
     images: list[Path]          # JPEG listos para Instagram (en orden)
     video: Path | None = None   # MP4 si es un reel
     cover: Path | None = None   # portada del reel
-    warnings: list[str] | None = None
+    warnings: list[str] | None = None   # problemas que hay que corregir (texto que no cabe…)
+    notes: list[str] | None = None      # avisos informativos (p. ej. falta un vídeo y se usa el fondo de marca)
 
 
 class Renderer:
@@ -122,6 +124,7 @@ class Renderer:
         brand_dir = settings.root / "brand"
         self.logo_dark = _inline_svg(brand_dir / "logo.svg")
         self.logo_light = _inline_svg(brand_dir / "logo-cream.svg")
+        self.clip_catalog = load_clips(settings)
         self._pw = None
         self._browser = None
         self._page = None
@@ -147,7 +150,7 @@ class Renderer:
     # ── HTML ──────────────────────────────────────────────────
     def slide_html(self, post: Post, index: int, bg: str) -> str:
         slide = post.slides[index]
-        dark = bg in ("oscuro", "color")
+        dark = bg in ("oscuro", "color", "video")
         product = post.producto
         pill = None
         if product != "marca":
@@ -170,7 +173,7 @@ class Renderer:
         )
 
     # ── Captura ───────────────────────────────────────────────
-    def _shoot(self, html: str, size: tuple[int, int], png_path: Path) -> bool:
+    def _shoot(self, html: str, size: tuple[int, int], png_path: Path, transparent: bool = False) -> bool:
         assert self._page is not None, "Usa Renderer dentro de un bloque «with»"
         w, h = size
         html_path = self.work_dir / (png_path.parent.name + "-" + png_path.stem + ".html")
@@ -180,8 +183,27 @@ class Renderer:
         self._page.wait_for_selector('body[data-ready="1"]', timeout=20000)
         overflow = self._page.get_attribute("body", "data-overflow") == "1"
         png_path.parent.mkdir(parents=True, exist_ok=True)
-        self._page.screenshot(path=str(png_path), full_page=False)
+        self._page.screenshot(path=str(png_path), full_page=False, omit_background=transparent)
         return not overflow
+
+    def clip_specs(self, post: Post) -> tuple[list, list[str]]:
+        """Vídeo de fondo de cada diapositiva (solo reels) y avisos si falta alguno."""
+        from .video import ClipSpec
+
+        specs: list = []
+        notes: list[str] = []
+        for i, s in enumerate(post.slides):
+            spec = None
+            cid = s.data.get("clip")
+            if cid and post.formato == "reel":
+                clip = self.clip_catalog.get(str(cid))
+                path = available(self.settings, clip) if clip else None
+                if path:
+                    spec = ClipSpec(path=path, start=clip.inicio, encuadre=clip.encuadre)
+                else:
+                    notes.append(f"[{post.id}] diapositiva {i + 1}: no está el vídeo «{cid}»; sale con el fondo de marca")
+            specs.append(spec)
+        return specs, notes
 
     def render_post(self, post: Post, out_root: Path, make_video: bool = True) -> RenderResult:
         out_dir = Path(out_root) / post.id
@@ -190,30 +212,43 @@ class Renderer:
         out_dir.mkdir(parents=True, exist_ok=True)
         warnings: list[str] = []
         bgs = backgrounds_for(post)
+        specs, notes = self.clip_specs(post)
+        bgs = ["video" if spec else bg for bg, spec in zip(bgs, specs)]
         pngs: list[Path] = []
         for i in range(len(post.slides)):
             png = out_dir / f"{i + 1:02d}.png"
-            ok = self._shoot(self.slide_html(post, i, bgs[i]), post.size, png)
+            ok = self._shoot(self.slide_html(post, i, bgs[i]), post.size, png, transparent=bgs[i] == "video")
             if not ok:
                 warnings.append(f"[{post.id}] la diapositiva {i + 1} no cabe ni reduciendo el texto: acórtalo")
             pngs.append(png)
 
-        result = RenderResult(post_id=post.id, images=[], warnings=warnings)
+        result = RenderResult(post_id=post.id, images=[], warnings=warnings, notes=notes)
         if post.formato == "reel":
+            from .video import make_reel, still_frame
+
+            # Fotogramas fijos (JPEG) de cada diapositiva: los de vídeo, con un fotograma real debajo
+            stills: list[Path] = []
+            for png, spec in zip(pngs, specs):
+                if spec:
+                    flat = png.with_name(png.stem + "-fijo.png")
+                    still_frame(spec, png, flat)
+                    stills.append(flat)
+                else:
+                    stills.append(png)
             cover = out_dir / "cover.jpg"
-            to_jpeg(pngs[0], cover)
+            to_jpeg(stills[0], cover)
             result.cover = cover
             if make_video:
-                from .video import make_reel
-
                 video = out_dir / "reel.mp4"
-                make_reel(pngs, video)
+                make_reel(pngs, video, clips=specs)
                 result.video = video
             result.images = [cover]
             # Conservamos los fotogramas como JPEG por si quieres revisarlos o reutilizarlos
-            for p in pngs:
-                to_jpeg(p, p.with_suffix(".jpg"))
-                p.unlink()
+            for png, still in zip(pngs, stills):
+                to_jpeg(still, png.with_suffix(".jpg"))
+                png.unlink()
+                if still != png:
+                    still.unlink()
         else:
             for p in pngs:
                 jpg = p.with_suffix(".jpg")

@@ -57,6 +57,28 @@ jobs:
       - name: Validar contenidos
         run: PYTHONPATH=src python -m tecubrimos check
 
+      # Vídeos reales de fondo para los reels (content/clips.yaml). Si alguno no se descarga,
+      # esas diapositivas salen con el fondo de marca y la web se publica igual.
+      - name: Caché de vídeos de fondo
+        uses: actions/cache@v4
+        with:
+          path: build/clips
+          key: clips-${{ hashFiles('content/clips.yaml') }}
+          restore-keys: clips-
+
+      - name: Descargar vídeos de fondo
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: PYTHONPATH=src python -m tecubrimos clips --todos --muestrario build/muestrario-clips.jpg
+
+      - name: Guardar muestrario de clips
+        uses: actions/upload-artifact@v4
+        with:
+          name: muestrario-clips
+          path: build/muestrario-clips.jpg
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Generar web y piezas
         run: PYTHONPATH=src python -m tecubrimos build --out dist --cache .render-cache --strict
 

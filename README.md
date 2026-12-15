@@ -155,6 +155,8 @@ Todo se puede hacer desde la web de GitHub (lápiz ✏️ sobre el archivo → *
 
 Todas admiten `fondo: claro | arena | suave | oscuro | color`. En los textos, `*así*` destaca en cursiva y color, y `**así**` en negrita. Si un texto es demasiado largo, la letra se reduce sola; si aun así no cabe, el flujo avisa.
 
+**Reels con vídeo real de fondo:** en cualquier diapositiva de un reel, añade `clip: <nombre>` con un vídeo de `content/clips.yaml` (familias, firmas, calculadora, consulta médica, reloj de arena…). El vídeo se recorta a 9:16, se le da el color de marca (negros tinta, blancos crema) y encima van el logo, la etiqueta del producto y el texto en crema y ocre sobre un degradado de tinta. Las diapositivas sin `clip` (datos, cierre) siguen siendo gráficas, así que la pieza sigue siendo reconocible. Los vídeos son de [Pexels](https://www.pexels.com/license/) (uso comercial gratuito); al añadir uno nuevo, apunta su id, autor y enlace, y respeta sus reglas: nada de personas reconocibles en situación negativa o enfermas, nada que parezca que recomiendan la marca y nada de logotipos de otras marcas. Si un vídeo no se puede descargar, esa diapositiva sale con el fondo de marca y la publicación no se para. En cada ejecución de *Web y piezas* queda un **muestrario** de todos los clips (*Actions → la ejecución → Artifacts → muestrario-clips*) para elegir de un vistazo. Si un día queréis grabar vídeos propios de la oficina o el equipo, se añaden igual al catálogo.
+
 **Para llegar a más gente:** Instagram reparte cada pieza sobre todo según el tiempo de visionado, los «me gusta» y las veces que se reenvía por mensaje. Por eso hay 2 reels a la semana (jueves 20:30 y sábado 11:00), los reels llevan música autorizada de Instagram (`config/brand.yaml → instagram.musica_reels`; si algo falla, salen sin música) y las piezas más útiles terminan con una línea `compartir`. Los hashtags (máximo 5) sirven para que Instagram entienda el tema y para su buscador: usa el tema más concreto de `content/hashtags.yaml`. Para ver qué música se pondría: *Actions → Comprobar cuenta de Instagram*.
 
 **Pausar todo** (luto, crisis, vacaciones): `config/schedule.yaml → pausa_total: true`.
@@ -239,7 +241,8 @@ Lo que tenéis que vigilar vosotros:
 pip install -r requirements.txt && python -m playwright install chromium
 export PYTHONPATH=src
 python -m tecubrimos check                         # valida todo
-python -m tecubrimos build                         # genera dist/ (web + 60 piezas + reels)
+python -m tecubrimos clips --todos                 # descarga los vídeos de fondo de los reels
+python -m tecubrimos build                         # genera dist/ (web + piezas + reels)
 python -m tecubrimos preview --start 2026-12-14    # cuadrícula del perfil + calendario.csv en build/
 python -m tecubrimos caption hipoteca-seguro-banco # ver el texto de una pieza
 python -m tecubrimos publish-due --dry-run         # simular la franja actual

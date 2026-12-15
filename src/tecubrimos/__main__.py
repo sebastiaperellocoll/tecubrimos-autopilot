@@ -3,6 +3,7 @@
 Ejemplos:
   python -m tecubrimos check                       # valida configuración y contenidos
   python -m tecubrimos build                       # genera dist/ (web + imágenes + reels)
+  python -m tecubrimos clips                       # descarga los vídeos de fondo de los reels
   python -m tecubrimos preview                     # cuadrícula del perfil + calendario
   python -m tecubrimos caption hipoteca-seguro-banco
   python -m tecubrimos publish-due --dry-run       # simula la publicación de la franja actual
@@ -33,9 +34,12 @@ def _settings(args):
 
 def cmd_check(args) -> int:
     s = _settings(args)
+    from .clips import load_clips, validate_clips
+
     posts = load_posts(s.content_file)
     hashtags = load_yaml(s.hashtags_file)
-    errors = validate_posts(posts, hashtags)
+    catalog = load_clips(s)
+    errors = validate_posts(posts, hashtags, clips=catalog) + validate_clips(catalog)
     for p in posts:
         cap = build_caption(p, s.brand, hashtags)
         errors += [f"[{p.id}] {e}" for e in caption_problems(cap)]
@@ -103,11 +107,45 @@ def cmd_build(args) -> int:
         res = build_media(s, out, only=args.only, limit=args.limit, make_video=not args.no_video,
                           cache_dir=Path(args.cache) if args.cache else None)
         print(f"✓ {res['posts']} piezas en {out / 'media'}")
+        for n in res.get("notes") or []:
+            print(f"  · {n}")
         for w in res["warnings"]:
             print(f"  ⚠ {w}")
         if res["warnings"] and args.strict:
             return 1
     print(f"✓ Web en {out / 'index.html'}")
+    return 0
+
+
+def cmd_clips(args) -> int:
+    """Descarga los vídeos de stock que usan los reels (y opcionalmente un muestrario para elegir)."""
+    from .clips import clips_dir, contact_sheet, download_clips, load_clips, used_clip_ids, validate_clips
+
+    s = _settings(args)
+    catalog = load_clips(s)
+    errors = validate_clips(catalog)
+    for e in errors:
+        print(f"  ✗ {e}")
+    if args.ids:
+        ids = args.ids
+    elif args.todos:
+        ids = list(catalog)
+    else:
+        ids = used_clip_ids(load_posts(s.content_file))
+    if not ids:
+        print("Ningún reel usa vídeos de fondo todavía.")
+        return 1 if errors else 0
+    print(f"Vídeos de fondo ({len(ids)}) → {clips_dir(s)}")
+    res = download_clips(s, ids)
+    for cid, msg in res["ok"]:
+        print(f"  ✓ {cid}: {msg}")
+    for cid, msg in res["failed"]:
+        print(f"  ⚠ {cid}: {msg} (esas diapositivas saldrán con el fondo de marca)")
+    if args.muestrario:
+        sheet = contact_sheet(s, Path(args.muestrario), ids)
+        print(f"✓ Muestrario: {sheet}" if sheet else "  (no hay clips descargados para el muestrario)")
+    if errors or (args.estricto and res["failed"]):
+        return 1
     return 0
 
 
@@ -339,6 +377,13 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--cache", help="carpeta de caché para no volver a renderizar lo que no cambia")
     p.add_argument("--strict", action="store_true", help="falla si algún texto no cabe")
     p.set_defaults(func=cmd_build)
+
+    p = sub.add_parser("clips", help="descarga los vídeos de stock de los reels (content/clips.yaml)")
+    p.add_argument("ids", nargs="*", help="solo estos clips (por defecto, los que usan los reels)")
+    p.add_argument("--todos", action="store_true", help="todo el catálogo, se use o no")
+    p.add_argument("--muestrario", help="guarda una hoja con un fotograma de cada clip (JPEG)")
+    p.add_argument("--estricto", action="store_true", help="falla si alguno no se puede descargar")
+    p.set_defaults(func=cmd_clips)
 
     p = sub.add_parser("preview", help="cuadrícula del perfil y calendario proyectado")
     p.add_argument("--start", help="fecha de inicio AAAA-MM-DD (por defecto, hoy)")

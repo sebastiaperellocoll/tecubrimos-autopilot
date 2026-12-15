@@ -508,17 +508,21 @@ publicaciones:
   formato: reel
   diapositivas:
     - plantilla: portada
+      clip: familia-puzle
       titulo: "3 errores al contratar un *seguro de vida*"
     - plantilla: texto
+      clip: calculadora-billetes
       etiqueta: "Error 1"
       titulo: "Elegir el capital a ojo."
       cuerpo: "Piensa en deudas, hijos y los años que necesitarían ayuda."
     - plantilla: texto
       fondo: suave
+      clip: formulario-boli
       etiqueta: "Error 2"
       titulo: "Responder deprisa el cuestionario de salud."
       cuerpo: "Una respuesta inexacta puede darte problemas el día que más importa."
     - plantilla: texto
+      clip: firma-contrato
       etiqueta: "Error 3"
       titulo: "Firmar el primero que te ofrecen."
       cuerpo: "Entre compañías hay diferencias grandes de precio y coberturas."
@@ -875,6 +879,7 @@ publicaciones:
   fuentes: ["Ministerio de Sanidad, SISLE-SNS (datos a 30/06/2026)"]
   diapositivas:
     - plantilla: portada
+      clip: reloj-arena
       titulo: "¿*124 días* esperando una operación?"
     - plantilla: dato
       etiqueta: "España"
@@ -884,6 +889,7 @@ publicaciones:
       fuente: "Ministerio de Sanidad, SISLE-SNS, datos a 30/06/2026"
     - plantilla: texto
       fondo: suave
+      clip: medico-consulta
       titulo: "Con un seguro de salud…"
       cuerpo: "…accedes a especialistas y pruebas por la vía privada."
     - plantilla: cta

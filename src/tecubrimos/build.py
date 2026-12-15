@@ -408,21 +408,39 @@ p {{ font-size:26px; margin:0; color:rgba(251,245,236,.82); }}
     return out / "assets" / "og.jpg"
 
 
-def _digest(post: Post, settings: Settings) -> str:
-    """Huella del contenido + plantillas: si no cambia, no hace falta volver a renderizar."""
+def _digest(post: Post, settings: Settings, catalog: dict | None = None) -> str:
+    """Huella del contenido + plantillas: si no cambia, no hace falta volver a renderizar.
+
+    En los reels cuenta también el montaje de vídeo y los clips (y si ya están descargados: cuando un
+    clip que faltaba llega, la pieza se vuelve a generar con él).
+    """
+    from .clips import available, load_clips
+
     h = hashlib.sha256()
     h.update(json.dumps(post.raw, sort_keys=True, ensure_ascii=False, default=str).encode())
     for f in sorted(settings.templates_dir.glob("*")):
         h.update(f.read_bytes())
     h.update((settings.root / "config" / "brand.yaml").read_bytes())
+    if post.formato == "reel":
+        h.update((Path(__file__).parent / "video.py").read_bytes())
+        clip_ids = [str(s.data["clip"]) for s in post.slides if s.data.get("clip")]
+        if clip_ids:
+            catalog = catalog if catalog is not None else load_clips(settings)
+            for cid in clip_ids:
+                clip = catalog.get(cid)
+                h.update((clip.fingerprint() if clip else f"?{cid}").encode())
+                h.update(b"1" if clip and available(settings, clip) else b"0")
     return h.hexdigest()[:16]
 
 
 def build_media(settings: Settings, out: Path, only: list[str] | None = None, limit: int | None = None,
                 make_video: bool = True, cache_dir: Path | None = None) -> dict:
+    from .clips import load_clips, validate_clips
+
     posts = load_posts(settings.content_file)
     hashtags = load_yaml(settings.hashtags_file)
-    errors = validate_posts(posts, hashtags)
+    catalog = load_clips(settings)
+    errors = validate_posts(posts, hashtags, clips=catalog) + validate_clips(catalog)
     if errors:
         raise ValueError("Hay errores en content/posts.yaml:\n  - " + "\n  - ".join(errors))
     if only:
@@ -433,10 +451,11 @@ def build_media(settings: Settings, out: Path, only: list[str] | None = None, li
     media_root.mkdir(parents=True, exist_ok=True)
     manifest: dict = {"posts": {}}
     warnings: list[str] = []
+    notes: list[str] = []
     cache_dir = Path(cache_dir) if cache_dir else None
     with Renderer(settings) as renderer:
         for post in posts:
-            digest = _digest(post, settings)
+            digest = _digest(post, settings, catalog)
             cached = cache_dir / post.id if cache_dir else None
             if cached and (cached / ".digest").exists() and (cached / ".digest").read_text() == digest:
                 shutil.copytree(cached, media_root / post.id, dirs_exist_ok=True)
@@ -445,6 +464,7 @@ def build_media(settings: Settings, out: Path, only: list[str] | None = None, li
                 continue
             res = renderer.render_post(post, media_root, make_video=make_video)
             warnings += res.warnings or []
+            notes += res.notes or []
             (media_root / post.id / ".digest").write_text(digest)
             if cached:
                 shutil.copytree(media_root / post.id, cached, dirs_exist_ok=True)
@@ -452,4 +472,4 @@ def build_media(settings: Settings, out: Path, only: list[str] | None = None, li
             manifest["posts"][post.id] = {"formato": post.formato, "files": files, "digest": digest}
             print(f"  ✓ {post.id} ({post.formato}, {len(post.slides)} diapositiva/s)")
     (media_root / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
-    return {"posts": len(manifest["posts"]), "warnings": warnings}
+    return {"posts": len(manifest["posts"]), "warnings": warnings, "notes": notes}

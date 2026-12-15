@@ -151,8 +151,11 @@ def load_posts(path: Path) -> list[Post]:
     return [post_from_dict(item) for item in (items or [])]
 
 
-def validate_posts(posts: list[Post], hashtag_sets: dict | None = None) -> list[str]:
-    """Devuelve la lista de errores (vacía si todo está bien)."""
+def validate_posts(posts: list[Post], hashtag_sets: dict | None = None, clips: dict | None = None) -> list[str]:
+    """Devuelve la lista de errores (vacía si todo está bien).
+
+    `clips`: catálogo de vídeos (content/clips.yaml) para comprobar los «clip:» de las diapositivas.
+    """
     errors: list[str] = []
     seen: set[str] = set()
     hashtag_sets = hashtag_sets or {}
@@ -193,6 +196,12 @@ def validate_posts(posts: list[Post], hashtag_sets: dict | None = None) -> list[
                     errors.append(f"{stag}: falta el campo '{req}'")
             if s.background and s.background not in BACKGROUNDS:
                 errors.append(f"{stag}: fondo '{s.background}' no válido ({', '.join(BACKGROUNDS)})")
+            cid = s.data.get("clip")
+            if cid is not None:
+                if p.formato != "reel":
+                    errors.append(f"{stag}: «clip» (vídeo de fondo) solo se usa en reels")
+                elif clips is not None and str(cid) not in clips:
+                    errors.append(f"{stag}: el clip «{cid}» no está en content/clips.yaml")
             if s.template == "lista" and len(s.data.get("puntos") or []) > 6:
                 errors.append(f"{stag}: máximo 6 puntos por lista")
             if s.template == "compara":
