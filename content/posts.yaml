@@ -58,6 +58,7 @@ publicaciones:
   hasta: "2027-01-25"
   diapositivas:
     - plantilla: portada
+      clip: paseo-bosque
       titulo: "Propósito para *2027*: cuidarte de verdad."
     - plantilla: lista
       titulo: "Empieza por aquí"
@@ -550,6 +551,7 @@ publicaciones:
   diapositivas:
     - plantilla: portada
       fondo: oscuro
+      clip: caja-recuerdos
       titulo: "¿Y si tenía un *seguro de vida* y nadie lo sabe?"
     - plantilla: texto
       titulo: "Hay un registro oficial."
@@ -716,12 +718,15 @@ publicaciones:
   formato: reel
   diapositivas:
     - plantilla: portada
+      clip: abuela-punto
       titulo: "Lo que nuestros *abuelos* tenían claro."
     - plantilla: texto
+      clip: abuelo-ajedrez
       titulo: "Tenerlo previsto."
       cuerpo: "Para que, el día que toque, la familia solo tenga que despedirse."
     - plantilla: texto
       fondo: suave
+      clip: abuelos-nietos
       titulo: "Hoy sigue siendo igual."
       cuerpo: "Un seguro de decesos se ocupa del servicio y de los trámites, según lo contratado."
     - plantilla: cta

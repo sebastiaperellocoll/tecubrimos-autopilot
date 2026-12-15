@@ -85,7 +85,7 @@ def test_la_huella_cambia_cuando_llega_el_clip(project, tmp_path):
     settings = _settings_with_clips(project, tmp_path / "clips")
     post = next(p for p in load_posts(settings.content_file) if p.id == "reel-3-errores-vida")
     antes = _digest(post, settings)
-    clip = load_clips(settings)["familia-puzle"]
+    clip = load_clips(settings)[post.slides[0].data["clip"]]
     _fake_clip(tmp_path / "clips" / clip.filename)
     assert _digest(post, settings) != antes
 
@@ -118,7 +118,6 @@ def test_reel_con_video_real_de_fondo(project, tmp_path):
     assert ImageStat.Stat(portada.convert("L").crop((0, 400, 1080, 900))).stddev[0] > 20
 
     # Sin el clip, la diapositiva sale con el fondo de marca y queda anotado
-    for f in (tmp_path / "clips").glob("familia-puzle-*"):
-        f.unlink()
+    (tmp_path / "clips" / catalog[ids[0]].filename).unlink()
     res = build_media(settings, tmp_path / "dist2", only=[post.id], make_video=False)
-    assert any("familia-puzle" in n for n in res["notes"]) and res["warnings"] == []
+    assert any(ids[0] in n for n in res["notes"]) and res["warnings"] == []

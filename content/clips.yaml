@@ -52,6 +52,61 @@ clips:
     descripcion: Familia abrazada delante de su casa nueva (vídeo corto, 4 s).
     productos: [vida, marca]
 
+  # ── Abuelos y generaciones (decesos, vida) ─────────────────
+  abuela-punto:
+    pexels: 6531990
+    autor: Nataliya Vaitkevich
+    pagina: https://www.pexels.com/video/grandmother-teaching-knitting-to-her-granddaughter-6531990/
+    archivo: https://videos.pexels.com/video-files/6531990/6531990-hd_1080_1920_30fps.mp4
+    inicio: 1
+    descripcion: Abuela enseñando a hacer punto a su nieta, en casa.
+    productos: [decesos, vida, marca]
+
+  abuelo-ajedrez:
+    pexels: 7788820
+    autor: Kampus Production
+    pagina: https://www.pexels.com/video/elderly-man-teaching-a-boy-to-play-chess-7788820/
+    archivo: https://videos.pexels.com/video-files/7788820/7788820-uhd_1440_2560_25fps.mp4
+    inicio: 1
+    descripcion: Abuelo enseñando a su nieto a jugar al ajedrez (pensar jugadas por adelantado).
+    productos: [decesos, vida]
+
+  abuelos-nietos:
+    pexels: 8308600
+    autor: Mikhail Nilov
+    pagina: https://www.pexels.com/video/grandparents-watching-their-grandchildren-play-with-stuffed-animals-8308600/
+    archivo: https://videos.pexels.com/video-files/8308600/8308600-hd_1080_1920_25fps.mp4
+    inicio: 2
+    descripcion: Abuelos mirando cómo juegan sus nietos con peluches.
+    productos: [decesos, vida, salud]
+
+  abuela-flores:
+    pexels: 5960702
+    autor: cottonbro studio
+    pagina: https://www.pexels.com/video/a-grandmother-talking-to-her-granddaughter-about-flowers-5960702/
+    archivo: https://videos.pexels.com/video-files/5960702/5960702-uhd_1440_2732_25fps.mp4
+    inicio: 2
+    descripcion: Abuela y nieta con flores en un jardín, luz cálida.
+    productos: [decesos, salud]
+
+  caja-recuerdos:
+    pexels: 34393391
+    autor: fish socks
+    pagina: https://www.pexels.com/video/vintage-family-photos-in-a-memory-box-34393391/
+    archivo: https://videos.pexels.com/video-files/34393391/14569982_1440_2560_30fps.mp4
+    inicio: 1
+    descripcion: Caja con fotos familiares antiguas (sin caras reconocibles en primer plano).
+    productos: [vida, decesos]
+
+  fotos-polaroid:
+    pexels: 5561640
+    autor: Tima Miroshnichenko
+    pagina: https://www.pexels.com/video/hands-holding-photographs-close-up-5561640/
+    archivo: https://videos.pexels.com/video-files/5561640/5561640-uhd_1440_2560_25fps.mp4
+    inicio: 1
+    descripcion: Mano sosteniendo fotos instantáneas, primer plano.
+    productos: [vida, decesos, marca]
+
   # ── Dinero, papeles y firmas (vida, decesos, marca) ────────
   calculadora-billetes:
     pexels: 6266261
@@ -118,6 +173,34 @@ clips:
     archivo: https://videos.pexels.com/video-files/7579338/7579338-uhd_1440_2732_25fps.mp4
     inicio: 2
     descripcion: Consulta tranquila entre médico y paciente.
+    productos: [salud]
+
+  # ── Cuidarse (salud) ───────────────────────────────────────
+  paseo-bosque:
+    pexels: 34611148
+    autor: Matthias Groeneveld
+    pagina: https://www.pexels.com/video/serene-morning-walk-in-a-sunlit-forest-34611148/
+    archivo: https://videos.pexels.com/video-files/34611148/14668401_1080_1920_30fps.mp4
+    inicio: 3
+    descripcion: Paseo por un bosque con sol de mañana.
+    productos: [salud, marca]
+
+  paseo-amanecer:
+    pexels: 18089046
+    autor: Matthias Groeneveld
+    pagina: https://www.pexels.com/video/a-man-walking-down-a-path-with-the-sun-shining-behind-him-18089046/
+    archivo: https://videos.pexels.com/video-files/18089046/18089046-hd_1080_1920_30fps.mp4
+    inicio: 2
+    descripcion: Persona caminando por un sendero con niebla al amanecer.
+    productos: [salud, marca]
+
+  paseo-parque-otono:
+    pexels: 34517792
+    autor: Ugur Tandogan
+    pagina: https://www.pexels.com/video/woman-walking-in-sunny-park-during-autumn-34517792/
+    archivo: https://videos.pexels.com/video-files/34517792/14624660_1080_1920_60fps.mp4
+    inicio: 0
+    descripcion: Paseo por un parque soleado en otoño, con hojas cayendo.
     productos: [salud]
 
   # ── El tiempo y la espera ──────────────────────────────────
