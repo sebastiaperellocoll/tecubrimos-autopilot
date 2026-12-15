@@ -148,7 +148,7 @@ class Renderer:
                 self._pw.stop()
 
     # ── HTML ──────────────────────────────────────────────────
-    def slide_html(self, post: Post, index: int, bg: str) -> str:
+    def slide_html(self, post: Post, index: int, bg: str, con_video: bool = False) -> str:
         slide = post.slides[index]
         dark = bg in ("oscuro", "color", "video")
         product = post.producto
@@ -170,6 +170,7 @@ class Renderer:
             logo=Markup(self.logo_light if dark else self.logo_dark),
             legal=self.brand["legal"]["pie_imagen"],
             fonts=self.settings.fonts_dir.resolve().as_uri(),
+            con_video=con_video,
         )
 
     # ── Captura ───────────────────────────────────────────────
@@ -217,7 +218,8 @@ class Renderer:
         pngs: list[Path] = []
         for i in range(len(post.slides)):
             png = out_dir / f"{i + 1:02d}.png"
-            ok = self._shoot(self.slide_html(post, i, bgs[i]), post.size, png, transparent=bgs[i] == "video")
+            html = self.slide_html(post, i, bgs[i], con_video=any(specs))
+            ok = self._shoot(html, post.size, png, transparent=bgs[i] == "video")
             if not ok:
                 warnings.append(f"[{post.id}] la diapositiva {i + 1} no cabe ni reduciendo el texto: acórtalo")
             pngs.append(png)

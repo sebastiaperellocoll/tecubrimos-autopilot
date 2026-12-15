@@ -346,7 +346,7 @@ body {
 .bg-video .title, .bg-video .body, .bg-video .subtitle, .bg-video .kicker, .bg-video .big {
   text-shadow: 0 2px 30px rgba(28,36,49,.45);
 }
-.bg-video .pill { --pill-bg: var(--p); --pill-fg: #fff; }
+.bg-video .pill, .con-video .pill { --pill-bg: var(--p); --pill-fg: #fff; }  /* igual en todo el reel */
 .bg-video .button { --btn-bg: var(--cream); --btn-fg: var(--ink); }
 .bg-video .swipe .arrow { background: var(--cream); color: var(--ink); }
 .bg-video .item .n { background: var(--ochre); color: var(--ink); }

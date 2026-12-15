@@ -82,6 +82,12 @@ jobs:
       - name: Generar web y piezas
         run: PYTHONPATH=src python -m tecubrimos build --out dist --cache .render-cache --strict
 
+      - name: Muestrario de clips en la web (para revisarlo sin descargar nada)
+        run: |
+          if [ -f build/muestrario-clips.jpg ]; then
+            mkdir -p dist/media/_clips && cp build/muestrario-clips.jpg dist/media/_clips/muestrario.jpg
+          fi
+
       - name: Publicar en la rama gh-pages
         env:
           GH_TOKEN: ${{ github.token }}
