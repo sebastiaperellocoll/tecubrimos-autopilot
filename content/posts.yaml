@@ -1179,7 +1179,7 @@ publicaciones:
   hashtags: autonomos
   diapositivas:
     - plantilla: texto
-      clip: panadero-horno
+      clip: carpintero
       etiqueta: "Autónomos"
       titulo: "Si tu negocio depende de ti, *tu familia también*."
       cuerpo: "Un seguro de vida (con invalidez, según póliza) protege a los tuyos si un día no puedes seguir trabajando."
@@ -1202,7 +1202,7 @@ publicaciones:
   fuentes: ["Ley 35/2006 del IRPF, art. 30"]
   diapositivas:
     - plantilla: portada
-      clip: carpintero
+      clip: calculadora-portatil
       titulo: "Autónomo: tu seguro de salud *puede desgravar*."
     - plantilla: dato
       cifra: "500"
