@@ -331,12 +331,17 @@ body {
 .bg-video .glow { display: none; }
 .bg-video .canvas::before {
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  /* --texto: dónde empieza el texto (lo calcula fit.js); el degradado oscurece justo por encima */
   background: linear-gradient(180deg,
     rgba(28,36,49,.74) 0%, rgba(28,36,49,.56) 11%, rgba(28,36,49,.38) 18%, rgba(28,36,49,0) 28%,
-    rgba(28,36,49,0) 38%, rgba(28,36,49,.50) 54%, rgba(28,36,49,.84) 70%, rgba(28,36,49,.94) 100%);
+    rgba(28,36,49,0) calc(var(--texto, 54%) - 16%),
+    rgba(28,36,49,.50) var(--texto, 54%),
+    rgba(28,36,49,.84) calc(var(--texto, 54%) + 16%),
+    rgba(28,36,49,.94) 100%);
 }
 /* Texto abajo; el pequeño margen evita que la cursiva de los títulos asome por debajo de la caja */
 .bg-video .main { justify-content: flex-end !important; padding-bottom: 16px; }
+.bg-video .source { margin-top: 0; }
 /* Hilo de brasa encima del texto cuando no hay etiqueta (que ya lleva su punto de brasa) */
 .bg-video .main:not(:has(.kicker))::before {
   content: ""; display: block; flex: 0 0 auto;

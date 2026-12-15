@@ -230,3 +230,189 @@ clips:
     inicio: 1
     descripcion: Agujas de un reloj en primer plano.
     productos: [salud, vida, decesos]
+
+  # ── Añadidos para alternar estáticas y vídeos (diciembre de 2026) ──
+  pareja-abrazo:
+    pexels: 4774825
+    autor: Pavel Danilyuk
+    pagina: https://www.pexels.com/video/video-of-couple-hugging-each-other-4774825/
+    archivo: https://videos.pexels.com/video-files/4774825/4774825-hd_1080_1920_30fps.mp4
+    inicio: 1
+    descripcion: Pareja abrazándose en casa.
+    productos: [vida, marca]
+
+  pareja-planos:
+    pexels: 7817201
+    autor: Pavel Danilyuk
+    pagina: https://www.pexels.com/video/couple-planning-their-new-home-7817201/
+    archivo: https://videos.pexels.com/video-files/7817201/7817201-hd_1080_1920_25fps.mp4
+    inicio: 2
+    descripcion: Pareja joven planeando su casa nueva.
+    productos: [vida]
+
+  llaves-casa:
+    pexels: 7817162
+    autor: Pavel Danilyuk
+    pagina: https://www.pexels.com/video/a-realtor-handing-over-the-house-key-7817162/
+    archivo: https://videos.pexels.com/video-files/7817162/7817162-hd_1080_1920_25fps.mp4
+    inicio: 2
+    descripcion: Entrega de llaves de una casa a una pareja.
+    productos: [vida]
+
+  madre-hija-abrazo:
+    pexels: 6032730
+    autor: olia danilevich
+    pagina: https://www.pexels.com/video/mother-and-daughter-hugging-and-kissing-each-other-6032730/
+    archivo: https://videos.pexels.com/video-files/6032730/6032730-hd_1080_1920_25fps.mp4
+    inicio: 1
+    descripcion: Madre e hija abrazándose en el sofá.
+    productos: [marca, salud, vida]
+
+  familia-cena:
+    pexels: 6305037
+    autor: Kampus Production
+    pagina: https://www.pexels.com/video/family-having-nice-dinner-together-at-home-6305037/
+    archivo: https://videos.pexels.com/video-files/6305037/6305037-uhd_2560_1440_25fps.mp4
+    inicio: 1
+    encuadre: 0.5
+    descripcion: Familia cenando en casa (horizontal).
+    productos: [vida, marca]
+
+  familia-reencuentro:
+    pexels: 6149761
+    autor: RDNE Stock project
+    pagina: https://www.pexels.com/video/grandparents-greeting-their-family-6149761/
+    archivo: https://videos.pexels.com/video-files/6149761/6149761-hd_1920_1080_30fps.mp4
+    inicio: 1
+    encuadre: 0.5
+    descripcion: Los abuelos reciben a la familia en el jardín (horizontal).
+    productos: [decesos, vida]
+
+  padres-sofa:
+    pexels: 5684422
+    autor: Tima Miroshnichenko
+    pagina: https://www.pexels.com/video/elderly-couple-sitting-on-couch-while-using-laptops-5684422/
+    archivo: https://videos.pexels.com/video-files/5684422/5684422-uhd_1440_2560_25fps.mp4
+    inicio: 1
+    descripcion: Pareja mayor tranquila en el sofá de casa.
+    productos: [decesos, salud]
+
+  manos-mayores:
+    pexels: 6624500
+    autor: Alex Green
+    pagina: https://www.pexels.com/video/elderly-people-holding-hands-6624500/
+    archivo: https://videos.pexels.com/video-files/6624500/6624500-uhd_1440_2560_24fps.mp4
+    inicio: 1
+    descripcion: Manos de una pareja mayor, con cariño (sin caras).
+    productos: [decesos, vida]
+
+  flor-blanca:
+    pexels: 6109231
+    autor: Polina Kovaleva
+    pagina: https://www.pexels.com/video/feeling-the-softness-of-the-petals-6109231/
+    archivo: https://videos.pexels.com/video-files/6109231/6109231-hd_1080_1920_25fps.mp4
+    inicio: 2
+    descripcion: Manos sosteniendo una flor blanca (sin caras).
+    productos: [decesos]
+
+  mar-atardecer:
+    pexels: 6202759
+    autor: Trippy Clicker
+    pagina: https://www.pexels.com/video/panning-shot-of-the-sea-at-sunset-6202759/
+    archivo: https://videos.pexels.com/video-files/6202759/6202759-hd_1080_1920_30fps.mp4
+    inicio: 2
+    descripcion: Mar en calma al atardecer.
+    productos: [decesos, marca]
+
+  padre-hombros-casa:
+    pexels: 7883984
+    autor: Pavel Danilyuk
+    pagina: https://www.pexels.com/video/man-carrying-a-child-on-his-shoulders-7883984/
+    archivo: https://videos.pexels.com/video-files/7883984/7883984-uhd_2560_1440_25fps.mp4
+    inicio: 1
+    encuadre: 0.5
+    descripcion: Padre con su hijo a hombros en un salón cálido (horizontal).
+    productos: [salud, vida]
+
+  padre-hombros-calle:
+    pexels: 6622779
+    autor: Keira Burton
+    pagina: https://www.pexels.com/video/a-video-of-a-father-carrying-his-son-on-his-shoulder-while-walking-6622779/
+    archivo: https://videos.pexels.com/video-files/6622779/6622779-uhd_1440_2560_24fps.mp4
+    inicio: 1
+    descripcion: Padre paseando con su hijo a hombros.
+    productos: [vida]
+
+  panadero-horno:
+    pexels: 39488723
+    autor: Havvanur Akın
+    pagina: https://www.pexels.com/video/traditional-bread-making-by-wood-fired-oven-39488723/
+    archivo: https://videos.pexels.com/video-files/39488723/16821495_1080_1920_60fps.mp4
+    inicio: 1
+    descripcion: Manos de panadero junto a un horno de leña (sin caras).
+    productos: [vida, salud]
+
+  carpintero:
+    pexels: 6789896
+    autor: Tima Miroshnichenko
+    pagina: https://www.pexels.com/video/carpenter-working-in-the-workshop-6789896/
+    archivo: https://videos.pexels.com/video-files/6789896/6789896-uhd_1440_2560_25fps.mp4
+    inicio: 2
+    descripcion: Carpintero trabajando en su taller.
+    productos: [salud, vida]
+
+  equipo-oficina:
+    pexels: 7989417
+    autor: Mikhail Nilov
+    pagina: https://www.pexels.com/video/office-team-having-meeting-in-the-conference-room-7989417/
+    archivo: https://videos.pexels.com/video-files/7989417/7989417-hd_1080_1920_25fps.mp4
+    inicio: 1
+    descripcion: Equipo reunido en una oficina.
+    productos: [salud, marca]
+
+  reunion-documentos:
+    pexels: 7687773
+    autor: Kindel Media
+    pagina: https://www.pexels.com/video/coworkers-discussing-about-work-7687773/
+    archivo: https://videos.pexels.com/video-files/7687773/7687773-uhd_1440_2560_30fps.mp4
+    inicio: 2
+    descripcion: Dos personas revisando documentos en una oficina luminosa.
+    productos: [marca]
+
+  explicando-contrato:
+    pexels: 7735909
+    autor: Mikhail Nilov
+    pagina: https://www.pexels.com/video/woman-explaining-the-contract-7735909/
+    archivo: https://videos.pexels.com/video-files/7735909/7735909-hd_1080_1920_25fps.mp4
+    inicio: 2
+    descripcion: Alguien explica un contrato sobre la mesa.
+    productos: [marca, vida]
+
+  revisando-poliza:
+    pexels: 7735912
+    autor: Mikhail Nilov
+    pagina: https://www.pexels.com/video/people-discussing-documents-7735912/
+    archivo: https://videos.pexels.com/video-files/7735912/7735912-hd_1080_1920_25fps.mp4
+    inicio: 1
+    descripcion: Dos personas repasan los papeles de una póliza.
+    productos: [vida, marca]
+
+  monedas-bote:
+    pexels: 31602655
+    autor: Just For Music And Film
+    pagina: https://www.pexels.com/video/coins-dropping-into-clear-glass-jar-31602655/
+    archivo: https://videos.pexels.com/video-files/31602655/13465769_1920_1080_24fps.mp4
+    inicio: 1
+    encuadre: 0.5
+    descripcion: Monedas de euro cayendo en un bote de cristal (horizontal).
+    productos: [marca, vida, decesos]
+
+  monedas-euro:
+    pexels: 34263260
+    autor: Just For Music And Film
+    pagina: https://www.pexels.com/video/falling-euro-coins-into-glass-jar-for-savings-34263260/
+    archivo: https://videos.pexels.com/video-files/34263260/14517218_1920_1080_24fps.mp4
+    inicio: 1
+    encuadre: 0.5
+    descripcion: Monedas de euro cayendo en un bote, ahorro (horizontal).
+    productos: [decesos, vida, marca]

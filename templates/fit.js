@@ -27,9 +27,21 @@
     return !overflowing(main, els);
   }
 
+  // Con vídeo de fondo, el degradado de tinta empieza justo encima del texto (sea alto o bajo)
+  function scrim() {
+    if (!document.body.classList.contains('bg-video')) return;
+    const main = document.querySelector('.main');
+    if (!main || !main.firstElementChild) return;
+    const h = document.documentElement.clientHeight || window.innerHeight;
+    const top = main.firstElementChild.getBoundingClientRect().top;
+    const pct = Math.max(30, Math.min(64, (top / h) * 100));
+    document.body.style.setProperty('--texto', pct.toFixed(1) + '%');
+  }
+
   function done() {
     let ok = true;
     try { ok = fit(); } catch (e) { ok = false; console.error(e); }
+    try { scrim(); } catch (e) { console.error(e); }
     document.body.setAttribute('data-overflow', ok ? '0' : '1');
     document.body.setAttribute('data-ready', '1');
   }

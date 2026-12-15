@@ -104,24 +104,41 @@ publicaciones:
 
       Tráenos tus recibos y lo revisamos contigo, sin compromiso.
 
-- id: san-valentin-vida
-  titulo: "San Valentín: un te quiero que dura"
+- id: reel-3-errores-vida
+  titulo: "Reel: 3 errores al contratar vida"
   producto: vida
-  formato: imagen
-  desde: "02-08"
-  hasta: "02-14"
+  formato: reel
   diapositivas:
     - plantilla: portada
+      clip: familia-cocina
+      titulo: "3 errores al contratar un *seguro de vida*"
+    - plantilla: texto
+      clip: calculadora-billetes
+      etiqueta: "Error 1"
+      titulo: "Elegir el capital a ojo."
+      cuerpo: "Piensa en deudas, hijos y los años que necesitarían ayuda."
+    - plantilla: texto
       fondo: suave
-      etiqueta: "San Valentín"
-      titulo: "Un «te quiero» que *dura toda la vida*."
-      subtitulo: "Proteger a tu pareja también es una forma de decirlo."
+      clip: formulario-carpeta
+      etiqueta: "Error 2"
+      titulo: "Responder deprisa el cuestionario de salud."
+      cuerpo: "Una respuesta inexacta puede darte problemas el día que más importa."
+    - plantilla: texto
+      clip: firma-contrato
+      etiqueta: "Error 3"
+      titulo: "Firmar el primero que te ofrecen."
+      cuerpo: "Entre compañías hay diferencias grandes de precio y coberturas."
+    - plantilla: cta
+      titulo: "Te ayudamos a evitarlos."
+      boton: "Calcula tu seguro de vida"
   texto:
-    gancho: "Este San Valentín, un «te quiero» diferente 💌"
+    gancho: "3 errores muy comunes al contratar un seguro de vida (y cómo evitarlos) 👇"
     cuerpo: |
-      Flores, cena… ¿y si este año también te aseguras de que tu pareja estará protegida pase lo que pase?
+      1️⃣ Elegir el capital a ojo, sin pensar en deudas e hijos.
+      2️⃣ Responder deprisa el cuestionario de salud.
+      3️⃣ Firmar el primero que te ofrecen sin comparar.
 
-      Un seguro de vida es un plan para los dos.
+      ¿Cuál te suena más? Te leemos.
 
 # ═══════════════════════ SEMANA 1 · LANZAMIENTO ═══════════════════════
 
@@ -282,44 +299,6 @@ publicaciones:
 
       Confírmalo con tu gestoría y, si te encaja, te buscamos la póliza 💼
 
-- id: reel-3-errores-vida
-  titulo: "Reel: 3 errores al contratar vida"
-  producto: vida
-  formato: reel
-  diapositivas:
-    - plantilla: portada
-      clip: familia-cocina
-      titulo: "3 errores al contratar un *seguro de vida*"
-    - plantilla: texto
-      clip: calculadora-billetes
-      etiqueta: "Error 1"
-      titulo: "Elegir el capital a ojo."
-      cuerpo: "Piensa en deudas, hijos y los años que necesitarían ayuda."
-    - plantilla: texto
-      fondo: suave
-      clip: formulario-carpeta
-      etiqueta: "Error 2"
-      titulo: "Responder deprisa el cuestionario de salud."
-      cuerpo: "Una respuesta inexacta puede darte problemas el día que más importa."
-    - plantilla: texto
-      clip: firma-contrato
-      etiqueta: "Error 3"
-      titulo: "Firmar el primero que te ofrecen."
-      cuerpo: "Entre compañías hay diferencias grandes de precio y coberturas."
-    - plantilla: cta
-      titulo: "Te ayudamos a evitarlos."
-      boton: "Calcula tu seguro de vida"
-  texto:
-    gancho: "3 errores muy comunes al contratar un seguro de vida (y cómo evitarlos) 👇"
-    cuerpo: |
-      1️⃣ Elegir el capital a ojo, sin pensar en deudas e hijos.
-      2️⃣ Responder deprisa el cuestionario de salud.
-      3️⃣ Firmar el primero que te ofrecen sin comparar.
-
-      ¿Cuál te suena más? Te leemos.
-
-# ═══════════════════════ SEMANA 2 ═══════════════════════
-
 - id: reel-salud-espera
   hashtags: listas
   titulo: "Reel: 124 días de espera"
@@ -349,24 +328,76 @@ publicaciones:
     cuerpo: |
       Es el dato oficial del Ministerio de Sanidad a junio de 2026. Con un seguro de salud accedes a especialistas y pruebas por la vía privada, y sigues teniendo la pública.
 
-- id: mito-vida-no-paga
-  hashtags: finanzas
-  titulo: "Mito: los seguros de vida nunca pagan"
-  producto: vida
-  formato: imagen
+# ═══════════════════════ SEMANA 2 ═══════════════════════
+
+- id: reel-decesos-abuelos
+  titulo: "Reel: lo que nuestros abuelos tenían claro"
+  producto: decesos
+  formato: reel
   diapositivas:
-    - plantilla: mito
-      etiqueta: "Mito o realidad"
-      mito: "Los seguros de vida nunca pagan."
-      realidad: "Pagan cuando ocurre lo que cubre la póliza. La clave es declarar bien tu salud al contratar y conocer las exclusiones. Te lo explicamos antes de firmar."
+    - plantilla: portada
+      clip: abuela-punto
+      titulo: "Lo que nuestros *abuelos* tenían claro."
+    - plantilla: texto
+      clip: abuelo-ajedrez
+      titulo: "Tenerlo previsto."
+      cuerpo: "Para que, el día que toque, la familia solo tenga que despedirse."
+    - plantilla: texto
+      fondo: suave
+      clip: abuelos-nietos
+      titulo: "Hoy sigue siendo igual."
+      cuerpo: "Un seguro de decesos se ocupa del servicio y de los trámites, según lo contratado."
+    - plantilla: cta
+      titulo: "Una preocupación menos."
+      boton: "Calcula tu seguro de decesos"
   texto:
-    gancho: "«Los seguros de vida nunca pagan». Lo escuchamos a menudo. Hablemos claro."
+    gancho: "Lo que nuestros abuelos tenían claro: dejarlo todo previsto 🕊️"
     cuerpo: |
-      Un seguro de vida paga cuando ocurre lo que cubre la póliza. Los problemas suelen venir de dos sitios: un cuestionario de salud mal respondido o exclusiones que nadie explicó.
+      Para que, el día que toque, la familia solo tenga que despedirse.
 
-      Nuestro trabajo es que eso no te pase: te ayudamos a rellenarlo bien y te contamos qué cubre y qué no, sin letra pequeña escondida.
+      Hoy sigue siendo igual. Un seguro de decesos se ocupa del servicio y de muchos trámites, según lo contratado.
 
-      ¿Qué otro mito quieres que desmontemos?
+      Si quieres, te contamos las opciones sin compromiso.
+
+- id: reel-mitos-dinero
+  titulo: "Reel: 3 mitos de los seguros que cuestan dinero"
+  producto: marca
+  formato: reel
+  hashtags: finanzas
+  compartir: "Envíaselo a quien esté a punto de firmar una hipoteca o se acabe de hacer autónomo."
+  fuentes: ["Ley 5/2019, art. 17", "Ley 35/2006 del IRPF, art. 30", "Ley 50/1980, de Contrato de Seguro, art. 84"]
+  diapositivas:
+    - plantilla: portada
+      clip: monedas-bote
+      fondo: oscuro
+      etiqueta: Mito o realidad
+      titulo: "3 mitos de los seguros que *te cuestan dinero*."
+    - plantilla: mito
+      mito: "El seguro de vida de la hipoteca tiene que ser el del banco."
+      realidad: "Falso: debe aceptar uno equivalente de otra compañía."
+      fuente: "Ley 5/2019"
+    - plantilla: mito
+      mito: "Si eres autónomo, tu seguro de salud no desgrava."
+      realidad: "Falso: hasta 500 € al año por persona, en estimación directa."
+      fuente: "Art. 30 de la Ley del IRPF"
+    - plantilla: mito
+      mito: "Si no hay beneficiario, cobra tu familia."
+      realidad: "No siempre: el dinero entra en la herencia, con sus trámites y sus deudas."
+      fuente: "Art. 84 de la Ley de Contrato de Seguro"
+    - plantilla: cta
+      titulo: "¿Te ha sorprendido *alguno*?"
+      texto: "Te lo explicamos sin compromiso."
+      boton: "Habla con tu asesor"
+  texto:
+    gancho: "3 mitos de los seguros que te están costando dinero 💸"
+    cuerpo: |
+      ❌ «El seguro de vida de la hipoteca tiene que ser el del banco». Falso: puede exigirte un seguro, pero debe aceptar uno equivalente de otra compañía (Ley 5/2019).
+
+      ❌ «Si eres autónomo, el seguro de salud no desgrava». Falso: en estimación directa puedes deducir hasta 500 € al año por persona asegurada: tú, tu cónyuge y tus hijos menores de 25 que vivan contigo.
+
+      ❌ «Si no hay beneficiario, cobra la familia». No exactamente: el capital entra en la herencia del tomador, con sus trámites, su reparto y sus deudas.
+
+      ¿Cuál te ha sorprendido más? 👇
 
 - id: copago-si-o-no
   titulo: "Con o sin copago"
@@ -441,270 +472,6 @@ publicaciones:
 
       Te Cubrimos es la marca de Servibroker Perelló, correduría de seguros. Trabajamos para ti, no para una compañía.
 
-- id: decesos-padres-poliza
-  hashtags: tramites
-  compartir: "Envíaselo a tus hermanos: es una conversación pendiente."
-  titulo: "¿Dónde está la póliza de tus padres?"
-  producto: decesos
-  formato: imagen
-  diapositivas:
-    - plantilla: lista
-      etiqueta: "Decesos"
-      titulo: "¿Sabes dónde está la póliza de decesos *de tus padres*?"
-      puntos:
-        - "Con qué compañía la tienen"
-        - "Qué cubre y a quién incluye"
-        - "A qué teléfono hay que llamar cuando llegue el momento"
-      nota: "Es una conversación difícil. También es un acto de cariño."
-  texto:
-    gancho: "Una pregunta incómoda pero importante: ¿sabes dónde está la póliza de decesos de tus padres?"
-    cuerpo: |
-      Cuando llega el momento, nadie tiene la cabeza para buscar papeles. Saber con qué compañía está, qué cubre y a qué número llamar lo cambia todo.
-
-      Hablarlo con calma, en una sobremesa cualquiera, es un acto de cariño.
-
-      Si la tienen con nosotros, la encontramos en un minuto. Y si no saben qué cubre, se la revisamos.
-
-- id: salud-empresa-retribucion
-  compartir: "Envíaselo a quien lleve el equipo en tu empresa."
-  titulo: "Empresas: seguro de salud con ventaja fiscal"
-  producto: salud
-  formato: carrusel
-  hashtags: empresas
-  fuentes: ["Ley 35/2006 del IRPF, art. 42.3.c"]
-  diapositivas:
-    - plantilla: portada
-      etiqueta: "Empresas"
-      titulo: "Seguro de salud para tu equipo: un *beneficio* con ventaja fiscal"
-    - plantilla: dato
-      etiqueta: "Para tu equipo"
-      cifra: "500"
-      unidad: "€"
-      texto: "al año por persona asegurada no tributan en el IRPF del trabajador si el seguro lo paga la empresa (1.500 € con discapacidad)."
-      fuente: "Art. 42.3.c Ley 35/2006 del IRPF"
-    - plantilla: lista
-      titulo: "Puede incluir a"
-      numerada: false
-      puntos:
-        - "El trabajador"
-        - "Su cónyuge"
-        - "Sus hijos"
-    - plantilla: texto
-      titulo: "Para tu empresa"
-      cuerpo: "Es un beneficio muy valorado para atraer y retener talento. El tratamiento fiscal concreto, confírmalo con tu asesoría."
-    - plantilla: cta
-      titulo: "¿Lo vemos para tu equipo?"
-      texto: "Te preparamos opciones para empresas de cualquier tamaño."
-      boton: "Pide cita con tu asesor"
-  texto:
-    gancho: "¿Tienes empresa? Un seguro de salud para tu equipo puede salir mejor de lo que crees."
-    cuerpo: |
-      Cuando la empresa paga el seguro de salud, no tributa como salario en el IRPF del trabajador hasta 500 € al año por persona asegurada (1.500 € con discapacidad), y puede incluir a su cónyuge e hijos.
-
-      Es uno de los beneficios más valorados. Te preparamos opciones a medida; el tratamiento fiscal concreto, confírmalo con tu asesoría.
-
-- id: reel-decesos-abuelos
-  titulo: "Reel: lo que nuestros abuelos tenían claro"
-  producto: decesos
-  formato: reel
-  diapositivas:
-    - plantilla: portada
-      clip: abuela-punto
-      titulo: "Lo que nuestros *abuelos* tenían claro."
-    - plantilla: texto
-      clip: abuelo-ajedrez
-      titulo: "Tenerlo previsto."
-      cuerpo: "Para que, el día que toque, la familia solo tenga que despedirse."
-    - plantilla: texto
-      fondo: suave
-      clip: abuelos-nietos
-      titulo: "Hoy sigue siendo igual."
-      cuerpo: "Un seguro de decesos se ocupa del servicio y de los trámites, según lo contratado."
-    - plantilla: cta
-      titulo: "Una preocupación menos."
-      boton: "Calcula tu seguro de decesos"
-  texto:
-    gancho: "Lo que nuestros abuelos tenían claro: dejarlo todo previsto 🕊️"
-    cuerpo: |
-      Para que, el día que toque, la familia solo tenga que despedirse.
-
-      Hoy sigue siendo igual. Un seguro de decesos se ocupa del servicio y de muchos trámites, según lo contratado.
-
-      Si quieres, te contamos las opciones sin compromiso.
-
-# ═══════════════════════ SEMANA 3 ═══════════════════════
-
-- id: reel-mitos-dinero
-  titulo: "Reel: 3 mitos de los seguros que cuestan dinero"
-  producto: marca
-  formato: reel
-  hashtags: finanzas
-  compartir: "Envíaselo a quien esté a punto de firmar una hipoteca o se acabe de hacer autónomo."
-  fuentes: ["Ley 5/2019, art. 17", "Ley 35/2006 del IRPF, art. 30", "Ley 50/1980, de Contrato de Seguro, art. 84"]
-  diapositivas:
-    - plantilla: portada
-      fondo: oscuro
-      etiqueta: Mito o realidad
-      titulo: "3 mitos de los seguros que *te cuestan dinero*."
-    - plantilla: mito
-      mito: "El seguro de vida de la hipoteca tiene que ser el del banco."
-      realidad: "Falso: debe aceptar uno equivalente de otra compañía."
-      fuente: "Ley 5/2019"
-    - plantilla: mito
-      mito: "Si eres autónomo, tu seguro de salud no desgrava."
-      realidad: "Falso: hasta 500 € al año por persona, en estimación directa."
-      fuente: "Art. 30 de la Ley del IRPF"
-    - plantilla: mito
-      mito: "Si no hay beneficiario, cobra tu familia."
-      realidad: "No siempre: el dinero entra en la herencia, con sus trámites y sus deudas."
-      fuente: "Art. 84 de la Ley de Contrato de Seguro"
-    - plantilla: cta
-      titulo: "¿Te ha sorprendido *alguno*?"
-      texto: "Te lo explicamos sin compromiso."
-      boton: "Habla con tu asesor"
-  texto:
-    gancho: "3 mitos de los seguros que te están costando dinero 💸"
-    cuerpo: |
-      ❌ «El seguro de vida de la hipoteca tiene que ser el del banco». Falso: puede exigirte un seguro, pero debe aceptar uno equivalente de otra compañía (Ley 5/2019).
-
-      ❌ «Si eres autónomo, el seguro de salud no desgrava». Falso: en estimación directa puedes deducir hasta 500 € al año por persona asegurada: tú, tu cónyuge y tus hijos menores de 25 que vivan contigo.
-
-      ❌ «Si no hay beneficiario, cobra la familia». No exactamente: el capital entra en la herencia del tomador, con sus trámites, su reparto y sus deudas.
-
-      ¿Cuál te ha sorprendido más? 👇
-
-- id: carencias-explicadas
-  compartir: "Envíaselo a quien esté pensando en contratar un seguro de salud."
-  titulo: "Qué son las carencias"
-  producto: salud
-  formato: carrusel
-  diapositivas:
-    - plantilla: portada
-      titulo: "Carencias: la palabra que *nadie* te explica"
-    - plantilla: texto
-      titulo: "¿Qué es una carencia?"
-      cuerpo: "El tiempo que tiene que pasar desde que contratas hasta que puedes usar ciertas coberturas."
-    - plantilla: lista
-      titulo: "Suelen tener carencia"
-      puntos:
-        - "Parto y embarazo"
-        - "Operaciones y hospitalización"
-        - "Algunas pruebas diagnósticas complejas"
-      nota: "Depende de cada aseguradora y póliza."
-    - plantilla: texto
-      fondo: suave
-      titulo: "A veces se pueden reducir."
-      cuerpo: "Algunas compañías las suprimen si vienes de otro seguro de salud. Pregúntanos antes de cambiar."
-    - plantilla: cta
-      titulo: "Sin sorpresas."
-      texto: "Te contamos las carencias de cada opción antes de contratar."
-      boton: "Calcula tu seguro de salud"
-  texto:
-    gancho: "«Carencia»: la palabra que más sorpresas da en un seguro de salud. Te la explicamos fácil 👇"
-    cuerpo: |
-      Es el tiempo que debe pasar desde que contratas hasta que puedes usar ciertas coberturas, como el parto o algunas operaciones.
-
-      Cada compañía tiene las suyas y, a veces, se pueden reducir si vienes de otro seguro.
-
-      Antes de contratar o cambiar de seguro, pregúntanos: te las contamos todas.
-
-- id: frase-cuidar
-  titulo: "Frase: cuidar es dejarlo previsto"
-  producto: marca
-  formato: imagen
-  diapositivas:
-    - plantilla: frase
-      frase: "Cuidar a los tuyos también es *dejarlo todo previsto*."
-      firma: "— te cubrimos"
-  texto:
-    gancho: "Cuidar a los tuyos también es dejarlo todo previsto 🧡"
-    cuerpo: |
-      No es pesimismo. Es tranquilidad: saber que, pase lo que pase, la gente que quieres tendrá ayuda.
-
-      Salud, vida y decesos, con asesor de verdad.
-
-- id: vida-cuanto-capital
-  hashtags: finanzas
-  titulo: "Cuánto capital de vida necesitas"
-  producto: vida
-  formato: carrusel
-  diapositivas:
-    - plantilla: portada
-      titulo: "¿Cuánto capital debería tener tu *seguro de vida*?"
-    - plantilla: lista
-      titulo: "Suma esto:"
-      puntos:
-        - "Lo que queda de hipoteca y otros préstamos"
-        - "Unos años de gastos de casa"
-        - "Estudios de los hijos"
-        - "Gastos inmediatos (sepelio, trámites)"
-      nota: "Y resta ahorros y otros seguros que ya tengas."
-    - plantilla: texto
-      fondo: suave
-      titulo: "Revísalo cada pocos años."
-      cuerpo: "Si la hipoteca baja o los hijos crecen, quizá necesites menos capital (y pagar menos)."
-    - plantilla: cta
-      titulo: "Lo calculamos contigo."
-      texto: "Te ayudamos a elegir un capital que tenga sentido para tu familia."
-      boton: "Calcula tu seguro de vida"
-  texto:
-    gancho: "¿100.000 €? ¿200.000 €? Cómo saber cuánto capital necesita tu seguro de vida 👇"
-    cuerpo: |
-      Una forma sencilla: suma lo que queda de hipoteca y préstamos, unos años de gastos de casa y los estudios de los hijos. Después resta ahorros y otros seguros.
-
-      Y revísalo de vez en cuando: si la hipoteca baja, quizá puedas pagar menos.
-
-      Guárdalo y hazlo este fin de semana 📌
-
-- id: dato-decesos-22m
-  titulo: "Dato: 21,8 millones con decesos"
-  producto: decesos
-  formato: imagen
-  fuentes: ["UNESPA, datos a cierre de 2025 (Memoria Social del Seguro 2025 y datos de decesos difundidos en octubre de 2026)"]
-  diapositivas:
-    - plantilla: dato
-      etiqueta: "España"
-      cifra: "21,8"
-      unidad: "millones"
-      texto: "de personas tienen seguro de decesos: más de 4 de cada 10."
-      fuente: "UNESPA, datos de 2025"
-  texto:
-    gancho: "21,8 millones de personas en España tienen seguro de decesos. Más de 4 de cada 10."
-    cuerpo: |
-      Es uno de los seguros más extendidos del país, y tiene sentido: evita que la familia tenga que organizar y pagar todo en el peor momento. En 2025 estuvo detrás de dos de cada tres fallecimientos.
-
-      ¿Lo tienes tú? ¿Sabes qué incluye? Si quieres, lo revisamos juntos. Y en nuestra web tienes los datos por provincias (enlace en la bio).
-
-- id: salud-preguntas-antes
-  titulo: "5 preguntas antes de contratar salud"
-  producto: salud
-  formato: carrusel
-  diapositivas:
-    - plantilla: portada
-      titulo: "5 preguntas antes de contratar un *seguro de salud*"
-    - plantilla: lista
-      titulo: "Pregunta siempre…"
-      puntos:
-        - "¿Qué médicos y hospitales de tu zona entran?"
-        - "¿Tiene copago? ¿De cuánto?"
-        - "¿Qué carencias tiene?"
-        - "¿Incluye dental, parto o reembolso?"
-        - "¿Cómo sube el precio con la edad?"
-    - plantilla: cta
-      titulo: "Las respondemos todas."
-      texto: "Antes de que firmes nada."
-      boton: "Calcula tu seguro de salud"
-  texto:
-    gancho: "Antes de contratar un seguro de salud, haz estas 5 preguntas (y que te las respondan claro) ✅"
-    cuerpo: |
-      1. Qué médicos y hospitales de tu zona entran
-      2. Si tiene copago y de cuánto
-      3. Qué carencias tiene
-      4. Si incluye dental, parto o reembolso
-      5. Cómo sube el precio con la edad
-
-      Si alguna respuesta no te convence, no firmes todavía. Te ayudamos a compararlas.
-
 - id: reel-seguro-vida-oculto
   titulo: "Reel: cómo saber si un familiar tenía seguro de vida"
   producto: vida
@@ -744,23 +511,292 @@ publicaciones:
 
       Se pide por internet, en persona o por correo. Después hay que contactar con cada aseguradora: es ella quien dice quién es el beneficiario.
 
-# ═══════════════════════ SEMANA 4 ═══════════════════════
-
-- id: revisamos-tus-seguros
-  titulo: "Te revisamos tus pólizas"
-  producto: marca
-  formato: imagen
+- id: salud-empresa-retribucion
+  compartir: "Envíaselo a quien lleve el equipo en tu empresa."
+  titulo: "Empresas: seguro de salud con ventaja fiscal"
+  producto: salud
+  formato: carrusel
+  hashtags: empresas
+  fuentes: ["Ley 35/2006 del IRPF, art. 42.3.c"]
   diapositivas:
     - plantilla: portada
-      etiqueta: "Sin compromiso"
-      titulo: "Tráenos tus pólizas. *Las revisamos* contigo."
-      subtitulo: "Salud, vida y decesos: qué cubren, cuánto pagas y si hay algo que te encaje mejor."
+      etiqueta: "Empresas"
+      titulo: "Seguro de salud para tu equipo: un *beneficio* con ventaja fiscal"
+    - plantilla: dato
+      etiqueta: "Para tu equipo"
+      cifra: "500"
+      unidad: "€"
+      texto: "al año por persona asegurada no tributan en el IRPF del trabajador si el seguro lo paga la empresa (1.500 € con discapacidad)."
+      fuente: "Art. 42.3.c Ley 35/2006 del IRPF"
+    - plantilla: lista
+      titulo: "Puede incluir a"
+      numerada: false
+      puntos:
+        - "El trabajador"
+        - "Su cónyuge"
+        - "Sus hijos"
+    - plantilla: texto
+      titulo: "Para tu empresa"
+      cuerpo: "Es un beneficio muy valorado para atraer y retener talento. El tratamiento fiscal concreto, confírmalo con tu asesoría."
+    - plantilla: cta
+      titulo: "¿Lo vemos para tu equipo?"
+      texto: "Te preparamos opciones para empresas de cualquier tamaño."
+      boton: "Pide cita con tu asesor"
   texto:
-    gancho: "¿Pagas seguros que no sabes muy bien qué cubren? Tráenoslos y los revisamos contigo."
+    gancho: "¿Tienes empresa? Un seguro de salud para tu equipo puede salir mejor de lo que crees."
     cuerpo: |
-      Muchas veces hay coberturas duplicadas, capitales que ya no tienen sentido o primas que han subido sin que nadie te avise.
+      Cuando la empresa paga el seguro de salud, no tributa como salario en el IRPF del trabajador hasta 500 € al año por persona asegurada (1.500 € con discapacidad), y puede incluir a su cónyuge e hijos.
 
-      Te lo revisamos sin compromiso, en cualquiera de nuestras oficinas o por teléfono.
+      Es uno de los beneficios más valorados. Te preparamos opciones a medida; el tratamiento fiscal concreto, confírmalo con tu asesoría.
+
+- id: frase-cuidar
+  titulo: "Frase: cuidar es dejarlo previsto"
+  producto: marca
+  formato: reel
+  diapositivas:
+    - plantilla: frase
+      clip: madre-hija-abrazo
+      frase: "Cuidar a los tuyos también es *dejarlo todo previsto*."
+      firma: "— te cubrimos"
+    - plantilla: cta
+      titulo: "¿Lo dejamos *previsto*?"
+      boton: "Habla con tu asesor"
+  texto:
+    gancho: "Cuidar a los tuyos también es dejarlo todo previsto 🧡"
+    cuerpo: |
+      No es pesimismo. Es tranquilidad: saber que, pase lo que pase, la gente que quieres tendrá ayuda.
+
+      Salud, vida y decesos, con asesor de verdad.
+
+# ═══════════════════════ SEMANA 3 ═══════════════════════
+
+- id: reel-cuanto-cuesta-salud
+  titulo: "Reel: cuánto cuesta un seguro de salud"
+  producto: salud
+  formato: reel
+  diapositivas:
+    - plantilla: portada
+      clip: padre-hombros-casa
+      titulo: "¿Cuánto cuesta un *seguro de salud*?"
+    - plantilla: lista
+      titulo: "Depende de"
+      puntos:
+        - "Tu edad"
+        - "Con o sin copago"
+        - "Cuadro médico o reembolso"
+        - "Lo que quieras incluir"
+    - plantilla: cta
+      titulo: "Calcúlalo ahora."
+      boton: "Calcula tu seguro de salud"
+  texto:
+    gancho: "¿Cuánto cuesta un seguro de salud? La respuesta honesta: depende. Te contamos de qué 👇"
+    cuerpo: |
+      Edad, copago, cuadro médico o reembolso y lo que quieras incluir (dental, parto…).
+
+      Lo más rápido: calcula tu precio en el enlace de la bio.
+
+- id: carencias-explicadas
+  compartir: "Envíaselo a quien esté pensando en contratar un seguro de salud."
+  titulo: "Qué son las carencias"
+  producto: salud
+  formato: carrusel
+  diapositivas:
+    - plantilla: portada
+      titulo: "Carencias: la palabra que *nadie* te explica"
+    - plantilla: texto
+      titulo: "¿Qué es una carencia?"
+      cuerpo: "El tiempo que tiene que pasar desde que contratas hasta que puedes usar ciertas coberturas."
+    - plantilla: lista
+      titulo: "Suelen tener carencia"
+      puntos:
+        - "Parto y embarazo"
+        - "Operaciones y hospitalización"
+        - "Algunas pruebas diagnósticas complejas"
+      nota: "Depende de cada aseguradora y póliza."
+    - plantilla: texto
+      fondo: suave
+      titulo: "A veces se pueden reducir."
+      cuerpo: "Algunas compañías las suprimen si vienes de otro seguro de salud. Pregúntanos antes de cambiar."
+    - plantilla: cta
+      titulo: "Sin sorpresas."
+      texto: "Te contamos las carencias de cada opción antes de contratar."
+      boton: "Calcula tu seguro de salud"
+  texto:
+    gancho: "«Carencia»: la palabra que más sorpresas da en un seguro de salud. Te la explicamos fácil 👇"
+    cuerpo: |
+      Es el tiempo que debe pasar desde que contratas hasta que puedes usar ciertas coberturas, como el parto o algunas operaciones.
+
+      Cada compañía tiene las suyas y, a veces, se pueden reducir si vienes de otro seguro.
+
+      Antes de contratar o cambiar de seguro, pregúntanos: te las contamos todas.
+
+- id: reel-decesos-30s
+  titulo: "Reel: decesos en 30 segundos"
+  producto: decesos
+  formato: reel
+  diapositivas:
+    - plantilla: portada
+      clip: manos-mayores
+      titulo: "El seguro de decesos en *30 segundos*."
+    - plantilla: texto
+      titulo: "Qué es"
+      cuerpo: "Cuando llega el final, la aseguradora organiza y paga el servicio, según lo contratado."
+    - plantilla: lista
+      fondo: suave
+      titulo: "Qué más puede incluir"
+      numerada: false
+      puntos:
+        - "Traslados"
+        - "Gestiones"
+        - "Asistencia en viaje"
+        - "Orientación jurídica"
+    - plantilla: cta
+      titulo: "Una preocupación menos."
+      boton: "Calcula tu seguro de decesos"
+  texto:
+    gancho: "El seguro de decesos, explicado en 30 segundos 🕊️"
+    cuerpo: |
+      La aseguradora organiza y paga el servicio fúnebre según lo contratado, y muchas pólizas incluyen traslados, gestiones, asistencia en viaje u orientación jurídica.
+
+- id: vida-cuanto-capital
+  hashtags: finanzas
+  titulo: "Cuánto capital de vida necesitas"
+  producto: vida
+  formato: carrusel
+  diapositivas:
+    - plantilla: portada
+      titulo: "¿Cuánto capital debería tener tu *seguro de vida*?"
+    - plantilla: lista
+      titulo: "Suma esto:"
+      puntos:
+        - "Lo que queda de hipoteca y otros préstamos"
+        - "Unos años de gastos de casa"
+        - "Estudios de los hijos"
+        - "Gastos inmediatos (sepelio, trámites)"
+      nota: "Y resta ahorros y otros seguros que ya tengas."
+    - plantilla: texto
+      fondo: suave
+      titulo: "Revísalo cada pocos años."
+      cuerpo: "Si la hipoteca baja o los hijos crecen, quizá necesites menos capital (y pagar menos)."
+    - plantilla: cta
+      titulo: "Lo calculamos contigo."
+      texto: "Te ayudamos a elegir un capital que tenga sentido para tu familia."
+      boton: "Calcula tu seguro de vida"
+  texto:
+    gancho: "¿100.000 €? ¿200.000 €? Cómo saber cuánto capital necesita tu seguro de vida 👇"
+    cuerpo: |
+      Una forma sencilla: suma lo que queda de hipoteca y préstamos, unos años de gastos de casa y los estudios de los hijos. Después resta ahorros y otros seguros.
+
+      Y revísalo de vez en cuando: si la hipoteca baja, quizá puedas pagar menos.
+
+      Guárdalo y hazlo este fin de semana 📌
+
+- id: vida-fin-de-mes
+  titulo: "¿Llegarían a fin de mes?"
+  producto: vida
+  formato: reel
+  diapositivas:
+    - plantilla: portada
+      clip: familia-cena
+      etiqueta: "Vida"
+      titulo: "Si mañana faltaras, *¿llegarían a fin de mes?*"
+      subtitulo: "Un seguro de vida es, sobre todo, un plan para ellos."
+    - plantilla: cta
+      titulo: "Que *lleguen* siempre."
+      boton: "Calcula tu seguro de vida"
+  texto:
+    gancho: "Una pregunta que nadie quiere hacerse, pero conviene: si mañana faltaras, ¿llegarían a fin de mes?"
+    cuerpo: |
+      Hipoteca, colegio, el día a día… Un seguro de vida da a tu familia un capital para seguir adelante mientras se reorganiza.
+
+      No es miedo, es planificación. Calcula tu precio sin compromiso.
+
+- id: salud-preguntas-antes
+  titulo: "5 preguntas antes de contratar salud"
+  producto: salud
+  formato: carrusel
+  diapositivas:
+    - plantilla: portada
+      titulo: "5 preguntas antes de contratar un *seguro de salud*"
+    - plantilla: lista
+      titulo: "Pregunta siempre…"
+      puntos:
+        - "¿Qué médicos y hospitales de tu zona entran?"
+        - "¿Tiene copago? ¿De cuánto?"
+        - "¿Qué carencias tiene?"
+        - "¿Incluye dental, parto o reembolso?"
+        - "¿Cómo sube el precio con la edad?"
+    - plantilla: cta
+      titulo: "Las respondemos todas."
+      texto: "Antes de que firmes nada."
+      boton: "Calcula tu seguro de salud"
+  texto:
+    gancho: "Antes de contratar un seguro de salud, haz estas 5 preguntas (y que te las respondan claro) ✅"
+    cuerpo: |
+      1. Qué médicos y hospitales de tu zona entran
+      2. Si tiene copago y de cuánto
+      3. Qué carencias tiene
+      4. Si incluye dental, parto o reembolso
+      5. Cómo sube el precio con la edad
+
+      Si alguna respuesta no te convence, no firmes todavía. Te ayudamos a compararlas.
+
+- id: reel-correduria
+  titulo: "Reel: por qué una correduría"
+  producto: marca
+  formato: reel
+  diapositivas:
+    - plantilla: portada
+      clip: reunion-documentos
+      titulo: "¿Por qué ir a una *correduría*?"
+    - plantilla: texto
+      titulo: "Comparamos por ti."
+      cuerpo: "Varias aseguradoras, una sola conversación."
+    - plantilla: texto
+      fondo: suave
+      titulo: "Te lo explicamos claro."
+      cuerpo: "Coberturas, carencias y exclusiones sin rodeos."
+    - plantilla: texto
+      titulo: "Seguimos ahí."
+      cuerpo: "Cuando hay que usar el seguro, también."
+    - plantilla: cta
+      titulo: "Eso es *cubrirte de verdad*."
+  texto:
+    gancho: "3 razones para contratar tus seguros con una correduría 👇"
+    cuerpo: |
+      Comparamos por ti entre varias aseguradoras, te lo explicamos claro y seguimos ahí cuando toca usar el seguro.
+
+      Te Cubrimos es la marca de Servibroker Perelló, correduría de seguros desde 1996.
+
+# ═══════════════════════ SEMANA 4 ═══════════════════════
+
+- id: decesos-padres-poliza
+  hashtags: tramites
+  compartir: "Envíaselo a tus hermanos: es una conversación pendiente."
+  titulo: "¿Dónde está la póliza de tus padres?"
+  producto: decesos
+  formato: reel
+  diapositivas:
+    - plantilla: lista
+      clip: padres-sofa
+      etiqueta: "Decesos"
+      titulo: "¿Sabes dónde está la póliza de decesos *de tus padres*?"
+      puntos:
+        - "Con qué compañía la tienen"
+        - "Qué cubre y a quién incluye"
+        - "A qué teléfono hay que llamar cuando llegue el momento"
+      nota: "Es una conversación difícil. También es un acto de cariño."
+    - plantilla: cta
+      titulo: "Y si no la tienen, *te ayudamos*."
+      boton: "Calcula tu seguro de decesos"
+  texto:
+    gancho: "Una pregunta incómoda pero importante: ¿sabes dónde está la póliza de decesos de tus padres?"
+    cuerpo: |
+      Cuando llega el momento, nadie tiene la cabeza para buscar papeles. Saber con qué compañía está, qué cubre y a qué número llamar lo cambia todo.
+
+      Hablarlo con calma, en una sobremesa cualquiera, es un acto de cariño.
+
+      Si la tienen con nosotros, la encontramos en un minuto. Y si no saben qué cubre, se la revisamos.
 
 - id: vida-prima-edad
   titulo: "Prima natural o nivelada"
@@ -829,21 +865,35 @@ publicaciones:
 
       Confírmalo con tu gestoría y guarda el certificado de primas.
 
-- id: mito-decesos-caro
-  titulo: "Mito: decesos es caro y no compensa"
-  producto: decesos
-  formato: imagen
+- id: reel-hipoteca
+  compartir: "Envíaselo a quien esté buscando casa."
+  titulo: "Reel: el banco no puede imponer su seguro"
+  producto: vida
+  formato: reel
+  hashtags: hipoteca
+  fuentes: ["Ley 5/2019, reguladora de los contratos de crédito inmobiliario"]
   diapositivas:
-    - plantilla: mito
-      etiqueta: "Mito o realidad"
-      mito: "El seguro de decesos es caro y no compensa."
-      realidad: "Depende de la edad, de cómo se paga la prima y de lo que incluye. Te enseñamos cuánto pagarías con cada modalidad antes de decidir."
+    - plantilla: portada
+      clip: llaves-casa
+      titulo: "Tu banco *no puede* imponerte su seguro de vida."
+    - plantilla: texto
+      clip: firma-casa
+      titulo: "Puede exigir un seguro…"
+      cuerpo: "…pero debe aceptar otro equivalente de otra compañía."
+    - plantilla: texto
+      fondo: suave
+      titulo: "…sin cobrarte por estudiarlo…"
+      cuerpo: "…ni empeorar las condiciones de tu préstamo."
+      fuente: "Ley 5/2019"
+    - plantilla: cta
+      titulo: "Compara antes de renovar."
+      boton: "Calcula tu seguro de vida"
   texto:
-    gancho: "«El seguro de decesos es caro y no compensa». ¿Mito o realidad? Depende, y te explicamos de qué."
+    gancho: "Tu banco no puede imponerte SU seguro de vida 🏦"
     cuerpo: |
-      El precio cambia mucho según la edad a la que lo contratas, la forma de pagar la prima (que suba con la edad o que se mantenga) y lo que incluye.
+      Puede exigir que la hipoteca esté cubierta, pero debe aceptar una póliza equivalente de otra compañía, sin cobrarte por estudiarla ni empeorar el préstamo (Ley 5/2019).
 
-      Por eso no hay una respuesta única: hacemos los números con tu caso, comparando compañías.
+      Si tienes bonificación, hacemos números contigo.
 
 - id: checklist-familia-papeles
   hashtags: tramites
@@ -879,58 +929,66 @@ publicaciones:
 
       Con lo de los seguros te ayudamos: te preparamos un resumen de todo lo que tienes y qué cubre.
 
-- id: reel-cuanto-cuesta-salud
-  titulo: "Reel: cuánto cuesta un seguro de salud"
+- id: reel-empresa-seguro-medico
+  titulo: "Reel: el seguro médico de empresa y el IRPF"
   producto: salud
   formato: reel
+  hashtags: empresas
+  compartir: "Envíaselo a quien lleve el equipo en tu empresa."
+  fuentes: ["Ley 35/2006 del IRPF, art. 42.3.c)", "DGT, consultas V1271-21 y V3134-21"]
   diapositivas:
     - plantilla: portada
-      titulo: "¿Cuánto cuesta un *seguro de salud*?"
+      clip: equipo-oficina
+      fondo: oscuro
+      titulo: "Si tu empresa te paga el seguro médico, *hasta 500 €* no pagan IRPF."
+    - plantilla: dato
+      cifra: "500"
+      unidad: "€"
+      texto: "al año por persona: tú, tu cónyuge y tus hijos. 1.500 € si hay discapacidad."
+      fuente: "Art. 42.3.c) de la Ley del IRPF"
     - plantilla: lista
-      titulo: "Depende de"
+      titulo: "Pero ojo"
       puntos:
-        - "Tu edad"
-        - "Con o sin copago"
-        - "Cuadro médico o reembolso"
-        - "Lo que quieras incluir"
+        - "La empresa tiene que ser la tomadora"
+        - "La pareja de hecho no cuenta como cónyuge"
+        - "Sí cotiza a la Seguridad Social"
+    - plantilla: texto
+      fondo: suave
+      titulo: "Y para la empresa…"
+      cuerpo: "…es un gasto de personal deducible en el Impuesto sobre Sociedades."
     - plantilla: cta
-      titulo: "Calcúlalo ahora."
+      titulo: "¿Lo vemos para *tu equipo*?"
+      texto: "También para equipos pequeños."
       boton: "Calcula tu seguro de salud"
   texto:
-    gancho: "¿Cuánto cuesta un seguro de salud? La respuesta honesta: depende. Te contamos de qué 👇"
+    gancho: "¿Tu empresa te paga el seguro médico? Hasta 500 € al año por persona no tributan en tu IRPF 💼"
     cuerpo: |
-      Edad, copago, cuadro médico o reembolso y lo que quieras incluir (dental, parto…).
+      Lo dice el artículo 42.3.c) de la Ley del IRPF: el seguro de salud que paga la empresa es retribución en especie exenta hasta 500 € al año por persona asegurada (trabajador, cónyuge e hijos), o 1.500 € si hay discapacidad.
 
-      Lo más rápido: calcula tu precio en el enlace de la bio.
+      Tres detalles: la empresa tiene que ser la tomadora de la póliza, la pareja de hecho no se equipara al cónyuge y la prima sí cotiza a la Seguridad Social. Para la empresa es un gasto de personal deducible.
+
+      Confirma siempre los detalles con tu asesoría.
 
 # ═══════════════════════ SEMANA 5 ═══════════════════════
 
-- id: reel-decesos-30s
-  titulo: "Reel: decesos en 30 segundos"
+- id: frase-despedirse
+  titulo: "Frase: que solo tengan que despedirse"
   producto: decesos
   formato: reel
   diapositivas:
-    - plantilla: portada
-      titulo: "El seguro de decesos en *30 segundos*."
-    - plantilla: texto
-      titulo: "Qué es"
-      cuerpo: "Cuando llega el final, la aseguradora organiza y paga el servicio, según lo contratado."
-    - plantilla: lista
-      fondo: suave
-      titulo: "Qué más puede incluir"
-      numerada: false
-      puntos:
-        - "Traslados"
-        - "Gestiones"
-        - "Asistencia en viaje"
-        - "Orientación jurídica"
+    - plantilla: frase
+      clip: mar-atardecer
+      frase: "Que el día más difícil, *solo* tengan que despedirse."
+      firma: "— te cubrimos"
     - plantilla: cta
-      titulo: "Una preocupación menos."
+      titulo: "Para eso está el *seguro de decesos*."
       boton: "Calcula tu seguro de decesos"
   texto:
-    gancho: "El seguro de decesos, explicado en 30 segundos 🕊️"
+    gancho: "Que el día más difícil, solo tengan que despedirse 🕊️"
     cuerpo: |
-      La aseguradora organiza y paga el servicio fúnebre según lo contratado, y muchas pólizas incluyen traslados, gestiones, asistencia en viaje u orientación jurídica.
+      Para eso existe el seguro de decesos: para que la familia no tenga que organizar ni pagar el servicio en ese momento, según lo contratado.
+
+      Si quieres hablarlo con calma, aquí estamos.
 
 - id: oficinas-cerca
   titulo: "Hablamos como te venga mejor"
@@ -953,21 +1011,25 @@ publicaciones:
 
       ¿Cómo lo prefieres tú?
 
-- id: vida-fin-de-mes
-  titulo: "¿Llegarían a fin de mes?"
+- id: mito-vida-joven
+  titulo: "Mito: soy joven, no necesito vida"
   producto: vida
-  formato: imagen
+  formato: reel
   diapositivas:
-    - plantilla: portada
-      etiqueta: "Vida"
-      titulo: "Si mañana faltaras, *¿llegarían a fin de mes?*"
-      subtitulo: "Un seguro de vida es, sobre todo, un plan para ellos."
+    - plantilla: mito
+      clip: pareja-planos
+      etiqueta: "Mito o realidad"
+      mito: "Soy joven, no necesito un seguro de vida."
+      realidad: "Si alguien depende de tu sueldo o tienes hipoteca, probablemente sí. Y como el precio depende de la edad, contratarlo joven suele salir más barato."
+    - plantilla: cta
+      titulo: "Cuanto antes, *mejor precio*."
+      boton: "Calcula tu seguro de vida"
   texto:
-    gancho: "Una pregunta que nadie quiere hacerse, pero conviene: si mañana faltaras, ¿llegarían a fin de mes?"
+    gancho: "«Soy joven, no necesito un seguro de vida». ¿Seguro? 🤔"
     cuerpo: |
-      Hipoteca, colegio, el día a día… Un seguro de vida da a tu familia un capital para seguir adelante mientras se reorganiza.
+      Si alguien depende de tu sueldo o tienes una hipoteca, la respuesta suele ser que sí. Y como el precio depende de la edad, contratarlo joven suele salir más barato.
 
-      No es miedo, es planificación. Calcula tu precio sin compromiso.
+      Calcula el tuyo sin compromiso.
 
 - id: cuadro-medico-reembolso
   titulo: "Cuadro médico o reembolso"
@@ -1001,23 +1063,25 @@ publicaciones:
 
       Más libertad cuesta algo más. Te enseñamos las dos opciones para que decidas.
 
-- id: decesos-toda-familia
-  titulo: "Toda la familia en una póliza"
-  producto: decesos
-  formato: imagen
-  hashtags: familias
+- id: revisamos-tus-seguros
+  titulo: "Te revisamos tus pólizas"
+  producto: marca
+  formato: reel
   diapositivas:
     - plantilla: portada
-      fondo: suave
-      etiqueta: "Decesos"
-      titulo: "Toda la familia en *una sola* póliza."
-      subtitulo: "Padres, hijos y abuelos, según las condiciones de cada compañía."
+      clip: explicando-contrato
+      etiqueta: "Sin compromiso"
+      titulo: "Tráenos tus pólizas. *Las revisamos* contigo."
+      subtitulo: "Salud, vida y decesos: qué cubren, cuánto pagas y si hay algo que te encaje mejor."
+    - plantilla: cta
+      titulo: "Sin compromiso."
+      boton: "Pide cita con tu asesor"
   texto:
-    gancho: "¿Sabías que en muchas pólizas de decesos puede ir toda la familia junta? 👨‍👩‍👧‍👦"
+    gancho: "¿Pagas seguros que no sabes muy bien qué cubren? Tráenoslos y los revisamos contigo."
     cuerpo: |
-      Padres, hijos y, según la compañía, también los abuelos. Un solo recibo y todo controlado.
+      Muchas veces hay coberturas duplicadas, capitales que ya no tienen sentido o primas que han subido sin que nadie te avise.
 
-      Te enseñamos opciones para tu familia, con lo que incluye cada una.
+      Te lo revisamos sin compromiso, en cualquiera de nuestras oficinas o por teléfono.
 
 - id: hipoteca-bonificacion
   titulo: "¿Te compensa la bonificación?"
@@ -1053,31 +1117,28 @@ publicaciones:
 
       Te ayudamos con la cuenta.
 
-- id: reel-correduria
-  titulo: "Reel: por qué una correduría"
-  producto: marca
+- id: dato-decesos-22m
+  titulo: "Dato: 21,8 millones con decesos"
+  producto: decesos
   formato: reel
+  fuentes: ["UNESPA, datos a cierre de 2025 (Memoria Social del Seguro 2025 y datos de decesos difundidos en octubre de 2026)"]
   diapositivas:
-    - plantilla: portada
-      titulo: "¿Por qué ir a una *correduría*?"
-    - plantilla: texto
-      titulo: "Comparamos por ti."
-      cuerpo: "Varias aseguradoras, una sola conversación."
-    - plantilla: texto
-      fondo: suave
-      titulo: "Te lo explicamos claro."
-      cuerpo: "Coberturas, carencias y exclusiones sin rodeos."
-    - plantilla: texto
-      titulo: "Seguimos ahí."
-      cuerpo: "Cuando hay que usar el seguro, también."
+    - plantilla: dato
+      clip: abuela-flores
+      etiqueta: "España"
+      cifra: "21,8"
+      unidad: "millones"
+      texto: "de personas tienen seguro de decesos: más de 4 de cada 10."
+      fuente: "UNESPA, datos de 2025"
     - plantilla: cta
-      titulo: "Eso es *cubrirte de verdad*."
+      titulo: "¿Y en *tu familia*?"
+      boton: "Calcula tu seguro de decesos"
   texto:
-    gancho: "3 razones para contratar tus seguros con una correduría 👇"
+    gancho: "21,8 millones de personas en España tienen seguro de decesos. Más de 4 de cada 10."
     cuerpo: |
-      Comparamos por ti entre varias aseguradoras, te lo explicamos claro y seguimos ahí cuando toca usar el seguro.
+      Es uno de los seguros más extendidos del país, y tiene sentido: evita que la familia tenga que organizar y pagar todo en el peor momento. En 2025 estuvo detrás de dos de cada tres fallecimientos.
 
-      Te Cubrimos es la marca de Servibroker Perelló, correduría de seguros desde 1996.
+      ¿Lo tienes tú? ¿Sabes qué incluye? Si quieres, lo revisamos juntos. Y en nuestra web tienes los datos por provincias (enlace en la bio).
 
 # ═══════════════════════ SEMANA 6 ═══════════════════════
 
@@ -1111,37 +1172,60 @@ publicaciones:
 
       Con niños se usa mucho el seguro: a veces compensa una póliza sin copago. Te lo calculamos.
 
-- id: frase-despedirse
-  titulo: "Frase: que solo tengan que despedirse"
-  producto: decesos
-  formato: imagen
-  diapositivas:
-    - plantilla: frase
-      frase: "Que el día más difícil, *solo* tengan que despedirse."
-      firma: "— te cubrimos"
-  texto:
-    gancho: "Que el día más difícil, solo tengan que despedirse 🕊️"
-    cuerpo: |
-      Para eso existe el seguro de decesos: para que la familia no tenga que organizar ni pagar el servicio en ese momento, según lo contratado.
-
-      Si quieres hablarlo con calma, aquí estamos.
-
 - id: vida-autonomos
   titulo: "Autónomos: si tu negocio depende de ti"
   producto: vida
-  formato: imagen
+  formato: reel
   hashtags: autonomos
   diapositivas:
     - plantilla: texto
+      clip: panadero-horno
       etiqueta: "Autónomos"
       titulo: "Si tu negocio depende de ti, *tu familia también*."
       cuerpo: "Un seguro de vida (con invalidez, según póliza) protege a los tuyos si un día no puedes seguir trabajando."
+    - plantilla: cta
+      titulo: "Protege lo que *has construido*."
+      boton: "Calcula tu seguro de vida"
   texto:
     gancho: "Autónomo: si tu negocio depende de ti, tu familia también."
     cuerpo: |
       Si un día faltas o no puedes trabajar, ¿qué pasa con los ingresos de casa? Un seguro de vida con cobertura de invalidez, según la póliza, da un colchón para seguir adelante.
 
       Te preparamos opciones pensadas para autónomos.
+
+- id: reel-autonomos
+  compartir: "Envíaselo a ese amigo autónomo que aún no lo desgrava."
+  titulo: "Reel: autónomos, desgrava tu salud"
+  producto: salud
+  formato: reel
+  hashtags: autonomos
+  fuentes: ["Ley 35/2006 del IRPF, art. 30"]
+  diapositivas:
+    - plantilla: portada
+      clip: carpintero
+      titulo: "Autónomo: tu seguro de salud *puede desgravar*."
+    - plantilla: dato
+      cifra: "500"
+      unidad: "€"
+      texto: "al año por persona asegurada, si tributas en estimación directa."
+      fuente: "Art. 30 Ley 35/2006 del IRPF"
+    - plantilla: lista
+      fondo: suave
+      titulo: "Incluye a"
+      numerada: false
+      puntos:
+        - "Ti"
+        - "Tu cónyuge"
+        - "Tus hijos menores de 25 que vivan contigo"
+    - plantilla: cta
+      titulo: "Te buscamos la póliza."
+      boton: "Calcula tu seguro de salud"
+  texto:
+    gancho: "Autónomo: tu seguro de salud puede desgravar hasta 500 € por persona al año 💼"
+    cuerpo: |
+      Si tributas en estimación directa y eres el tomador, puedes deducir hasta 500 € al año por ti, tu cónyuge y tus hijos menores de 25 que vivan contigo (1.500 € con discapacidad).
+
+      Confírmalo con tu gestoría.
 
 - id: diccionario-seguros
   titulo: "Diccionario de seguros para humanos"
@@ -1212,74 +1296,69 @@ publicaciones:
 
       Guárdalo. Ojalá tardes mucho en necesitarlo.
 
-- id: reel-hipoteca
-  compartir: "Envíaselo a quien esté buscando casa."
-  titulo: "Reel: el banco no puede imponer su seguro"
-  producto: vida
+- id: decesos-toda-familia
+  titulo: "Toda la familia en una póliza"
+  producto: decesos
   formato: reel
-  hashtags: hipoteca
-  fuentes: ["Ley 5/2019, reguladora de los contratos de crédito inmobiliario"]
+  hashtags: familias
   diapositivas:
     - plantilla: portada
-      titulo: "Tu banco *no puede* imponerte su seguro de vida."
-    - plantilla: texto
-      titulo: "Puede exigir un seguro…"
-      cuerpo: "…pero debe aceptar otro equivalente de otra compañía."
-    - plantilla: texto
+      clip: familia-reencuentro
       fondo: suave
-      titulo: "…sin cobrarte por estudiarlo…"
-      cuerpo: "…ni empeorar las condiciones de tu préstamo."
-      fuente: "Ley 5/2019"
+      etiqueta: "Decesos"
+      titulo: "Toda la familia en *una sola* póliza."
+      subtitulo: "Padres, hijos y abuelos, según las condiciones de cada compañía."
     - plantilla: cta
-      titulo: "Compara antes de renovar."
-      boton: "Calcula tu seguro de vida"
+      titulo: "Os lo calculamos *a todos*."
+      boton: "Calcula tu seguro de decesos"
   texto:
-    gancho: "Tu banco no puede imponerte SU seguro de vida 🏦"
+    gancho: "¿Sabías que en muchas pólizas de decesos puede ir toda la familia junta? 👨‍👩‍👧‍👦"
     cuerpo: |
-      Puede exigir que la hipoteca esté cubierta, pero debe aceptar una póliza equivalente de otra compañía, sin cobrarte por estudiarla ni empeorar el préstamo (Ley 5/2019).
+      Padres, hijos y, según la compañía, también los abuelos. Un solo recibo y todo controlado.
 
-      Si tienes bonificación, hacemos números contigo.
+      Te enseñamos opciones para tu familia, con lo que incluye cada una.
 
 # ═══════════════════════ SEMANA 7 ═══════════════════════
 
-- id: reel-empresa-seguro-medico
-  titulo: "Reel: el seguro médico de empresa y el IRPF"
-  producto: salud
+- id: reel-sin-beneficiario
+  titulo: "Reel: seguro de vida sin beneficiario"
+  producto: vida
   formato: reel
-  hashtags: empresas
-  compartir: "Envíaselo a quien lleve el equipo en tu empresa."
-  fuentes: ["Ley 35/2006 del IRPF, art. 42.3.c)", "DGT, consultas V1271-21 y V3134-21"]
+  hashtags: vida
+  compartir: "Envíaselo a quien tenga un seguro de vida y no lo haya revisado."
+  fuentes: ["Ley 50/1980, de Contrato de Seguro, arts. 84 a 88"]
   diapositivas:
     - plantilla: portada
+      clip: fotos-polaroid
       fondo: oscuro
-      titulo: "Si tu empresa te paga el seguro médico, *hasta 500 €* no pagan IRPF."
-    - plantilla: dato
-      cifra: "500"
-      unidad: "€"
-      texto: "al año por persona: tú, tu cónyuge y tus hijos. 1.500 € si hay discapacidad."
-      fuente: "Art. 42.3.c) de la Ley del IRPF"
-    - plantilla: lista
-      titulo: "Pero ojo"
-      puntos:
-        - "La empresa tiene que ser la tomadora"
-        - "La pareja de hecho no cuenta como cónyuge"
-        - "Sí cotiza a la Seguridad Social"
+      titulo: "Tu seguro de vida *sin beneficiario*: ¿quién cobra?"
     - plantilla: texto
-      fondo: suave
-      titulo: "Y para la empresa…"
-      cuerpo: "…es un gasto de personal deducible en el Impuesto sobre Sociedades."
+      titulo: "Si no hay nadie designado…"
+      cuerpo: "…el dinero pasa a la herencia de quien contrató el seguro."
+      fuente: "Art. 84 de la Ley de Contrato de Seguro"
+    - plantilla: lista
+      titulo: "Y eso significa"
+      puntos:
+        - "Esperar a que se tramite la herencia"
+        - "Que el reparto lo decida la herencia, no tú"
+        - "Que pueda servir para pagar deudas"
+    - plantilla: lista
+      titulo: "Para evitarlo"
+      puntos:
+        - "Nombre completo y DNI de cada beneficiario"
+        - "Porcentajes, si no quieres partes iguales"
+        - "Revísalo cuando cambie tu vida"
     - plantilla: cta
-      titulo: "¿Lo vemos para *tu equipo*?"
-      texto: "También para equipos pequeños."
-      boton: "Calcula tu seguro de salud"
+      titulo: "Revisamos *tu póliza* contigo."
+      boton: "Habla con tu asesor"
   texto:
-    gancho: "¿Tu empresa te paga el seguro médico? Hasta 500 € al año por persona no tributan en tu IRPF 💼"
+    gancho: "Seguro de vida sin beneficiario: ¿quién cobra? La respuesta te puede sorprender 👇"
     cuerpo: |
-      Lo dice el artículo 42.3.c) de la Ley del IRPF: el seguro de salud que paga la empresa es retribución en especie exenta hasta 500 € al año por persona asegurada (trabajador, cónyuge e hijos), o 1.500 € si hay discapacidad.
+      Si al fallecer no hay ningún beneficiario designado, el capital pasa a formar parte del patrimonio del tomador, es decir, de su herencia (Ley de Contrato de Seguro, art. 84).
 
-      Tres detalles: la empresa tiene que ser la tomadora de la póliza, la pareja de hecho no se equipara al cónyuge y la prima sí cotiza a la Seguridad Social. Para la empresa es un gasto de personal deducible.
+      Eso supone esperar a que se tramite la herencia, que el reparto lo decida el testamento o la ley y que ese dinero pueda servir para pagar deudas.
 
-      Confirma siempre los detalles con tu asesoría.
+      Cuando sí hay un beneficiario, el capital es suyo y no entra en la herencia (art. 88). Por eso conviene designarlo con nombre, DNI y porcentajes, y revisarlo cuando cambie tu vida.
 
 - id: salud-despues-60
   titulo: "Seguro de salud después de los 60"
@@ -1309,38 +1388,42 @@ publicaciones:
 
       Cuanto antes lo mires, más opciones. Y si ya has pasado esa edad, pregúntanos: buscamos alternativas.
 
-- id: mito-vida-joven
-  titulo: "Mito: soy joven, no necesito vida"
-  producto: vida
-  formato: imagen
+- id: mito-decesos-caro
+  titulo: "Mito: decesos es caro y no compensa"
+  producto: decesos
+  formato: reel
   diapositivas:
     - plantilla: mito
+      clip: monedas-euro
       etiqueta: "Mito o realidad"
-      mito: "Soy joven, no necesito un seguro de vida."
-      realidad: "Si alguien depende de tu sueldo o tienes hipoteca, probablemente sí. Y como el precio depende de la edad, contratarlo joven suele salir más barato."
+      mito: "El seguro de decesos es caro y no compensa."
+      realidad: "Depende de la edad, de cómo se paga la prima y de lo que incluye. Te enseñamos cuánto pagarías con cada modalidad antes de decidir."
+    - plantilla: cta
+      titulo: "Te enseñamos *cuánto pagarías*."
+      boton: "Calcula tu seguro de decesos"
   texto:
-    gancho: "«Soy joven, no necesito un seguro de vida». ¿Seguro? 🤔"
+    gancho: "«El seguro de decesos es caro y no compensa». ¿Mito o realidad? Depende, y te explicamos de qué."
     cuerpo: |
-      Si alguien depende de tu sueldo o tienes una hipoteca, la respuesta suele ser que sí. Y como el precio depende de la edad, contratarlo joven suele salir más barato.
+      El precio cambia mucho según la edad a la que lo contratas, la forma de pagar la prima (que suba con la edad o que se mantenga) y lo que incluye.
 
-      Calcula el tuyo sin compromiso.
+      Por eso no hay una respuesta única: hacemos los números con tu caso, comparando compañías.
 
-- id: decesos-traslado-origen
-  titulo: "Lejos de casa: traslado al origen"
-  producto: decesos
-  formato: imagen
+- id: frase-vida-para-otros
+  titulo: "Frase: nadie compra vida para sí mismo"
+  producto: vida
+  formato: reel
   diapositivas:
-    - plantilla: portada
-      fondo: suave
-      etiqueta: "Lejos de casa"
-      titulo: "¿Vives lejos de *tu tierra*?"
-      subtitulo: "Muchas pólizas de decesos incluyen el traslado a tu lugar de origen, según condiciones."
+    - plantilla: frase
+      clip: padre-hombros-calle
+      frase: "Nadie contrata un seguro de vida *para sí mismo*."
+      firma: "— te cubrimos"
+    - plantilla: cta
+      titulo: "Es para *ellos*."
+      boton: "Calcula tu seguro de vida"
   texto:
-    gancho: "¿Vives lejos de tu tierra y tu familia está en otra ciudad o país? Esto te interesa 🌍"
+    gancho: "Nadie contrata un seguro de vida para sí mismo 🧡"
     cuerpo: |
-      Muchas pólizas de decesos incluyen el traslado al lugar de origen, en España o en el extranjero, según las condiciones de cada compañía.
-
-      Es un tema delicado y caro si no está previsto. Te enseñamos qué opciones lo cubren.
+      Se contrata pensando en otros: tu pareja, tus hijos, quien dependa de ti. Por eso es uno de los gestos de cariño más prácticos que existen.
 
 - id: salud-que-no-cubre
   titulo: "Lo que un seguro de salud no suele cubrir"
@@ -1397,44 +1480,28 @@ publicaciones:
 
       Y después, seguimos a tu lado.
 
-- id: reel-sin-beneficiario
-  titulo: "Reel: seguro de vida sin beneficiario"
+- id: san-valentin-vida
+  titulo: "San Valentín: un te quiero que dura"
   producto: vida
   formato: reel
-  hashtags: vida
-  compartir: "Envíaselo a quien tenga un seguro de vida y no lo haya revisado."
-  fuentes: ["Ley 50/1980, de Contrato de Seguro, arts. 84 a 88"]
+  desde: "02-12"
+  hasta: "02-14"
   diapositivas:
     - plantilla: portada
-      fondo: oscuro
-      titulo: "Tu seguro de vida *sin beneficiario*: ¿quién cobra?"
-    - plantilla: texto
-      titulo: "Si no hay nadie designado…"
-      cuerpo: "…el dinero pasa a la herencia de quien contrató el seguro."
-      fuente: "Art. 84 de la Ley de Contrato de Seguro"
-    - plantilla: lista
-      titulo: "Y eso significa"
-      puntos:
-        - "Esperar a que se tramite la herencia"
-        - "Que el reparto lo decida la herencia, no tú"
-        - "Que pueda servir para pagar deudas"
-    - plantilla: lista
-      titulo: "Para evitarlo"
-      puntos:
-        - "Nombre completo y DNI de cada beneficiario"
-        - "Porcentajes, si no quieres partes iguales"
-        - "Revísalo cuando cambie tu vida"
+      clip: pareja-abrazo
+      fondo: suave
+      etiqueta: "San Valentín"
+      titulo: "Un «te quiero» que *dura toda la vida*."
+      subtitulo: "Proteger a tu pareja también es una forma de decirlo."
     - plantilla: cta
-      titulo: "Revisamos *tu póliza* contigo."
-      boton: "Habla con tu asesor"
+      titulo: "Díselo *con hechos*."
+      boton: "Calcula tu seguro de vida"
   texto:
-    gancho: "Seguro de vida sin beneficiario: ¿quién cobra? La respuesta te puede sorprender 👇"
+    gancho: "Este San Valentín, un «te quiero» diferente 💌"
     cuerpo: |
-      Si al fallecer no hay ningún beneficiario designado, el capital pasa a formar parte del patrimonio del tomador, es decir, de su herencia (Ley de Contrato de Seguro, art. 84).
+      Flores, cena… ¿y si este año también te aseguras de que tu pareja estará protegida pase lo que pase?
 
-      Eso supone esperar a que se tramite la herencia, que el reparto lo decida el testamento o la ley y que ese dinero pueda servir para pagar deudas.
-
-      Cuando sí hay un beneficiario, el capital es suyo y no entra en la herencia (art. 88). Por eso conviene designarlo con nombre, DNI y porcentajes, y revisarlo cuando cambie tu vida.
+      Un seguro de vida es un plan para los dos.
 
 # ═══════════════════════ SEMANA 8 ═══════════════════════
 
@@ -1530,54 +1597,6 @@ publicaciones:
 
       Te ayudamos a hacer el cambio sin quedarte ni un día descubierto.
 
-- id: frase-vida-para-otros
-  titulo: "Frase: nadie compra vida para sí mismo"
-  producto: vida
-  formato: imagen
-  diapositivas:
-    - plantilla: frase
-      frase: "Nadie contrata un seguro de vida *para sí mismo*."
-      firma: "— te cubrimos"
-  texto:
-    gancho: "Nadie contrata un seguro de vida para sí mismo 🧡"
-    cuerpo: |
-      Se contrata pensando en otros: tu pareja, tus hijos, quien dependa de ti. Por eso es uno de los gestos de cariño más prácticos que existen.
-
-- id: reel-autonomos
-  compartir: "Envíaselo a ese amigo autónomo que aún no lo desgrava."
-  titulo: "Reel: autónomos, desgrava tu salud"
-  producto: salud
-  formato: reel
-  hashtags: autonomos
-  fuentes: ["Ley 35/2006 del IRPF, art. 30"]
-  diapositivas:
-    - plantilla: portada
-      titulo: "Autónomo: tu seguro de salud *puede desgravar*."
-    - plantilla: dato
-      cifra: "500"
-      unidad: "€"
-      texto: "al año por persona asegurada, si tributas en estimación directa."
-      fuente: "Art. 30 Ley 35/2006 del IRPF"
-    - plantilla: lista
-      fondo: suave
-      titulo: "Incluye a"
-      numerada: false
-      puntos:
-        - "Ti"
-        - "Tu cónyuge"
-        - "Tus hijos menores de 25 que vivan contigo"
-    - plantilla: cta
-      titulo: "Te buscamos la póliza."
-      boton: "Calcula tu seguro de salud"
-  texto:
-    gancho: "Autónomo: tu seguro de salud puede desgravar hasta 500 € por persona al año 💼"
-    cuerpo: |
-      Si tributas en estimación directa y eres el tomador, puedes deducir hasta 500 € al año por ti, tu cónyuge y tus hijos menores de 25 que vivan contigo (1.500 € con discapacidad).
-
-      Confírmalo con tu gestoría.
-
-# ═══════════════════════ SEMANA 9 ═══════════════════════
-
 - id: reel-entierro-precio
   titulo: "Reel: cuánto cuesta un entierro en España"
   producto: decesos
@@ -1587,6 +1606,7 @@ publicaciones:
   fuentes: ["Zurich: cuánto cuesta morirse en España en 2026"]
   diapositivas:
     - plantilla: portada
+      clip: flor-blanca
       fondo: oscuro
       titulo: "¿Cuánto cuesta *un entierro* en España?"
     - plantilla: dato
@@ -1595,6 +1615,7 @@ publicaciones:
       texto: "Lo que cuesta un funeral completo en 2026, según la provincia."
       fuente: "Zurich, 2026"
     - plantilla: texto
+      clip: reloj-agujas
       titulo: "Y hay que pagarlo *en pocos días*."
       cuerpo: "Justo cuando la familia menos puede pensar en números."
     - plantilla: texto
@@ -1610,6 +1631,52 @@ publicaciones:
       Según la aseguradora Zurich, un funeral completo cuesta en España entre 3.500 y 6.500 € en 2026, según la provincia. Y es un gasto que la familia tiene que afrontar en muy pocos días.
 
       Con un seguro de decesos, la aseguradora organiza y paga el servicio según lo contratado, y la familia puede centrarse en despedirse.
+
+- id: mito-vida-no-paga
+  hashtags: finanzas
+  titulo: "Mito: los seguros de vida nunca pagan"
+  producto: vida
+  formato: reel
+  diapositivas:
+    - plantilla: mito
+      clip: revisando-poliza
+      etiqueta: "Mito o realidad"
+      mito: "Los seguros de vida nunca pagan."
+      realidad: "Pagan cuando ocurre lo que cubre la póliza. La clave es declarar bien tu salud al contratar y conocer las exclusiones. Te lo explicamos antes de firmar."
+    - plantilla: cta
+      titulo: "Te lo explicamos *antes de firmar*."
+      boton: "Habla con tu asesor"
+  texto:
+    gancho: "«Los seguros de vida nunca pagan». Lo escuchamos a menudo. Hablemos claro."
+    cuerpo: |
+      Un seguro de vida paga cuando ocurre lo que cubre la póliza. Los problemas suelen venir de dos sitios: un cuestionario de salud mal respondido o exclusiones que nadie explicó.
+
+      Nuestro trabajo es que eso no te pase: te ayudamos a rellenarlo bien y te contamos qué cubre y qué no, sin letra pequeña escondida.
+
+      ¿Qué otro mito quieres que desmontemos?
+
+# ═══════════════════════ SEMANA 9 ═══════════════════════
+
+- id: decesos-traslado-origen
+  titulo: "Lejos de casa: traslado al origen"
+  producto: decesos
+  formato: reel
+  diapositivas:
+    - plantilla: portada
+      clip: paseo-amanecer
+      fondo: suave
+      etiqueta: "Lejos de casa"
+      titulo: "¿Vives lejos de *tu tierra*?"
+      subtitulo: "Muchas pólizas de decesos incluyen el traslado a tu lugar de origen, según condiciones."
+    - plantilla: cta
+      titulo: "Mira si *tu póliza* lo incluye."
+      boton: "Habla con tu asesor"
+  texto:
+    gancho: "¿Vives lejos de tu tierra y tu familia está en otra ciudad o país? Esto te interesa 🌍"
+    cuerpo: |
+      Muchas pólizas de decesos incluyen el traslado al lugar de origen, en España o en el extranjero, según las condiciones de cada compañía.
+
+      Es un tema delicado y caro si no está previsto. Te enseñamos qué opciones lo cubren.
 
 - id: decesos-revisar-antigua
   titulo: "¿Decesos desde hace años? Revísalo"

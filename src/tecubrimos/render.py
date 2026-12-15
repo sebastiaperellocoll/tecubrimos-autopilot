@@ -242,7 +242,7 @@ class Renderer:
             result.cover = cover
             if make_video:
                 video = out_dir / "reel.mp4"
-                make_reel(pngs, video, clips=specs)
+                make_reel(pngs, video, clips=specs, durations=[reading_seconds(sl) for sl in post.slides])
                 result.video = video
             result.images = [cover]
             # Conservamos los fotogramas como JPEG por si quieres revisarlos o reutilizarlos
@@ -258,6 +258,33 @@ class Renderer:
                 p.unlink()
                 result.images.append(jpg)
         return result
+
+
+_TEXT_KEYS = ("etiqueta", "titulo", "subtitulo", "cuerpo", "texto", "frase", "mito", "realidad", "nota",
+              "cifra", "unidad")
+
+
+def slide_words(slide) -> int:
+    """Palabras que hay que leer en una diapositiva (para calcular cuánto dura en un reel)."""
+    parts: list[str] = []
+    data = slide.data
+    for key in _TEXT_KEYS:
+        if isinstance(data.get(key), str):
+            parts.append(data[key])
+    parts += [str(x) for x in data.get("puntos") or []]
+    for side in ("izquierda", "derecha"):
+        if isinstance(data.get(side), dict):
+            parts.append(str(data[side].get("titulo") or ""))
+            parts += [str(x) for x in data[side].get("puntos") or []]
+    return len(re.sub(r"[*_«»—]", " ", " ".join(parts)).split())
+
+
+def reading_seconds(slide, base: float = 3.2, lead: float = 1.2, per_word: float = 0.25, cap: float = 7.0) -> float:
+    """Segundos para leer una diapositiva sin prisa (unas 240 palabras por minuto), entre `base` y `cap`.
+    El cierre (cta) dura lo de siempre: el botón y el teléfono no hace falta leerlos enteros."""
+    if slide.template == "cta":
+        return base
+    return round(min(max(base, lead + per_word * slide_words(slide)), cap), 2)
 
 
 def to_jpeg(png: Path, jpg: Path, quality: int = 92) -> Path:

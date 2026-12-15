@@ -111,7 +111,7 @@ def test_reel_con_video_real_de_fondo(project, tmp_path):
                             "-of", "default=nw=1", str(out / "reel.mp4")], capture_output=True, text=True).stdout
     assert "width=1080" in probe and "height=1920" in probe
     duracion = float(probe.split("duration=")[1].split()[0])
-    assert 15 < duracion < 20
+    assert 18 < duracion < 30
     portada = Image.open(out / "cover.jpg")
     assert portada.size == (1080, 1920)
     # La portada lleva el vídeo debajo (no es un fondo plano ni negro)

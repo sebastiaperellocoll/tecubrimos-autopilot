@@ -46,7 +46,7 @@ def _need_ffmpeg() -> None:
 
 def make_reel(frames: list[Path], out: Path, seconds_per_slide: float = 3.2, fade: float = 0.45,
               fps: int = 30, first_slide_extra: float = 0.6, clips: list[ClipSpec | None] | None = None,
-              clip_extra: float = 0.4) -> Path:
+              clip_extra: float = 0.4, durations: list[float] | None = None) -> Path:
     """Crea un MP4 H.264 + AAC (pista de audio silenciosa) apto para Reels.
 
     - Cada diapositiva dura `seconds_per_slide` (la primera un poco más, para el gancho; las de vídeo
@@ -54,6 +54,8 @@ def make_reel(frames: list[Path], out: Path, seconds_per_slide: float = 3.2, fad
     - Fundido cruzado de `fade` segundos entre diapositivas.
     - `clips[i]` (opcional): vídeo de fondo de la diapositiva i; entonces frames[i] debe ser un PNG con
       transparencia (la capa de marca).
+    - `durations[i]` (opcional): segundos de lectura de cada diapositiva en lugar de `seconds_per_slide`
+      (ver reading_seconds); los extras de la primera y de las de vídeo se suman igual.
     """
     _need_ffmpeg()
     if not frames:
@@ -61,7 +63,10 @@ def make_reel(frames: list[Path], out: Path, seconds_per_slide: float = 3.2, fad
     clips = list(clips or [None] * len(frames))
     if len(clips) != len(frames):
         raise ValueError("clips debe tener un elemento por diapositiva")
-    durations = [seconds_per_slide + (first_slide_extra if i == 0 else 0) + (clip_extra if clips[i] else 0)
+    base = list(durations) if durations else [seconds_per_slide] * len(frames)
+    if len(base) != len(frames):
+        raise ValueError("durations debe tener un elemento por diapositiva")
+    durations = [base[i] + (first_slide_extra if i == 0 else 0) + (clip_extra if clips[i] else 0)
                  for i in range(len(frames))]
 
     cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
