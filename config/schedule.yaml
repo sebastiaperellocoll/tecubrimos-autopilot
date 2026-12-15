@@ -3,7 +3,9 @@
 #  cada 30 minutos, aunque GitHub a veces tarda hasta 2 horas en lanzarlo:
 #  si llega antes de una franja, espera a su hora exacta; si llega después,
 #  publica la siguiente pieza de la cola mientras la franja siga abierta.
-#  Ritmo por defecto: 4 publicaciones de feed + 2 reels a la semana.
+#  Ritmo: se alternan estáticas (imagen o carrusel) y vídeos (reels con vídeo real),
+#  un día cada cosa: lun estática · mar vídeo · mié estática · jue vídeo · vie estática ·
+#  sáb vídeo. Así cada mes sale mitad y mitad, siempre intercaladas.
 # ─────────────────────────────────────────────────────────────────────────────
 zona_horaria: "Europe/Madrid"
 
@@ -13,14 +15,13 @@ ventana_minutos: 180
 # Días: lun, mar, mie, jue, vie, sab, dom
 # formatos (opcional): qué tipo de pieza sale en esa franja (imagen, carrusel, reel, historia)
 franjas:
+  # Estáticas: lunes, miércoles y viernes al mediodía
   - dias: [lun, mie, vie]
     hora: "13:30"
     formatos: [imagen, carrusel]
-  - dias: [mar]
-    hora: "20:30"
-    formatos: [imagen, carrusel]
-  # Dos reels a la semana: son el formato que más llega a quien aún no os sigue.
-  - dias: [jue]
+  # Vídeos: martes y jueves por la tarde, sábado por la mañana (los reels son lo que más
+  # llega a quien aún no os sigue)
+  - dias: [mar, jue]
     hora: "20:30"
     formatos: [reel]
   - dias: [sab]
