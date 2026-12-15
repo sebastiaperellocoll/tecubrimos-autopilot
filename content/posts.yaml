@@ -508,7 +508,7 @@ publicaciones:
   formato: reel
   diapositivas:
     - plantilla: portada
-      clip: familia-puzle
+      clip: familia-cocina
       titulo: "3 errores al contratar un *seguro de vida*"
     - plantilla: texto
       clip: calculadora-billetes
@@ -517,7 +517,7 @@ publicaciones:
       cuerpo: "Piensa en deudas, hijos y los años que necesitarían ayuda."
     - plantilla: texto
       fondo: suave
-      clip: formulario-boli
+      clip: formulario-carpeta
       etiqueta: "Error 2"
       titulo: "Responder deprisa el cuestionario de salud."
       cuerpo: "Una respuesta inexacta puede darte problemas el día que más importa."

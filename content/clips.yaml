@@ -31,7 +31,7 @@ clips:
     pagina: https://www.pexels.com/video/a-father-solving-a-puzzle-with-his-kids-8747770/
     archivo: https://videos.pexels.com/video-files/8747770/8747770-uhd_1440_2560_25fps.mp4
     inicio: 2
-    descripcion: Padre y dos hijos haciendo un puzle en el suelo de casa.
+    descripcion: Padre y dos hijos haciendo un puzle en el suelo (están en la mitad de abajo; mejor no de portada).
     productos: [vida, marca]
 
   familia-cocina:
@@ -41,15 +41,6 @@ clips:
     archivo: https://videos.pexels.com/video-files/5429648/5429648-uhd_1440_2560_25fps.mp4
     inicio: 1
     descripcion: Familia joven en la cocina, abrazos y cariño.
-    productos: [vida, salud, marca]
-
-  familia-habitacion:
-    pexels: 9870994
-    autor: Ron Lach
-    pagina: https://www.pexels.com/video/family-of-three-sitting-on-bed-9870994/
-    archivo: https://videos.pexels.com/video-files/9870994/9870994-uhd_1440_2732_25fps.mp4
-    inicio: 4
-    descripcion: Padres e hija en una habitación infantil, ambiente cálido.
     productos: [vida, salud, marca]
 
   familia-casa-nueva:
@@ -87,18 +78,8 @@ clips:
     archivo: https://videos.pexels.com/video-files/8478747/8478747-uhd_2560_1440_25fps.mp4
     inicio: 3
     encuadre: 0.5
-    descripcion: Mano escribiendo en un documento con bolígrafo (horizontal, se recorta).
+    descripcion: Mano escribiendo en un documento con bolígrafo (horizontal; el texto del papel está en ruso).
     productos: [vida, salud, decesos]
-
-  formulario-sol:
-    pexels: 7981941
-    autor: Kindel Media
-    pagina: https://www.pexels.com/video/a-person-assisting-another-person-in-filling-out-a-form-7981941/
-    archivo: https://videos.pexels.com/video-files/7981941/7981941-uhd_2560_1440_30fps.mp4
-    inicio: 1
-    encuadre: 0.5
-    descripcion: Manos rellenando un formulario en una mesa con luz natural (horizontal).
-    productos: [vida, salud, marca]
 
   formulario-carpeta:
     pexels: 8060739
@@ -116,7 +97,7 @@ clips:
     pagina: https://www.pexels.com/video/person-signing-a-contract-7735908/
     archivo: https://videos.pexels.com/video-files/7735908/7735908-hd_1080_1920_25fps.mp4
     inicio: 1
-    descripcion: Firma de un documento en una oficina.
+    descripcion: Manos firmando una póliza sobre la mesa (sin caras).
     productos: [vida, decesos, marca]
 
   firma-casa:
@@ -137,15 +118,6 @@ clips:
     archivo: https://videos.pexels.com/video-files/7579338/7579338-uhd_1440_2732_25fps.mp4
     inicio: 2
     descripcion: Consulta tranquila entre médico y paciente.
-    productos: [salud]
-
-  medica-consulta:
-    pexels: 7581435
-    autor: cottonbro studio
-    pagina: https://www.pexels.com/video/a-doctor-talking-to-her-patient-7581435/
-    archivo: https://videos.pexels.com/video-files/7581435/7581435-uhd_1440_2732_25fps.mp4
-    inicio: 2
-    descripcion: Médica preparando una revisión en consulta.
     productos: [salud]
 
   # ── El tiempo y la espera ──────────────────────────────────
