@@ -66,28 +66,18 @@
             <p class="calc-dato" data-salida="meses-cuota" hidden></p>
             <button type="button" class="calc-link" data-cambiar-modo="meses">Prefiero poner las mensualidades</button>
           </div>
-          <div class="calc-row2">
-            <div class="calc-field">
-              <label for="c-tipo-con">Tipo con bonificación</label>
-              <p class="calc-hint" id="h-tipo-con">El que pagas ahora.</p>
-              <div class="calc-input"><input id="c-tipo-con" name="tipo_con" inputmode="decimal" placeholder="2,50" maxlength="6" aria-describedby="h-tipo-con" data-clase="porcentaje"><span>%</span></div>
-              <p class="err" data-err="tipoCon"></p>
-            </div>
-            <div class="calc-field">
-              <label for="c-tipo-sin">Tipo sin bonificación</label>
-              <p class="calc-hint" id="h-tipo-sin">Sin los seguros del banco.</p>
-              <div class="calc-input"><input id="c-tipo-sin" name="tipo_sin" inputmode="decimal" placeholder="3,00" maxlength="6" aria-describedby="h-tipo-sin" data-clase="porcentaje"><span>%</span></div>
-              <p class="err" data-err="tipoSin"></p>
-            </div>
+          <div class="calc-field">
+            <label for="c-tipo">Tipo de interés que pagas ahora</label>
+            <p class="calc-hint" id="h-tipo">Con todas tus bonificaciones. Si tu hipoteca es variable, el Euríbor de tu última revisión más tu diferencial.</p>
+            <div class="calc-input"><input id="c-tipo" name="tipo" inputmode="decimal" placeholder="2,75" maxlength="6" aria-describedby="h-tipo" data-clase="porcentaje"><span>%</span></div>
+            <p class="err" data-err="tipo"></p>
           </div>
-          <p class="calc-aviso" data-salida="aviso-tipos" hidden>Ojo: el tipo sin bonificación suele ser más alto que el bonificado. Revisa los dos.</p>
-          <p class="calc-nota">Los dos tipos están en tu escritura o en la oferta del banco. Si tu hipoteca es variable, pon el Euríbor de tu última revisión más tu diferencial.</p>
           <p class="calc-dato" data-salida="cuotas" hidden></p>
         </fieldset>
 
         <fieldset>
           <legend><span class="calc-n">2</span> Tus seguros y nuestro precio</legend>
-          <p class="calc-hint">Pon cada seguro que tienes con el banco por la hipoteca, lo que te cuesta y el precio que te damos nosotros por uno equivalente.</p>
+          <p class="calc-hint">De cada seguro que tienes con el banco por la hipoteca, pon lo que te cuesta, cuánto te rebaja el tipo de interés (la bonificación, por ejemplo 0,20 %) y nuestro precio por uno equivalente. Lo que bonifica cada uno lo pone tu escritura.</p>
           <div class="calc-periodo">
             <span id="t-periodo">Los precios son</span>
             <span role="radiogroup" aria-labelledby="t-periodo">
@@ -98,12 +88,13 @@
           <div class="calc-productos" id="c-productos"></div>
           <button type="button" class="calc-anadir" id="c-anadir">+ Añadir otro seguro</button>
           <p class="calc-aviso" data-salida="aviso-seguros" hidden></p>
-          <p class="calc-hint calc-pide">¿Aún no tienes nuestro precio? <a href="#precio">Pídenoslo</a> y te lo damos sin compromiso.</p>
+          <p class="calc-hint calc-pide">¿Aún no tienes nuestro precio? Déjalo en blanco: ese seguro se queda en el banco y te decimos con qué precio te compensaría cambiarlo. <a href="#precio">Pídenoslo</a> y te lo damos sin compromiso.</p>
         </fieldset>
         <template id="t-producto">
           <div class="calc-producto">
             <div class="calc-p-nombre" data-campo="nombre"><label>Seguro</label><input name="p_nombre" list="l-seguros" maxlength="40" autocomplete="off"></div>
             <div class="calc-p-banco" data-campo="banco"><label>Con el banco</label><div class="calc-input"><input name="p_banco" inputmode="decimal" placeholder="0" maxlength="10" data-clase="dinero"><span data-unidad>€/año</span></div><p class="err"></p></div>
+            <div class="calc-p-bonif" data-campo="bonif"><label>Te bonifica</label><div class="calc-input"><input name="p_bonif" inputmode="decimal" placeholder="0,20" maxlength="6" data-clase="bonificacion"><span>%</span></div><p class="err"></p></div>
             <div class="calc-p-nuestro" data-campo="nuestro"><label>Con Te Cubrimos</label><div class="calc-input"><input name="p_nuestro" inputmode="decimal" placeholder="0" maxlength="10" data-clase="dinero"><span data-unidad>€/año</span></div><p class="err"></p></div>
             <button type="button" class="calc-quitar" aria-label="Quitar este seguro">&times;</button>
           </div>
@@ -121,29 +112,29 @@
         <div>
           <div data-bloque="vacio">
             <h2 id="t-resultado" class="calc-res-t">Pon tus números y te lo decimos</h2>
-            <p>Con el capital, las mensualidades y los dos tipos de interés ya sabrás cuánto vale tu bonificación. Con los precios de los seguros, si te compensa cambiar.</p>
+            <p>Con tu hipoteca y lo que te cuesta y te bonifica cada seguro sabrás cuánto vale tu bonificación. Con nuestro precio, si te compensa cambiar, seguro a seguro.</p>
             <noscript><p><b>Para usar la calculadora, activa JavaScript</b> o pídenos que hagamos la cuenta contigo.</p></noscript>
           </div>
-          <div data-bloque="umbral" hidden>
-            <p class="calc-veredicto">Tu bonificación vale</p>
-            <p class="calc-cifra" data-salida="bonif-mes"></p>
-            <p class="calc-sub" data-salida="bonif-sub"></p>
-            <p class="calc-explica" data-salida="umbral-texto"></p>
-          </div>
-          <div data-bloque="resultado" hidden>
+          <div data-bloque="datos" hidden>
             <p class="calc-veredicto" data-salida="titulo"></p>
             <p class="calc-cifra" data-salida="cifra"></p>
             <p class="calc-sub" data-salida="sub"></p>
-            <table class="calc-tabla">
+            <p class="calc-parcial" data-salida="parcial" hidden></p>
+            <table class="calc-tabla" data-salida="tabla" hidden>
               <caption>Lo que pagarías cada mes</caption>
               <thead><tr><th scope="col"><span class="vh">Concepto</span></th><th scope="col">Con el banco</th><th scope="col">Con Te Cubrimos</th></tr></thead>
               <tbody>
+                <tr><th scope="row">Tipo de interés</th><td data-salida="tipo-con"></td><td data-salida="tipo-sin"></td></tr>
                 <tr><th scope="row">Cuota de la hipoteca</th><td data-salida="cuota-con"></td><td data-salida="cuota-sin"></td></tr>
                 <tr><th scope="row">Seguros</th><td data-salida="seg-banco"></td><td data-salida="seg-nuestro"></td></tr>
                 <tr class="total"><th scope="row">Total al mes</th><td data-salida="total-banco"></td><td data-salida="total-nuestro"></td></tr>
               </tbody>
             </table>
             <p class="calc-explica" data-salida="explica"></p>
+            <div class="calc-detalle" data-salida="detalle" hidden>
+              <p class="calc-detalle-t">Seguro a seguro</p>
+              <ul></ul>
+            </div>
             <div class="calc-acciones">
               {% if form.whatsapp %}<a class="btn btn-wa" data-accion="whatsapp" href="https://wa.me/{{ form.whatsapp }}" rel="noopener">Envíanoslo por WhatsApp</a>{% endif %}
               <a class="btn btn-ghost" data-accion="llamar" href="#precio">Que me llaméis para revisarlo</a>

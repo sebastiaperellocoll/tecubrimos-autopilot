@@ -74,38 +74,57 @@ def _node(script: str):
 def test_numeros_a_la_espanola():
     r = _node("""console.log(JSON.stringify([
       ["150.000", "dinero"], ["1.250,50", "dinero"], ["35.50", "dinero"], ["35,5", "dinero"], ["120.000 €", "dinero"],
-      ["2,75", "porcentaje"], ["2.75", "porcentaje"], ["1.000", "porcentaje"], ["240", "entero"], ["240,5", "entero"],
-      ["abc", "dinero"], ["", "dinero"]].map(([t, k]) => c.leerNumero(t, k))));""")
-    assert r[:9] == [150000, 1250.5, 35.5, 35.5, 120000, 2.75, 2.75, 1, 240]
-    assert r[9:] == [None, None, None]  # NaN → null en JSON
+      ["2,75", "porcentaje"], ["2.75", "porcentaje"], ["1.000", "porcentaje"], ["240", "entero"],
+      ["0,20", "bonificacion"], ["20", "bonificacion"], ["10", "bonificacion"],
+      ["240,5", "entero"], ["abc", "dinero"], ["", "dinero"]].map(([t, k]) => c.leerNumero(t, k))));""")
+    assert r[:12] == [150000, 1250.5, 35.5, 35.5, 120000, 2.75, 2.75, 1, 240, 0.2, 0.2, 0.1]
+    assert r[12:] == [None, None, None]  # NaN → null en JSON
 
 
-def test_cuotas_y_veredicto():
+def test_bonificacion_seguro_a_seguro():
     r = _node("""
-      const base = {modo: "meses", capital: "150.000", meses: "300", tipoCon: "2,75", tipoSin: "3", periodo: "ano"};
-      const gana = c.comparar({...base, seguros: [{nombre: "Vida", banco: "420", nuestro: "260"}, {nombre: "Hogar", banco: "310", nuestro: "220"}]});
-      const pierde = c.comparar({...base, seguros: [{nombre: "Vida", banco: "300", nuestro: "250"}]});
-      const umbral = c.comparar({...base, seguros: [{nombre: "Vida", banco: "420", nuestro: ""}]});
+      const base = {modo: "meses", capital: "150.000", meses: "300", tipo: "2,75", periodo: "ano"};
+      const s = (b1, n1, b2, n2) => [{nombre: "Vida", banco: b1, bonif: "0,20", nuestro: n1}, {nombre: "Hogar", banco: b2, bonif: "10", nuestro: n2}];
+      const quedarse = c.comparar({...base, seguros: s("420", "260", "310", "220")});
+      const parcial = c.comparar({...base, seguros: s("600", "260", "310", "290")});
+      const todo = c.comparar({...base, seguros: s("700", "260", "400", "220")});
+      const umbral = c.comparar({...base, seguros: s("420", "", "310", "")});
       const conCuota = c.comparar({...base, modo: "cuota", cuota: "691,97", seguros: []});
       const imposible = c.comparar({...base, modo: "cuota", cuota: "300", seguros: []});
-      const mensual = c.comparar({...base, periodo: "mes", seguros: [{nombre: "Vida", banco: "35", nuestro: "21,67"}]});
-      console.log(JSON.stringify({gana, pierde, umbral, conCuota, imposible, mensual,
-        textos: c.textos(gana), wa: c.mensajeWhatsApp(gana, "https://tecubrimos.com/x"), form: c.resumenFormulario(gana)}));
+      const mensual = c.comparar({...base, periodo: "mes", seguros: [{nombre: "Vida", banco: "50", bonif: "0,2", nuestro: "22"},
+                                                                     {nombre: "Hogar", banco: "26", bonif: "0,1", nuestro: ""}]});
+      const nombres = (r) => r.esc.S.map(f => f.nombre);
+      console.log(JSON.stringify({quedarse, parcial, todo, umbral, conCuota, imposible, mensual,
+        S: [nombres(quedarse), nombres(parcial), nombres(todo)],
+        textos: [c.textos(quedarse), c.textos(parcial), c.textos(mensual)], detalle: c.detalleSeguros(quedarse),
+        detalleUmbral: c.detalleSeguros(umbral), wa: c.mensajeWhatsApp(parcial, "https://tecubrimos.com/x"),
+        form: c.resumenFormulario(parcial)}));
     """)
-    g = r["gana"]
-    # Hipoteca de 150.000 € a 25 años: del 3,00 % al 2,75 % son unos 19 € al mes (ejemplo de la web).
-    assert round(g["cuotaCon"], 2) == 691.97 and round(g["cuotaSin"], 2) == 711.32
-    assert round(g["bonifMes"], 2) == 19.35 and round(g["bonifAno"]) == 232
-    assert round(g["ahorroSegurosMes"], 2) == 20.83 and g["veredicto"] == "cambiar" and g["estado"] == "resultado"
-    assert round(g["balanceTotal"]) == round(g["balanceMes"] * 300)
-    assert r["pierde"]["veredicto"] == "banco" and round(r["pierde"]["maxNuestroAno"]) == 68
-    assert r["umbral"]["estado"] == "umbral" and round(r["umbral"]["maxNuestroAno"]) == 188
-    assert r["umbral"]["sinNuestro"][0]["nombre"] == "Vida"
+    q = r["quedarse"]
+    # 150.000 € a 25 años al 2,75 %: 691,97 € al mes (la misma cuota que el ejemplo de la web).
+    assert round(q["cuotaCon"], 2) == 691.97 and q["estado"] == "resultado"
+    # Al cambiar vida (0,20) y hogar (0,10, escrito «10»), el tipo sube al 3,05 %.
+    assert round(q["todo"]["tipoSin"], 2) == 3.05 and round(q["todo"]["bonifMes"], 2) == 23.26
+    assert q["veredicto"] == "banco" and r["S"][0] == ["Vida", "Hogar"] and round(q["balanceMes"], 2) == -2.42
+    vida, hogar = q["filas"]
+    assert round(vida["valorAno"]) == 185 and round(vida["maxNuestroAno"]) == 235 and vida["estado"] == "banco"
+    assert hogar["estado"] == "igual"
+    assert r["parcial"]["veredicto"] == "cambiar" and r["parcial"]["parcial"] and r["S"][1] == ["Vida"]
+    assert round(r["parcial"]["esc"]["tipoSin"], 2) == 2.95
+    assert r["todo"]["veredicto"] == "cambiar" and not r["todo"]["parcial"] and r["S"][2] == ["Vida", "Hogar"]
+    assert r["umbral"]["estado"] == "umbral" and round(r["umbral"]["bonifTotal"], 2) == 0.3
+    assert [round(f["maxNuestroAno"]) for f in r["umbral"]["filas"]] == [235, 218]
     assert abs(r["conCuota"]["meses"] - 300) < 0.05
     assert r["imposible"]["estado"] == "vacio" and "no se acabaría de pagar" in r["imposible"]["errores"]["cuota"]
-    assert round(r["mensual"]["segBancoMes"], 2) == 35 and r["mensual"]["periodo"] == "mes"
-    assert r["textos"]["titulo"] == "Te sale a cuenta hacerlo con nosotros"
-    assert "150.000\u00a0€" in r["wa"] and "https://tecubrimos.com/x" in r["wa"]
+    assert r["mensual"]["veredicto"] == "cambiar" and r["mensual"]["pendientes"][0]["nombre"] == "Hogar"
+    t_quedarse, t_parcial, t_mensual = r["textos"]
+    assert t_quedarse["titulo"] == "Hoy te compensa seguir con el banco"
+    assert t_parcial["parcial"] == "Cambia a Te Cubrimos: Vida. Mantén en el banco: Hogar."
+    assert t_mensual["titulo"] == "Te sale a cuenta cambiarte"
+    assert [d["etiqueta"] for d in r["detalle"]] == ["Mejor en el banco", "Casi igual"]
+    assert "por menos de 235\u00a0€ al año" in r["detalle"][0]["texto"]
+    assert [d["etiqueta"] for d in r["detalleUmbral"]] == ["Precio para cambiar", "Precio para cambiar"]
+    assert "bonifica 0,20 %" in r["wa"] and "me compensa cambiar Vida y dejar Hogar en el banco" in r["wa"]
     assert len(r["form"]) <= 600 and "\u00a0" not in r["form"]
 
 
@@ -123,22 +142,28 @@ def test_la_calculadora_funciona_en_el_navegador(settings, tmp_path):
         page.goto((out / SLUG / "index.html").as_uri())
         page.fill("#c-capital", "150000")
         page.fill("#c-meses", "300")
-        page.fill("#c-tipo-con", "2,75")
-        page.fill("#c-tipo-sin", "3")
+        page.fill("#c-tipo", "2,75")
         page.click("h1")
         assert page.input_value("#c-capital") == "150.000"
-        assert page.inner_text('[data-salida="bonif-mes"]') == "19\u00a0€ al mes"
+        assert page.inner_text('[data-salida="cifra"]') == "691,97\u00a0€ al mes"
         filas = page.locator(".calc-producto")
-        filas.nth(0).locator('[name="p_banco"]').fill("420")
-        filas.nth(0).locator('[name="p_nuestro"]').fill("260")
+        filas.nth(0).locator('[name="p_banco"]').fill("600")
+        filas.nth(0).locator('[name="p_bonif"]').fill("20")
         filas.nth(1).locator('[name="p_banco"]').fill("310")
-        filas.nth(1).locator('[name="p_nuestro"]').fill("220")
-        assert page.inner_text('[data-salida="cifra"]') == "Ahorras 1,48\u00a0€ al mes"
+        filas.nth(1).locator('[name="p_bonif"]').fill("0,10")
+        page.click("h1")
+        assert filas.nth(0).locator('[name="p_bonif"]').input_value() == "0,20"
+        assert page.inner_text('[data-salida="titulo"]').lower() == "tus bonificaciones valen"
+        filas.nth(0).locator('[name="p_nuestro"]').fill("260")
+        filas.nth(1).locator('[name="p_nuestro"]').fill("290")
+        assert page.inner_text('[data-salida="cifra"]') == "Ahorras 13\u00a0€ al mes"
+        assert page.inner_text('[data-salida="parcial"]') == "Cambia a Te Cubrimos: Seguro de vida. Mantén en el banco: Seguro de hogar."
+        assert page.locator(".calc-detalle li").count() == 2
         assert "wa.me/34971881159?text=" in page.get_attribute('[data-accion="whatsapp"]', "href")
         page.click('[data-accion="llamar"]')
         assert page.input_value("#f-comentario").startswith("Calculadora de la hipoteca: capital pendiente 150.000 €")
-        page.goto((out / SLUG / "index.html").as_uri() + "?capital=200000&meses=240&con=2.1&sin=2.6&seguro=Vida~650~380")
-        assert page.locator(".calc-producto").count() == 1
-        assert page.inner_text('[data-salida="cifra"]') == "Cambiar te costaría 26\u00a0€ al mes"
+        page.goto((out / SLUG / "index.html").as_uri() + "?capital=150000&meses=300&tipo=2.75&seguro=Vida~420~0.2~260&seguro=Hogar~310~0.1~220")
+        assert page.locator(".calc-producto").count() == 2
+        assert page.inner_text('[data-salida="cifra"]') == "Cambiarlo todo te costaría 2,42\u00a0€ al mes"
         browser.close()
     assert errores == []
