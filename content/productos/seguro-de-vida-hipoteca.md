@@ -10,7 +10,12 @@ puntos:
   - "Póliza equivalente a la que pide tu banco"
   - "Números claros: prima frente a bonificación"
   - "Te acompañamos en el cambio, sin quedarte sin cobertura"
-actualizado: 2026-12-10
+actualizado: 2026-12-17
+herramienta:
+  titulo: "¿Te compensa la bonificación de tu banco?"
+  texto: "Pon tu hipoteca y lo que pagas por cada seguro: te decimos al momento si te sale a cuenta cambiarte."
+  boton: "Usar la calculadora"
+  enlace: /calculadora-bonificacion-hipoteca/
 faq:
   - pregunta: "¿Puedo cambiar el seguro de vida de mi hipoteca?"
     respuesta: "Sí. La Ley 5/2019 obliga al banco a aceptar pólizas de otras compañías con condiciones y prestaciones equivalentes a la que él propone, al firmar la hipoteca y en cada renovación del seguro."
@@ -45,7 +50,7 @@ Muchos bancos ofrecen rebajar el tipo de interés si contratas sus seguros. Es u
 | Lo que ahorras en intereses con la bonificación | Hipoteca de 150.000 € a 25 años: del 3,00 % al 2,75 % son unos 19 € al mes, unos 232 € al año |
 | Lo que pagas de más por el seguro del banco | Si cuesta 300 € más al año que una póliza equivalente, la bonificación te sale cara |
 
-Son cifras de ejemplo: cada hipoteca y cada seguro son distintos, y el precio de un seguro de vida depende de tu edad, del capital y de las coberturas. Nosotros hacemos la cuenta con tus números reales.
+Son cifras de ejemplo: cada hipoteca y cada seguro son distintos, y el precio de un seguro de vida depende de tu edad, del capital y de las coberturas. Haz la cuenta con tus números en nuestra [calculadora de la bonificación](/calculadora-bonificacion-hipoteca/) o pídenos que la hagamos contigo.
 
 ## Qué tiene que cubrir la nueva póliza
 

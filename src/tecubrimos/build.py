@@ -19,8 +19,8 @@ from .articles import Article, load_articles, published, related, today_madrid, 
 from .config import Settings, load_yaml
 from .content import Post, load_posts, validate_posts
 from .links import portal_url
-from .productos import (Producto, casos, load_paginas, load_productos, principales, validate_paginas,
-                        validate_productos)
+from .productos import (PAGINAS_FIJAS, Producto, casos, load_paginas, load_productos, principales,
+                        validate_paginas, validate_productos)
 from .render import Renderer
 
 CTA_ARTICULO = {
@@ -49,6 +49,14 @@ def _calculadora(brand: dict, producto: str, contenido: str) -> str:
                       source=brand.get("utm", {}).get("campaign_prefix", "web"))
 
 
+def _destacar(texto: str) -> str:
+    """«¿Te compensa la *bonificación*?» → HTML con <em> (el resto, escapado)."""
+    import re
+    from markupsafe import escape
+
+    return re.sub(r"\*(.+?)\*", r"<em>\1</em>", str(escape(texto)))
+
+
 def _lista(nombres: list[str]) -> str:
     """«A, B y C»."""
     nombres = [str(n) for n in nombres if str(n).strip()]
@@ -69,10 +77,19 @@ def paginas_dir(settings: Settings) -> Path:
     return settings.root / "content" / "paginas"
 
 
+def herramientas_dir(settings: Settings) -> Path:
+    """Calculadoras y otras herramientas: texto y preguntas en Markdown, plantilla en site/<plantilla>.html.j2."""
+    return settings.root / "content" / "herramientas"
+
+
+def otras_paginas(settings: Settings) -> set[str]:
+    """Páginas que pueden enlazarse desde los textos, además de las de producto y PAGINAS_FIJAS."""
+    return {pg.slug for pg in load_paginas(paginas_dir(settings)) + load_paginas(herramientas_dir(settings))}
+
+
 def load_site_productos(settings: Settings, articulos: list[Article], today) -> list[Producto]:
     productos = load_productos(productos_dir(settings))
-    otras = {pg.slug for pg in load_paginas(paginas_dir(settings))}
-    errors = validate_productos(productos, articulos, today, otras_paginas=otras)
+    errors = validate_productos(productos, articulos, today, otras_paginas=otras_paginas(settings))
     if errors:
         raise ValueError("Hay errores en content/productos:\n  - " + "\n  - ".join(errors))
     return productos
@@ -169,8 +186,9 @@ def build_site(settings: Settings, out: Path, today=None) -> Path:
     articulos = published(todos, today)
     productos = load_site_productos(settings, todos, today)
     org = _organizacion(settings, base)
+    herramientas = load_paginas(herramientas_dir(settings))
     common = {"brand": brand, "links": links, "base_url": base, "now_year": today.year,
-              "productos_nav": principales(productos), "paginas_pie": productos,
+              "productos_nav": principales(productos), "paginas_pie": productos, "herramientas": herramientas,
               "form": form_settings(brand), "seo": brand.get("seo") or {},
               "aseguradoras": _lista(brand.get("empresa", {}).get("aseguradoras") or [])}
     por_producto = {pr.producto: pr for pr in principales(productos)}
@@ -254,7 +272,7 @@ def build_site(settings: Settings, out: Path, today=None) -> Path:
 
     # Páginas institucionales (quiénes somos y oficinas)
     paginas = load_paginas(paginas_dir(settings))
-    validos = {pr.slug for pr in productos} | {pg.slug for pg in paginas} | {"noticias", "presupuesto"}
+    validos = {pr.slug for pr in productos} | {pg.slug for pg in paginas + herramientas} | PAGINAS_FIJAS
     errores = validate_paginas(paginas, validos)
     if errores:
         raise ValueError("Hay errores en content/paginas:\n  - " + "\n  - ".join(errores))
@@ -274,6 +292,36 @@ def build_site(settings: Settings, out: Path, today=None) -> Path:
             **common, root="../", seccion="quienes", pg=pg, url=url, schema=schema, oficinas=oficinas,
             producto="", sticky_href="../presupuesto/"), encoding="utf-8")
 
+    # Herramientas (calculadora de la bonificación de la hipoteca…)
+    errores = validate_paginas(herramientas, validos)
+    for hr in herramientas:
+        if not (settings.site_dir / f"{hr.meta.get('plantilla')}.html.j2").exists():
+            errores.append(f"{hr.slug}.md: «plantilla» debe ser el nombre de una plantilla de site/ (sin .html.j2)")
+    if errores:
+        raise ValueError("Hay errores en content/herramientas:\n  - " + "\n  - ".join(errores))
+    for hr in herramientas:
+        url = f"{base}/{hr.url_path}"
+        padre = hr.meta.get("padre") or None
+        migas = [("Inicio", f"{base}/")] + ([(padre["nombre"], f"{base}/{padre['slug']}/")] if padre else []) + [(hr.titulo, url)]
+        schema = {"@context": "https://schema.org", "@graph": [
+            {"@type": "WebApplication", "name": hr.titulo, "url": url, "description": hr.descripcion,
+             "applicationCategory": "FinanceApplication", "operatingSystem": "Cualquiera (navegador web)",
+             "browserRequirements": "Requiere JavaScript", "inLanguage": "es-ES", "isAccessibleForFree": True,
+             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "provider": {"@id": org["@id"]}},
+            org, _migas(base, *migas)]
+            + ([{"@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q["pregunta"], "acceptedAnswer": {"@type": "Answer", "text": q["respuesta"]}}
+                for q in hr.faq]}] if hr.faq else [])}
+        (out / hr.slug).mkdir(parents=True, exist_ok=True)
+        (out / hr.slug / "index.html").write_text(env.get_template(f"{hr.meta['plantilla']}.html.j2").render(
+            **common, root="../", seccion="herramienta", pg=hr, url=url, schema=schema, padre=padre,
+            h1_html=_destacar(hr.h1), producto="vida",
+            titulo_form="¿Lo revisamos <em>contigo</em>?",
+            lead_form="Déjanos tus datos y te llamamos con el precio de unos seguros equivalentes a los de tu banco. "
+                      "Es gratis y sin compromiso.",
+            asunto_form="Hola, quiero revisar los seguros de mi hipoteca.",
+            sticky_href="#resultado", sticky_label="Ver resultado"), encoding="utf-8")
+
     # Páginas legales (bases de sorteos…): sin indexar y fuera del sitemap.
     errores = validate_paginas(legales, validos | {lg.slug for lg in legales})
     if errores:
@@ -292,7 +340,7 @@ def build_site(settings: Settings, out: Path, today=None) -> Path:
     (out / "404.html").write_text(env.get_template("404.html.j2").render(**common, root="/", seccion="404"),
                                   encoding="utf-8")
 
-    _write_sitemap(out, base, articulos, today, productos, paginas)
+    _write_sitemap(out, base, articulos, today, productos, paginas + herramientas)
     _write_feed(news_dir, base, articulos)
 
     assets = out / "assets"

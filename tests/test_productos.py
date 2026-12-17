@@ -5,8 +5,9 @@ from datetime import date
 import pytest
 
 from tecubrimos.articles import load_articles
-from tecubrimos.build import articles_dir, build_site, form_settings, paginas_dir, productos_dir
-from tecubrimos.productos import load_paginas, load_producto, load_productos, validate_paginas, validate_productos
+from tecubrimos.build import articles_dir, build_site, form_settings, otras_paginas, paginas_dir, productos_dir
+from tecubrimos.productos import (PAGINAS_FIJAS, load_paginas, load_producto, load_productos, validate_paginas,
+                                  validate_productos)
 
 HOY = date(2026, 12, 10)
 CUERPO = " ".join(["palabra"] * 420)
@@ -29,9 +30,9 @@ def test_real_product_pages_are_valid(settings):
     assert [p.slug for p in productos if p.principal] == ["seguro-de-salud", "seguro-de-vida", "seguro-de-decesos"]
     assert {p.slug for p in productos if not p.principal} >= {
         "seguro-de-salud-autonomos", "seguro-de-salud-empresas", "seguro-de-vida-hipoteca"}
-    otras = {pg.slug for pg in load_paginas(paginas_dir(settings))}
+    otras = otras_paginas(settings)
     assert validate_productos(productos, load_articles(articles_dir(settings)), HOY, otras_paginas=otras) == []
-    validos = {p.slug for p in productos} | otras | {"noticias", "presupuesto"}
+    validos = {p.slug for p in productos} | otras | PAGINAS_FIJAS
     assert validate_paginas(load_paginas(paginas_dir(settings)), validos) == []
 
 

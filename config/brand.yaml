@@ -27,8 +27,8 @@ empresa:
   clave_registro: "IBS050MA"
   ambito: "Illes Balears"             # ámbito de operación inscrito (autonómico)
   servicio_atencion_cliente: "Servicio de Atención al Cliente de Aunna Asociación · C/ Doctor Fleming, 53 · 28036 Madrid · atencionalcliente@aunnaasociacion.es"
-  telefono: "971 88 11 42"
-  telefono_e164: "+34971881142"
+  telefono: "971 88 11 59"
+  telefono_e164: "+34971881159"
   # ⚠ Si tienes WhatsApp Business, pon el número en formato +34XXXXXXXXX.
   #   Vacío = el botón de WhatsApp no aparece en la web.
   whatsapp_e164: "+34971881159"

@@ -1,6 +1,7 @@
 ---
 titulo: "¿Es obligatorio contratar el seguro de vida del banco con la hipoteca?"
 fecha: 2026-12-10
+actualizado: 2026-12-17
 categoria: vida
 tipo: guia
 descripcion: "No. La Ley 5/2019 prohíbe imponer productos vinculados: el banco puede pedir un seguro, pero debe aceptar el de otra compañía si cubre lo mismo."
@@ -27,7 +28,7 @@ Lo que sí está permitido es la **venta combinada**: el banco te ofrece un tipo
 - **Lo que ahorras en intereses.** Por ejemplo, en una hipoteca de 150.000 € a 25 años, bajar el tipo del 3,00 % al 2,75 % reduce la cuota en unos 19 € al mes, unos 232 € al año.
 - **Lo que pagas de más en seguros.** Si el seguro de vida del banco cuesta 300 € más al año que una póliza equivalente de otra compañía, la bonificación te sale cara.
 
-Son cifras de ejemplo: cada caso es distinto, y el precio de un seguro de vida depende de tu edad, del capital asegurado y de las coberturas.
+Son cifras de ejemplo: cada caso es distinto, y el precio de un seguro de vida depende de tu edad, del capital asegurado y de las coberturas. Para hacer la cuenta con tus números, usa nuestra [calculadora de la bonificación de la hipoteca](/calculadora-bonificacion-hipoteca/).
 
 ## Si ya tienes el seguro del banco
 

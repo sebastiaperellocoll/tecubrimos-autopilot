@@ -49,6 +49,7 @@
         <span><span class="dot"></span>{{ brand.empresa.oficinas|length }} oficinas en Mallorca</span>
         <span><span class="dot"></span>Varias aseguradoras, una sola persona que te atiende</span>
       </div>
+      {% for h in herramientas or [] %}{% if h.meta.portada and h.meta.portada.cabecera %}<a class="hero-calc" href="{{ h.url_path }}">{{ h.meta.portada.cabecera }} <span class="arr">&rarr;</span></a>{% endif %}{% endfor %}
     </div>
   </section>
 
@@ -95,6 +96,14 @@
           <a class="more-link" href="seguro-de-decesos/">Más información o pide que te llamemos</a>
         </article>
       </div>
+      {% for h in herramientas or [] %}{% if h.meta.portada %}
+      <a class="banner-calc" href="{{ h.url_path }}">
+        <span class="kicker"><span class="dot"></span>{{ h.meta.portada.etiqueta }}</span>
+        <b>{{ h.meta.portada.titulo }}</b>
+        <span class="banner-calc-txt">{{ h.meta.portada.texto }}</span>
+        <span class="btn btn-light">{{ h.meta.portada.boton }} <span class="arr">&rarr;</span></span>
+      </a>
+      {% endif %}{% endfor %}
     </div>
   </section>
 

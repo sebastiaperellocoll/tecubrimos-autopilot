@@ -49,6 +49,7 @@
           <span><span class="dot"></span>Pedir precio es gratis</span>
         </div>
         {% if aseguradoras %}<p class="p-aseguradoras">Trabajamos con aseguradoras como {{ aseguradoras }}.</p>{% endif %}
+        {% if p.herramienta %}<a class="p-herramienta" href="{{ root }}{{ p.herramienta.enlace.strip('/') }}/"><span class="kicker"><span class="dot"></span>Calculadora</span><b>{{ p.herramienta.titulo }}</b><span>{{ p.herramienta.texto }}</span><span class="p-herramienta-btn">{{ p.herramienta.boton }} <span class="arr">&rarr;</span></span></a>{% endif %}
       </div>
       <div class="p-form">
         {% include "_formulario.j2" %}

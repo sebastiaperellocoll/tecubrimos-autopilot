@@ -867,6 +867,7 @@ publicaciones:
 
 - id: reel-hipoteca
   compartir: "Envíaselo a quien esté buscando casa."
+  cta: "Calcula si te compensa la bonificación de tu banco"
   titulo: "Reel: el banco no puede imponer su seguro"
   producto: vida
   formato: reel
@@ -1007,7 +1008,7 @@ publicaciones:
   texto:
     gancho: "Por teléfono, online o en persona: hablamos como te venga mejor 📞"
     cuerpo: |
-      Puedes calcular tu precio online o llamarnos al 971 88 11 42. Y si estás en Mallorca y prefieres hablarlo en persona con un café, te esperamos en Inca, Llubí, Lloseta, Consell o Alaró.
+      Puedes calcular tu precio online o llamarnos al 971 88 11 59. Y si estás en Mallorca y prefieres hablarlo en persona con un café, te esperamos en Inca, Llubí, Lloseta, Consell o Alaró.
 
       ¿Cómo lo prefieres tú?
 
@@ -1088,6 +1089,7 @@ publicaciones:
   producto: vida
   formato: carrusel
   hashtags: hipoteca
+  cta: "Calcula si te compensa con nuestra calculadora"
   diapositivas:
     - plantilla: portada
       etiqueta: "Hipoteca"
@@ -1106,8 +1108,9 @@ publicaciones:
       titulo: "Números, no intuiciones."
       cuerpo: "A veces compensa quedarse y a veces cambiar, aunque pierdas la bonificación. Lo que no compensa es no mirarlo."
     - plantilla: cta
-      titulo: "Hacemos los números."
-      boton: "Calcula tu seguro de vida"
+      titulo: "Haz la cuenta en *un minuto*."
+      texto: "Pon tu hipoteca y lo que pagas por cada seguro: te decimos si te compensa."
+      boton: "Calculadora en tecubrimos.com"
   texto:
     gancho: "Bonificación de la hipoteca: ¿de verdad te compensa el seguro del banco? Haz esta cuenta 🧮"
     cuerpo: |
@@ -1115,7 +1118,7 @@ publicaciones:
 
       A veces compensa quedarse, a veces cambiar. Lo que no compensa es no mirarlo.
 
-      Te ayudamos con la cuenta.
+      En tecubrimos.com tienes una calculadora gratis que hace la cuenta con tus números en un minuto. Y si quieres, la revisamos contigo.
 
 - id: dato-decesos-22m
   titulo: "Dato: 21,8 millones con decesos"

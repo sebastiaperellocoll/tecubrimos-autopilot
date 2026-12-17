@@ -41,6 +41,8 @@ PRODUCTOS = {"salud": "Salud", "vida": "Vida", "decesos": "Decesos"}
 _FRONT = re.compile(r"\A---\s*\n(.*?)\n---\s*\n(.*)\Z", re.S)
 _ENLACE_NOTICIA = re.compile(r"\]\(/noticias/([a-z0-9-]+)/?(?:#[^)]*)?\)")
 _ENLACE_PAGINA = re.compile(r"\]\(/([a-z0-9-]+)/?(?:#[^)]*)?\)")
+# Páginas que genera la web sin archivo en content/productos ni content/paginas.
+PAGINAS_FIJAS = frozenset({"noticias", "presupuesto"})
 
 
 @dataclass
@@ -59,6 +61,7 @@ class Producto:
     principal: bool = True
     caso: str = ""
     archivo: Path | None = None
+    herramienta: dict = field(default_factory=dict)
 
     @property
     def url_path(self) -> str:
@@ -94,6 +97,7 @@ def load_producto(path: Path) -> Producto:
         principal=bool(meta.get("principal", True)),
         caso=str(meta.get("caso") or "").strip(),
         archivo=path,
+        herramienta=dict(meta.get("herramienta") or {}),
     )
 
 
@@ -119,7 +123,7 @@ def validate_productos(productos: list[Producto], articulos: list[Article], toda
     errors: list[str] = []
     publicados = {a.slug for a in published(articulos, today)}
     existentes = {a.slug for a in articulos}
-    paginas = {p.slug for p in productos} | {"noticias", "presupuesto"} | set(otras_paginas or ())
+    paginas = {p.slug for p in productos} | PAGINAS_FIJAS | set(otras_paginas or ())
     vistos: set[str] = set()
     for p in productos:
         name = p.archivo.name if p.archivo else p.slug
@@ -165,6 +169,12 @@ def validate_productos(productos: list[Producto], articulos: list[Article], toda
         for destino in _ENLACE_PAGINA.findall(p.cuerpo):
             if destino != "noticias" and destino not in paginas:
                 errors.append(f"{name}: enlaza a /{destino}/, que no existe")
+        if p.herramienta:
+            h = p.herramienta
+            if not all(str(h.get(k) or "").strip() for k in ("titulo", "texto", "boton", "enlace")):
+                errors.append(f"{name}: «herramienta» necesita titulo, texto, boton y enlace")
+            elif str(h["enlace"]).strip("/") not in paginas:
+                errors.append(f"{name}: la herramienta enlaza a {h['enlace']}, que no existe")
     for producto in {p.producto for p in productos if p.producto in PRODUCTOS} - vistos:
         errors.append(f"«{producto}» no tiene página principal (principal: true)")
     return errors

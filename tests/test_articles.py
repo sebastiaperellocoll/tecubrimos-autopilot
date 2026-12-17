@@ -4,7 +4,7 @@ from datetime import date
 from xml.dom import minidom
 
 from tecubrimos.articles import load_article, load_articles, published, validate_articles
-from tecubrimos.build import articles_dir, build_site, paginas_dir, productos_dir
+from tecubrimos.build import articles_dir, build_site, herramientas_dir, paginas_dir, productos_dir
 from tecubrimos.productos import load_paginas, load_productos
 
 CUERPO = " ".join(["palabra"] * 260)
@@ -88,7 +88,9 @@ def test_build_site_publishes_news_by_date(settings, tmp_path):
     minidom.parseString(sitemap)
     productos = load_productos(productos_dir(settings))
     paginas = load_paginas(paginas_dir(settings))
-    assert sitemap.count("<url>") == len(hoy_pub) + 2 + len(productos) + len(paginas)
+    herramientas = load_paginas(herramientas_dir(settings))
+    assert herramientas
+    assert sitemap.count("<url>") == len(hoy_pub) + 2 + len(productos) + len(paginas) + len(herramientas)
     assert all(a.slug not in sitemap for a in futuros)
     minidom.parse(str(out / "noticias" / "feed.xml"))
     assert "Sitemap: https://media.example.org/sitemap.xml" in (out / "robots.txt").read_text()

@@ -61,7 +61,7 @@
   }
 
   function mensaje(d) {
-    var lineas = ["Hola, quiero precio de un seguro de " + (NOMBRES[d.producto] || d.producto) + "."];
+    var lineas = [d.asunto || ("Hola, quiero precio de un seguro de " + (NOMBRES[d.producto] || d.producto) + ".")];
     lineas.push("Nombre: " + d.nombre, "Teléfono: " + d.telefono);
     if (d.email) lineas.push("Email: " + d.email);
     if (d.edad) lineas.push("Edad: " + d.edad);

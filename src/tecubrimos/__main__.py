@@ -52,17 +52,19 @@ def cmd_check(args) -> int:
     from .build import articles_dir
 
     from .articles import today_madrid
-    from .build import form_settings, paginas_dir, productos_dir
-    from .productos import load_paginas, load_productos, validate_paginas, validate_productos
+    from .build import form_settings, herramientas_dir, otras_paginas, paginas_dir, productos_dir
+    from .productos import PAGINAS_FIJAS, load_paginas, load_productos, validate_paginas, validate_productos
 
     articulos = load_articles(articles_dir(s))
     errors += [f"[noticias] {e}" for e in validate_articles(articulos)]
     productos = load_productos(productos_dir(s))
     paginas = load_paginas(paginas_dir(s))
+    herramientas = load_paginas(herramientas_dir(s))
     errors += [f"[productos] {e}" for e in validate_productos(productos, articulos, today_madrid(),
-                                                              otras_paginas={pg.slug for pg in paginas})]
-    validos = {pr.slug for pr in productos} | {pg.slug for pg in paginas} | {"noticias", "presupuesto"}
+                                                              otras_paginas=otras_paginas(s))]
+    validos = {pr.slug for pr in productos} | {pg.slug for pg in paginas + herramientas} | PAGINAS_FIJAS
     errors += [f"[páginas] {e}" for e in validate_paginas(paginas, validos)]
+    errors += [f"[herramientas] {e}" for e in validate_paginas(herramientas, validos)]
     try:
         form = form_settings(s.brand)
     except ValueError as exc:

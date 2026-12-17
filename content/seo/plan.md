@@ -13,6 +13,7 @@ Cada búsqueda importante tiene **una sola página** que la trabaja. Un artícul
 | seguro de salud empresa, seguro médico para empleados | /seguro-de-salud-empresas/ |
 | seguro de vida, seguro de vida precio, capital seguro de vida | /seguro-de-vida/ |
 | seguro de vida hipoteca, cambiar seguro de vida del banco | /seguro-de-vida-hipoteca/ |
+| calculadora bonificación hipoteca, compensa seguro del banco hipoteca | /calculadora-bonificacion-hipoteca/ (calculadora; los artículos sobre bonificaciones, seguros de la hipoteca o cancelar el seguro del banco enlazan aquí) |
 | seguro de decesos, seguro de decesos precio | /seguro-de-decesos/ |
 | correduría de seguros Mallorca, seguros Inca | /correduria-de-seguros-mallorca/ |
 

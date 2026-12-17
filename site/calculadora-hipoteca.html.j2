@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ pg.titulo }} | Te Cubrimos</title>
+<meta name="description" content="{{ pg.descripcion }}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="{{ url }}">
+<meta name="theme-color" content="#1C2431">
+<meta property="og:title" content="{{ pg.titulo }}">
+<meta property="og:description" content="{{ pg.descripcion }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ url }}">
+<meta property="og:image" content="{{ base_url }}/assets/og.jpg">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="{{ root }}assets/symbol.svg" type="image/svg+xml">
+{% include "_precarga.j2" %}
+<style>
+{% include "_estilos.j2" %}
+{% include "_estilos_calculadora.j2" %}
+</style>
+<script type="application/ld+json">{{ schema|tojson }}</script>
+</head>
+<body>
+{% include "_cabecera.j2" %}
+
+<main>
+  <section class="p-hero calc-hero">
+    <div class="wrap p-intro">
+      <p class="crumbs"><a href="{{ root }}">Inicio</a> › {% if padre %}<a href="{{ root }}{{ padre.slug }}/">{{ padre.nombre }}</a> › {% endif %}Calculadora</p>
+      <span class="kicker"><span class="dot"></span>Calculadora · Hipoteca</span>
+      <h1>{{ h1_html|safe }}</h1>
+      <p class="lead">{{ pg.entradilla }}</p>
+      <div class="trust">
+        <span><span class="dot"></span>Gratis y sin registrarte</span>
+        <span><span class="dot"></span>La cuenta se hace en tu móvil: no guardamos nada</span>
+        <span><span class="dot"></span>Correduría desde {{ brand.empresa.desde }}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="calc" aria-label="Calculadora">
+    <div class="wrap calc-grid">
+      <form class="calc-form" id="calculadora" novalidate autocomplete="off" data-whatsapp="{{ form.whatsapp }}">
+        <fieldset>
+          <legend><span class="calc-n">1</span> Tu hipoteca</legend>
+          <div class="calc-field">
+            <label for="c-capital">Capital pendiente</label>
+            <p class="calc-hint" id="h-capital">Lo que te queda por pagar. Lo ves en el recibo o en la app del banco.</p>
+            <div class="calc-input"><input id="c-capital" name="capital" inputmode="decimal" placeholder="150.000" maxlength="14" aria-describedby="h-capital" data-clase="dinero"><span>€</span></div>
+            <p class="err" data-err="capital"></p>
+          </div>
+          <div class="calc-field" data-modo="meses">
+            <label for="c-meses">Mensualidades que te quedan</label>
+            <p class="calc-hint" id="h-meses">Las cuotas que te faltan por pagar: 20 años son 240.</p>
+            <div class="calc-input"><input id="c-meses" name="meses" inputmode="numeric" placeholder="240" maxlength="4" aria-describedby="h-meses" data-clase="entero"><span data-salida="plazo">meses</span></div>
+            <p class="err" data-err="meses"></p>
+            <button type="button" class="calc-link" data-cambiar-modo="cuota">¿No lo sabes? Pon lo que pagas al mes</button>
+          </div>
+          <div class="calc-field" data-modo="cuota" hidden>
+            <label for="c-cuota">Lo que pagas al mes</label>
+            <p class="calc-hint" id="h-cuota">Tu cuota de ahora, con la bonificación. Con ella calculamos las mensualidades que te quedan.</p>
+            <div class="calc-input"><input id="c-cuota" name="cuota" inputmode="decimal" placeholder="700" maxlength="10" aria-describedby="h-cuota" data-clase="dinero"><span>€/mes</span></div>
+            <p class="err" data-err="cuota"></p>
+            <p class="calc-dato" data-salida="meses-cuota" hidden></p>
+            <button type="button" class="calc-link" data-cambiar-modo="meses">Prefiero poner las mensualidades</button>
+          </div>
+          <div class="calc-row2">
+            <div class="calc-field">
+              <label for="c-tipo-con">Tipo con bonificación</label>
+              <p class="calc-hint" id="h-tipo-con">El que pagas ahora.</p>
+              <div class="calc-input"><input id="c-tipo-con" name="tipo_con" inputmode="decimal" placeholder="2,50" maxlength="6" aria-describedby="h-tipo-con" data-clase="porcentaje"><span>%</span></div>
+              <p class="err" data-err="tipoCon"></p>
+            </div>
+            <div class="calc-field">
+              <label for="c-tipo-sin">Tipo sin bonificación</label>
+              <p class="calc-hint" id="h-tipo-sin">Sin los seguros del banco.</p>
+              <div class="calc-input"><input id="c-tipo-sin" name="tipo_sin" inputmode="decimal" placeholder="3,00" maxlength="6" aria-describedby="h-tipo-sin" data-clase="porcentaje"><span>%</span></div>
+              <p class="err" data-err="tipoSin"></p>
+            </div>
+          </div>
+          <p class="calc-aviso" data-salida="aviso-tipos" hidden>Ojo: el tipo sin bonificación suele ser más alto que el bonificado. Revisa los dos.</p>
+          <p class="calc-nota">Los dos tipos están en tu escritura o en la oferta del banco. Si tu hipoteca es variable, pon el Euríbor de tu última revisión más tu diferencial.</p>
+          <p class="calc-dato" data-salida="cuotas" hidden></p>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="calc-n">2</span> Tus seguros y nuestro precio</legend>
+          <p class="calc-hint">Pon cada seguro que tienes con el banco por la hipoteca, lo que te cuesta y el precio que te damos nosotros por uno equivalente.</p>
+          <div class="calc-periodo">
+            <span id="t-periodo">Los precios son</span>
+            <span role="radiogroup" aria-labelledby="t-periodo">
+              <label><input type="radio" name="periodo" value="ano" checked> al año</label>
+              <label><input type="radio" name="periodo" value="mes"> al mes</label>
+            </span>
+          </div>
+          <div class="calc-productos" id="c-productos"></div>
+          <button type="button" class="calc-anadir" id="c-anadir">+ Añadir otro seguro</button>
+          <p class="calc-aviso" data-salida="aviso-seguros" hidden></p>
+          <p class="calc-hint calc-pide">¿Aún no tienes nuestro precio? <a href="#precio">Pídenoslo</a> y te lo damos sin compromiso.</p>
+        </fieldset>
+        <template id="t-producto">
+          <div class="calc-producto">
+            <div class="calc-p-nombre" data-campo="nombre"><label>Seguro</label><input name="p_nombre" list="l-seguros" maxlength="40" autocomplete="off"></div>
+            <div class="calc-p-banco" data-campo="banco"><label>Con el banco</label><div class="calc-input"><input name="p_banco" inputmode="decimal" placeholder="0" maxlength="10" data-clase="dinero"><span data-unidad>€/año</span></div><p class="err"></p></div>
+            <div class="calc-p-nuestro" data-campo="nuestro"><label>Con Te Cubrimos</label><div class="calc-input"><input name="p_nuestro" inputmode="decimal" placeholder="0" maxlength="10" data-clase="dinero"><span data-unidad>€/año</span></div><p class="err"></p></div>
+            <button type="button" class="calc-quitar" aria-label="Quitar este seguro">&times;</button>
+          </div>
+        </template>
+        <datalist id="l-seguros">
+          <option value="Seguro de vida"></option><option value="Seguro de hogar"></option>
+          <option value="Protección de pagos"></option><option value="Seguro de salud"></option>
+          <option value="Seguro de decesos"></option><option value="Alarma"></option>
+        </datalist>
+      </form>
+
+      <aside class="calc-res" id="resultado" data-estado="vacio" aria-labelledby="t-resultado">
+        <span class="kicker"><span class="dot"></span>Resultado</span>
+        <p class="vh" role="status" data-salida="anuncio"></p>
+        <div>
+          <div data-bloque="vacio">
+            <h2 id="t-resultado" class="calc-res-t">Pon tus números y te lo decimos</h2>
+            <p>Con el capital, las mensualidades y los dos tipos de interés ya sabrás cuánto vale tu bonificación. Con los precios de los seguros, si te compensa cambiar.</p>
+            <noscript><p><b>Para usar la calculadora, activa JavaScript</b> o pídenos que hagamos la cuenta contigo.</p></noscript>
+          </div>
+          <div data-bloque="umbral" hidden>
+            <p class="calc-veredicto">Tu bonificación vale</p>
+            <p class="calc-cifra" data-salida="bonif-mes"></p>
+            <p class="calc-sub" data-salida="bonif-sub"></p>
+            <p class="calc-explica" data-salida="umbral-texto"></p>
+          </div>
+          <div data-bloque="resultado" hidden>
+            <p class="calc-veredicto" data-salida="titulo"></p>
+            <p class="calc-cifra" data-salida="cifra"></p>
+            <p class="calc-sub" data-salida="sub"></p>
+            <table class="calc-tabla">
+              <caption>Lo que pagarías cada mes</caption>
+              <thead><tr><th scope="col"><span class="vh">Concepto</span></th><th scope="col">Con el banco</th><th scope="col">Con Te Cubrimos</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Cuota de la hipoteca</th><td data-salida="cuota-con"></td><td data-salida="cuota-sin"></td></tr>
+                <tr><th scope="row">Seguros</th><td data-salida="seg-banco"></td><td data-salida="seg-nuestro"></td></tr>
+                <tr class="total"><th scope="row">Total al mes</th><td data-salida="total-banco"></td><td data-salida="total-nuestro"></td></tr>
+              </tbody>
+            </table>
+            <p class="calc-explica" data-salida="explica"></p>
+            <div class="calc-acciones">
+              {% if form.whatsapp %}<a class="btn btn-wa" data-accion="whatsapp" href="https://wa.me/{{ form.whatsapp }}" rel="noopener">Envíanoslo por WhatsApp</a>{% endif %}
+              <a class="btn btn-ghost" data-accion="llamar" href="#precio">Que me llaméis para revisarlo</a>
+              <button class="calc-link" type="button" data-accion="compartir">Compartir este cálculo</button>
+            </div>
+          </div>
+        </div>
+        <p class="calc-letra">Cálculo orientativo con cuota constante (sistema francés) y los precios de hoy. No es una oferta vinculante: lo que pierdes al cambiar depende de tu escritura.</p>
+      </aside>
+    </div>
+  </section>
+
+  <article class="article p-body">
+    <div class="wrap">
+      <div class="prose">
+        {{ pg.html|safe }}
+      </div>
+    </div>
+  </article>
+
+  <section class="calc-contacto" aria-labelledby="t-contacto">
+    <div class="wrap p-grid">
+      <div class="p-intro">
+        <span class="kicker"><span class="dot"></span>Te ayudamos</span>
+        <h2 class="sec-title" id="t-contacto">¿Hacemos la cuenta <em>contigo</em>?</h2>
+        <p class="lead">Te damos el precio de unos seguros equivalentes a los que pide tu banco, comparando varias aseguradoras, y revisamos tu escritura para saber qué bonificación pierdes de verdad.</p>
+        <ol class="p-pasos">
+          <li><span><b>Nos cuentas tu caso.</b> Capital, tipos y los seguros que tienes con el banco.</span></li>
+          <li><span><b>Comparamos varias aseguradoras.</b> Pólizas con las mismas coberturas que exige tu préstamo.</span></li>
+          <li><span><b>Te decimos si te compensa.</b> Y si es así, te ayudamos con el cambio sin quedarte sin cobertura.</span></li>
+        </ol>
+        <div class="actions p-actions">
+          <a class="btn btn-ghost" href="tel:{{ brand.empresa.telefono_e164 }}">Llamar {{ brand.empresa.telefono }}</a>
+        </div>
+      </div>
+      <div class="p-form">
+        {% include "_formulario.j2" %}
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="t-faq">
+    <div class="wrap">
+      <span class="kicker"><span class="dot"></span>Preguntas frecuentes</span>
+      <h2 class="sec-title" id="t-faq">Bonificación de la hipoteca: lo que más nos preguntáis</h2>
+      {% for q in pg.faq %}
+      <details>
+        <summary>{{ q.pregunta }}</summary>
+        <div class="answer">{{ q.respuesta }}</div>
+      </details>
+      {% endfor %}
+      <section class="sources" aria-labelledby="t-fuentes">
+        <h2 id="t-fuentes">Fuentes</h2>
+        <ul>
+          {% for f in pg.meta.fuentes or [] %}<li><a href="{{ f.url }}" rel="noopener" target="_blank">{{ f.nombre }}</a></li>
+          {% endfor %}
+        </ul>
+      </section>
+      <p class="note">Herramienta orientativa, revisada el {{ pg.actualizado.day }}/{{ pg.actualizado.month }}/{{ pg.actualizado.year }}. No sustituye a la lectura de tu escritura ni es asesoramiento financiero: antes de cancelar un seguro, confirma qué bonificación pierdes.</p>
+    </div>
+  </section>
+</main>
+
+{% include "_pie.j2" %}
+<script src="{{ root }}assets/formulario.js" defer></script>
+<script src="{{ root }}assets/calculadora-hipoteca.js" defer></script>
+</body>
+</html>
