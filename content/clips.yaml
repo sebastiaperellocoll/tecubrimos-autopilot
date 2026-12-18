@@ -376,7 +376,7 @@ clips:
     pagina: https://www.pexels.com/video/coworkers-discussing-about-work-7687773/
     archivo: https://videos.pexels.com/video-files/7687773/7687773-uhd_1440_2560_30fps.mp4
     inicio: 2
-    descripcion: Dos personas revisando documentos en una oficina luminosa.
+    descripcion: Dos personas se dan la mano en una oficina luminosa (parecen asesor y cliente; mejor no en piezas que hablan de nosotros).
     productos: [marca]
 
   explicando-contrato:
@@ -385,7 +385,7 @@ clips:
     pagina: https://www.pexels.com/video/woman-explaining-the-contract-7735909/
     archivo: https://videos.pexels.com/video-files/7735909/7735909-hd_1080_1920_25fps.mp4
     inicio: 2
-    descripcion: Alguien explica un contrato sobre la mesa.
+    descripcion: Una mujer con americana explica un contrato sobre la mesa (parece una asesora; mejor no en piezas que hablan de nosotros).
     productos: [marca, vida]
 
   revisando-poliza:
@@ -416,3 +416,22 @@ clips:
     encuadre: 0.5
     descripcion: Monedas de euro cayendo en un bote, ahorro (horizontal).
     productos: [decesos, vida, marca]
+
+  # ── Añadidos en la revisión de enero de 2027: manos y papeles, sin caras ──
+  lupa-graficos:
+    pexels: 6120119
+    autor: Nataliya Vaitkevich
+    pagina: https://www.pexels.com/video/a-hand-with-a-magnifying-glass-6120119/
+    archivo: https://videos.pexels.com/video-files/6120119/6120119-hd_1080_1920_30fps.mp4
+    inicio: 1
+    descripcion: Mano con una lupa repasando gráficos y papeles junto a un portátil (sin caras).
+    productos: [marca, vida, salud]
+
+  boli-papeles:
+    pexels: 5971266
+    autor: cottonbro studio
+    pagina: https://www.pexels.com/video/a-person-holding-a-pen-while-scanning-through-pieces-of-paper-5971266/
+    archivo: https://videos.pexels.com/video-files/5971266/5971266-uhd_1440_2732_25fps.mp4
+    inicio: 1
+    descripcion: Mano con bolígrafo repasando unos papeles sobre la mesa (sin caras).
+    productos: [marca, vida, salud, decesos]
