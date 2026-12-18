@@ -49,9 +49,28 @@
         <span><span class="dot"></span>{{ brand.empresa.oficinas|length }} oficinas en Mallorca</span>
         <span><span class="dot"></span>Varias aseguradoras, una sola persona que te atiende</span>
       </div>
-      {% for h in herramientas or [] %}{% if h.meta.portada and h.meta.portada.cabecera %}<a class="hero-calc" href="{{ h.url_path }}">{{ h.meta.portada.cabecera }} <span class="arr">&rarr;</span></a>{% endif %}{% endfor %}
     </div>
   </section>
+
+  {% if ofertas %}
+  <section class="ofertas" aria-labelledby="t-ofertas">
+    <div class="wrap">
+      <h2 class="vh-ofertas" id="t-ofertas">Ahora en Te Cubrimos</h2>
+      <div class="ofertas-fila">
+        {% for o in ofertas %}
+        <a class="oferta" href="{{ o.enlace }}" data-oferta="{{ o.id }}"{% if o.hasta %} data-hasta="{{ o.hasta }}"{% endif %}>
+          {% if o.etiqueta %}<span class="oferta-et">{{ o.etiqueta }}</span>{% endif %}
+          <b>{{ o.titulo }}</b>
+          <span class="oferta-txt">{{ o.texto }}</span>
+          <span class="oferta-btn">{{ o.boton }} <span class="arr">&rarr;</span></span>
+          {% if o.nota %}<small>{{ o.nota }}</small>{% endif %}
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  <script>document.querySelectorAll('.oferta[data-hasta]').forEach(function(e){if(Date.now()>Date.parse(e.dataset.hasta))e.remove();});</script>
+  {% endif %}
 
   <section id="seguros" aria-labelledby="t-seguros">
     <div class="wrap">

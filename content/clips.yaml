@@ -436,3 +436,31 @@ clips:
     inicio: 1
     descripcion: Mano subrayando un documento con un rotulador fluorescente junto a un portátil (sin caras).
     productos: [marca, vida, salud, decesos]
+
+  # ── Añadidos para los reels virales de diciembre de 2026 ──
+  navidad-familia-mesa:
+    pexels: 3198251
+    autor: cottonbro studio
+    pagina: https://www.pexels.com/video/a-family-gathering-for-a-celebration-3198251/
+    archivo: https://videos.pexels.com/video-files/3198251/3198251-hd_1080_1920_25fps.mp4
+    inicio: 0
+    descripcion: Familia de varias generaciones alrededor de la mesa en una cena de Navidad (vertical, 7 s).
+    productos: [decesos, vida, salud, marca]
+
+  navidad-familia-salon:
+    pexels: 6518114
+    autor: RDNE Stock project
+    pagina: https://www.pexels.com/video/a-family-at-a-christmas-party-6518114/
+    archivo: https://videos.pexels.com/video-files/6518114/6518114-uhd_1440_2560_24fps.mp4
+    inicio: 0.5
+    descripcion: Familia celebrando la Navidad en un comedor decorado (vertical).
+    productos: [decesos, vida, salud, marca]
+
+  regalo-caja:
+    pexels: 5900273
+    autor: Monstera Production
+    pagina: https://www.pexels.com/video/a-person-opening-a-box-5900273/
+    archivo: https://videos.pexels.com/video-files/5900273/5900273-uhd_1440_2732_30fps.mp4
+    inicio: 1
+    descripcion: Manos abriendo una caja de regalo con una tarjeta dentro (vertical; sin caras; revisar que no se lea texto en la tarjeta).
+    productos: [salud, marca]

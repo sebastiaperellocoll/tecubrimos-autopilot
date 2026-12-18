@@ -10,6 +10,86 @@ publicaciones:
 
 # ═══════════════════════ TEMPORADA (esperan a su ventana) ═══════════════════════
 
+- id: viral-padres-fiestas
+  titulo: "Reel: 3 preguntas para tus padres estas fiestas"
+  producto: decesos
+  formato: reel
+  hashtags: decesos
+  desde: "2026-12-19"
+  hasta: "2027-01-06"
+  compartir: "Envíaselo a tus hermanos antes de la cena."
+  cta: "Os revisamos su póliza gratis"
+  diapositivas:
+    - plantilla: portada
+      clip: navidad-familia-mesa
+      etiqueta: "Estas fiestas"
+      titulo: "3 preguntas para tus padres *esta Navidad*."
+    - plantilla: texto
+      clip: navidad-familia-salon
+      titulo: "1. ¿Tenéis seguro de decesos?"
+      cuerpo: "Si la respuesta es «creo que sí», ya sabéis qué mirar."
+    - plantilla: texto
+      clip: caja-recuerdos
+      titulo: "2. ¿Dónde están los papeles?"
+      cuerpo: "Compañía, número de póliza y teléfono. Que nadie tenga que buscarlos el peor día."
+    - plantilla: texto
+      clip: manos-mayores
+      titulo: "3. ¿Desde cuándo lo pagáis?"
+      cuerpo: "Muchas pólizas antiguas suben cada año con la edad. A veces se pueden mejorar."
+    - plantilla: cta
+      titulo: "Os revisamos la póliza *gratis*."
+      texto: "Mandádnosla y os decimos si cubre lo que debe y si se puede mejorar."
+      boton: "Escríbenos: enlace en la bio"
+  texto:
+    gancho: "3 preguntas que hacerles a tus padres esta Navidad (y que casi nadie hace) 🎄"
+    cuerpo: |
+      No es la conversación más alegre de la cena, pero sí de las más útiles:
+
+      1️⃣ ¿Tenéis seguro de decesos?
+      2️⃣ ¿Dónde están los papeles (compañía, póliza y teléfono)?
+      3️⃣ ¿Desde cuándo lo pagáis?
+
+      Si tenéis la póliza a mano, mandádnosla y os la revisamos gratis: si cubre lo que debe, si el capital está al día y si se puede mejorar.
+
+- id: viral-promos-salud
+  titulo: "Reel: hasta 3 meses gratis en salud"
+  producto: salud
+  formato: reel
+  hashtags: salud
+  desde: "2026-12-19"
+  hasta: "2026-12-31"
+  compartir: "Envíaselo a quien esté pensando en hacerse un seguro de salud."
+  cta: "Pide tu precio antes de que acaben"
+  fuentes:
+    - "Bases de las promociones de fin de año 2026 de las aseguradoras de salud"
+  diapositivas:
+    - plantilla: portada
+      clip: regalo-caja
+      etiqueta: "Promociones de fin de año"
+      titulo: "Hasta *3 meses gratis* en tu seguro de salud."
+    - plantilla: texto
+      clip: familia-cocina
+      titulo: "Varias aseguradoras tienen ahora meses gratis o descuentos."
+      cuerpo: "Cada una con sus condiciones: modalidad, número de asegurados, permanencia…"
+    - plantilla: texto
+      clip: explicando-contrato
+      titulo: "No todas te convienen."
+      cuerpo: "Las comparamos por ti y te decimos cuál te sale mejor."
+    - plantilla: cta
+      titulo: "Pide tu precio *antes de que acaben*."
+      texto: "Gratis y sin compromiso. Según las bases de cada aseguradora."
+      boton: "Pide tu precio en tecubrimos.com"
+  texto:
+    gancho: "Hasta 3 meses gratis en tu seguro de salud 🎁 Las promociones de fin de año ya están aquí."
+    cuerpo: |
+      Varias aseguradoras de salud tienen ahora promociones de fin de año: meses gratis o descuentos el primer año.
+
+      Cada una tiene sus condiciones (modalidad, número de asegurados, permanencia mínima), así que no todas te convienen igual.
+
+      Pídenos precio y te decimos cuál te sale mejor a ti y si te la pueden aplicar. Gratis y sin compromiso.
+
+      Promociones sujetas a las bases y a la vigencia de cada aseguradora.
+
 - id: navidad-tranquilidad
   titulo: "Navidad: el mejor regalo"
   producto: marca
@@ -103,6 +183,73 @@ publicaciones:
       Coberturas duplicadas, capitales que ya no tienen sentido, primas que han subido sin explicación o pólizas del banco que podrías mover.
 
       Tráenos tus recibos y lo revisamos contigo, sin compromiso.
+
+- id: viral-subida-salud
+  titulo: "Reel: ¿te han subido el seguro de salud?"
+  producto: salud
+  formato: reel
+  hashtags: salud
+  desde: "2027-01-02"
+  hasta: "2027-02-28"
+  compartir: "Envíaselo a quien se haya quejado de la subida."
+  cta: "Te lo comparamos gratis"
+  fuentes:
+    - "INE, IPC: subclase «Seguro relacionado con la salud» (tasa anual hasta agosto de 2026)"
+    - "Ley 50/1980 de Contrato de Seguro, artículo 22"
+  diapositivas:
+    - plantilla: portada
+      clip: revisando-poliza
+      etiqueta: "Seguro de salud"
+      titulo: "¿Te lo han *subido* otra vez?"
+    - plantilla: dato
+      cifra: "8,9"
+      unidad: "%"
+      texto: "Lo que subió el precio de los seguros de salud en un año."
+      fuente: "INE, IPC hasta agosto de 2026"
+    - plantilla: texto
+      clip: subrayando-papeles
+      titulo: "No estás atado."
+      cuerpo: "Puedes no renovar al vencimiento si avisas por escrito con un mes de antelación."
+      fuente: "Ley de Contrato de Seguro, art. 22"
+    - plantilla: texto
+      clip: explicando-contrato
+      titulo: "Antes, mira las carencias."
+      cuerpo: "Y las enfermedades previas. Te lo revisamos antes de que firmes nada."
+    - plantilla: cta
+      titulo: "Te lo comparamos *gratis*."
+      texto: "Mismas coberturas, mejor precio… o te decimos que te quedes."
+      boton: "Pide tu precio en tecubrimos.com"
+  texto:
+    gancho: "¿Te ha llegado la subida del seguro de salud? 📈 Antes de pagarla, mira esto."
+    cuerpo: |
+      El precio de los seguros de salud subió un 8,9 % en los doce meses hasta agosto de 2026, según el IPC del INE. Y en enero muchas pólizas se actualizan.
+
+      No estás atado: puedes no renovar al vencimiento si lo comunicas por escrito con al menos un mes de antelación (artículo 22 de la Ley de Contrato de Seguro). Eso sí, antes de cambiar revisa carencias y enfermedades previas.
+
+      Mándanos tu póliza y te la comparamos gratis con varias aseguradoras. Si no mejoramos lo que tienes, te lo decimos.
+
+- id: san-valentin-vida
+  titulo: "San Valentín: un te quiero que dura"
+  producto: vida
+  formato: reel
+  desde: "02-12"
+  hasta: "02-14"
+  diapositivas:
+    - plantilla: portada
+      clip: pareja-abrazo
+      fondo: suave
+      etiqueta: "San Valentín"
+      titulo: "Un «te quiero» que *dura toda la vida*."
+      subtitulo: "Proteger a tu pareja también es una forma de decirlo."
+    - plantilla: cta
+      titulo: "Díselo *con hechos*."
+      boton: "Calcula tu seguro de vida"
+  texto:
+    gancho: "Este San Valentín, un «te quiero» diferente 💌"
+    cuerpo: |
+      Flores, cena… ¿y si este año también te aseguras de que tu pareja estará protegida pase lo que pase?
+
+      Un seguro de vida es un plan para los dos.
 
 - id: reel-3-errores-vida
   titulo: "Reel: 3 errores al contratar vida"
@@ -329,6 +476,167 @@ publicaciones:
       Es el dato oficial del Ministerio de Sanidad a junio de 2026. Con un seguro de salud accedes a especialistas y pruebas por la vía privada, y sigues teniendo la pública.
 
 # ═══════════════════════ SEMANA 2 ═══════════════════════
+
+- id: viral-hipoteca-para
+  titulo: "Reel: si tienes hipoteca, para"
+  producto: vida
+  formato: reel
+  hashtags: hipoteca
+  compartir: "Envíaselo a tu pareja si tenéis hipoteca."
+  cta: "Haz la cuenta gratis con nuestra calculadora"
+  fuentes:
+    - "OCU: «Hipotecas y seguros»"
+    - "Cálculo con cuota constante (sistema francés) de la calculadora de tecubrimos.com"
+  diapositivas:
+    - plantilla: portada
+      clip: llaves-casa
+      etiqueta: "Si tienes hipoteca, para"
+      titulo: "Tu banco podría estar cobrándote *de más*."
+    - plantilla: texto
+      clip: firma-casa
+      titulo: "Te rebaja el tipo si le contratas sus seguros…"
+      cuerpo: "…pero con el banco suelen salir más caros."
+      fuente: "OCU"
+    - plantilla: dato
+      clip: calculadora-portatil
+      cifra: "185"
+      unidad: "€ al año"
+      texto: "Vale una bonificación del 0,20 % en 150.000 € a 25 años al 2,75 %."
+      fuente: "Ejemplo"
+    - plantilla: texto
+      clip: pareja-planos
+      titulo: "Si fuera ahorras más que eso…"
+      cuerpo: "…te compensa cambiar, aunque pierdas la rebaja."
+    - plantilla: cta
+      titulo: "Haz la cuenta *gratis* en un minuto."
+      texto: "Te decimos qué seguros te compensa cambiar."
+      boton: "Calculadora en tecubrimos.com"
+  texto:
+    gancho: "Si tienes hipoteca, para un segundo ✋ Tu banco podría estar cobrándote de más por los seguros."
+    cuerpo: |
+      El banco te rebaja el tipo de interés si le contratas sus seguros. Pero, como advierte la OCU, contratarlos con el banco suele salir más caro.
+
+      La cuenta es sencilla: si fuera te ahorras más de lo que vale la bonificación, te compensa cambiar. Por ejemplo, en una hipoteca de 150.000 € a 25 años al 2,75 %, una bonificación del 0,20 % vale unos 185 € al año.
+
+      Hazla con tus números en nuestra calculadora gratis o escríbenos y la hacemos contigo.
+
+- id: viral-hipoteca-herencia
+  titulo: "Reel: si faltas, la hipoteca no desaparece"
+  producto: vida
+  formato: reel
+  hashtags: hipoteca
+  compartir: "Envíaselo a tu pareja."
+  cta: "Pide tu precio de seguro de vida"
+  fuentes:
+    - "Código Civil, artículos 659 y 1003"
+  diapositivas:
+    - plantilla: portada
+      clip: padre-hombros-casa
+      etiqueta: "Lo que nadie te cuenta"
+      titulo: "Si faltas, tu hipoteca *no desaparece*."
+    - plantilla: texto
+      clip: familia-casa-nueva
+      titulo: "Pasa a tus herederos…"
+      cuerpo: "…junto con la casa. Y la cuota sigue llegando cada mes."
+      fuente: "Código Civil, arts. 659 y 1003"
+    - plantilla: texto
+      clip: madre-hija-abrazo
+      titulo: "Un seguro de vida la paga."
+      cuerpo: "Con un capital como lo que te queda por pagar, tu familia se queda la casa sin deuda."
+    - plantilla: cta
+      titulo: "¿Cuánto costaría *el tuyo*?"
+      texto: "Te lo calculamos gratis comparando varias aseguradoras."
+      boton: "Pide tu precio en tecubrimos.com"
+  texto:
+    gancho: "Si faltas, tu hipoteca no desaparece. Y mucha gente no lo sabe 👇"
+    cuerpo: |
+      La deuda forma parte de la herencia: si tus herederos la aceptan, se quedan la casa… y la hipoteca, con su cuota de cada mes.
+
+      Un seguro de vida con un capital como lo que te queda por pagar permite cancelarla, y tu familia se queda la casa sin deuda.
+
+      Te calculamos el precio gratis comparando varias aseguradoras. Y si ya pagas el del banco, mira con nuestra calculadora si te compensa cambiarlo.
+
+- id: viral-tipos-subida
+  titulo: "Reel: 3 tipos de personas cuando les sube el seguro"
+  producto: marca
+  formato: reel
+  hashtags: finanzas
+  compartir: "Envíaselo a alguien que sea del tipo 1 😅"
+  cta: "Pásate al tipo 3: pide tu precio"
+  diapositivas:
+    - plantilla: portada
+      clip: subrayando-papeles
+      etiqueta: "Cuando te sube el seguro"
+      titulo: "Hay *3 tipos* de personas."
+    - plantilla: texto
+      clip: monedas-euro
+      titulo: "Tipo 1: lo paga sin mirar."
+      cuerpo: "«Total, siempre sube.»"
+    - plantilla: texto
+      clip: calculadora-billetes
+      titulo: "Tipo 2: se queja… y lo paga."
+      cuerpo: "«El año que viene cambio.» (No cambia.)"
+    - plantilla: texto
+      clip: reunion-documentos
+      titulo: "Tipo 3: compara."
+      cuerpo: "Y paga lo justo por lo mismo. O se queda, pero sabiendo por qué."
+    - plantilla: cta
+      titulo: "Sé del *tipo 3*."
+      texto: "Te comparamos tus seguros gratis."
+      boton: "Pide tu precio en tecubrimos.com"
+  texto:
+    gancho: "Cuando te sube el seguro, hay 3 tipos de personas. ¿Cuál eres tú? 👀"
+    cuerpo: |
+      Tipo 1: lo paga sin mirar.
+      Tipo 2: se queja… y lo paga igual.
+      Tipo 3: compara, y paga lo justo por lo mismo (o se queda, pero sabiendo por qué).
+
+      Cuéntanos en comentarios cuál eres 😅 Y si quieres pasarte al tipo 3, te comparamos tus seguros gratis.
+
+- id: viral-cambiar-seguro-banco
+  titulo: "Reel: cambiar el seguro del banco en 4 pasos"
+  producto: vida
+  formato: reel
+  hashtags: hipoteca
+  compartir: "Guárdatelo para cuando te toque renovar."
+  cta: "Te ayudamos con los 4 pasos"
+  fuentes:
+    - "Ley 5/2019, reguladora de los contratos de crédito inmobiliario, artículo 17"
+  diapositivas:
+    - plantilla: portada
+      clip: firma-contrato
+      etiqueta: "Seguro de vida del banco"
+      titulo: "Cómo cambiarlo *sin quedarte sin cobertura*."
+    - plantilla: texto
+      clip: calculadora-portatil
+      titulo: "1. Haz la cuenta."
+      cuerpo: "Lo que ahorras fuera frente a lo que vale tu bonificación."
+    - plantilla: texto
+      clip: formulario-carpeta
+      titulo: "2. Contrata el nuevo primero."
+      cuerpo: "Con las coberturas y el capital que pide tu hipoteca."
+    - plantilla: texto
+      clip: reunion-documentos
+      titulo: "3. Si tu hipoteca lo exige, llévaselo al banco."
+      cuerpo: "Debe aceptarlo si es equivalente, sin cobrarte por estudiarlo."
+      fuente: "Ley 5/2019"
+    - plantilla: texto
+      clip: firma-casa
+      titulo: "4. Cancela el antiguo."
+      cuerpo: "Solo cuando el nuevo esté en vigor. Nunca antes."
+    - plantilla: cta
+      titulo: "Te ayudamos con *los 4 pasos*."
+      texto: "Gratis, de la cuenta al cambio."
+      boton: "Calculadora en tecubrimos.com"
+  texto:
+    gancho: "Cómo cambiar el seguro de vida del banco sin quedarte ni un día sin cobertura (guárdalo) 📌"
+    cuerpo: |
+      1️⃣ Haz la cuenta: lo que ahorras fuera frente a lo que vale tu bonificación (tienes la calculadora en la web).
+      2️⃣ Contrata el nuevo seguro primero, con las coberturas y el capital que pide tu hipoteca.
+      3️⃣ Si tu hipoteca exige el seguro, preséntaselo al banco: si es equivalente, debe aceptarlo y no puede cobrarte por estudiarlo (Ley 5/2019).
+      4️⃣ Cancela el antiguo solo cuando el nuevo esté en vigor.
+
+      Te ayudamos con todo el proceso, gratis.
 
 - id: reel-decesos-abuelos
   titulo: "Reel: lo que nuestros abuelos tenían claro"
@@ -1482,29 +1790,6 @@ publicaciones:
       4. Contratas cuando lo tengas claro
 
       Y después, seguimos a tu lado.
-
-- id: san-valentin-vida
-  titulo: "San Valentín: un te quiero que dura"
-  producto: vida
-  formato: reel
-  desde: "02-12"
-  hasta: "02-14"
-  diapositivas:
-    - plantilla: portada
-      clip: pareja-abrazo
-      fondo: suave
-      etiqueta: "San Valentín"
-      titulo: "Un «te quiero» que *dura toda la vida*."
-      subtitulo: "Proteger a tu pareja también es una forma de decirlo."
-    - plantilla: cta
-      titulo: "Díselo *con hechos*."
-      boton: "Calcula tu seguro de vida"
-  texto:
-    gancho: "Este San Valentín, un «te quiero» diferente 💌"
-    cuerpo: |
-      Flores, cena… ¿y si este año también te aseguras de que tu pareja estará protegida pase lo que pase?
-
-      Un seguro de vida es un plan para los dos.
 
 # ═══════════════════════ SEMANA 8 ═══════════════════════
 

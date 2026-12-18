@@ -11,7 +11,6 @@ portada:
   titulo: "¿Tienes los seguros de la hipoteca con el banco?"
   texto: "Calcula en un minuto si te compensa la bonificación o te sale mejor contratarlos con nosotros."
   boton: "Haz la cuenta"
-  cabecera: "¿Tienes hipoteca? Calcula si te compensa la bonificación del banco"
 padre:
   nombre: "Seguro de vida para tu hipoteca"
   slug: seguro-de-vida-hipoteca

@@ -86,6 +86,9 @@
   }
 
   document.querySelectorAll("form.lead-form").forEach(function (form) {
+    var comentarioUrl = (params.get("comentario") || "").slice(0, 300);
+    var campoComentario = form.querySelector('[name="comentario"]');
+    if (comentarioUrl && campoComentario && !campoComentario.value) campoComentario.value = comentarioUrl;
     var pedido = params.get("producto");
     if (pedido) {
       var radio = form.querySelector('input[name="producto"][value="' + pedido.replace(/[^a-z]/g, "") + '"]');

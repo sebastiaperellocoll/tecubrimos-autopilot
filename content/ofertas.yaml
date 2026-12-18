@@ -1,0 +1,32 @@
+# ─────────────────────────────────────────────────────────────
+# Ofertas que se ven en la portada, justo debajo de la cabecera (adonde llega la gente
+# desde el enlace de la bio de Instagram). Son las mismas que anuncian los reels.
+# ─────────────────────────────────────────────────────────────
+# Solo ofertas reales: si es de una aseguradora, con sus bases a mano y su fecha de fin;
+# si es nuestra, que la podamos cumplir siempre.
+# «desde» y «hasta» (AAAA-MM-DD, opcionales): la web se reconstruye cada día y, además,
+# la oferta se oculta sola en el navegador al acabar el día «hasta».
+# «enlace»: ruta de la web sin la barra inicial (presupuesto/…, calculadora-…/).
+ofertas:
+  - id: promos-salud-fin-de-ano
+    etiqueta: "Salud · promociones de fin de año"
+    titulo: "Hasta 3 meses gratis en tu seguro de salud"
+    texto: "Varias aseguradoras tienen meses gratis o descuentos. Te decimos cuál te conviene y si te la pueden aplicar."
+    boton: "Pide tu precio"
+    enlace: "presupuesto/?producto=salud&desde=promo-salud-fin-de-ano#precio"
+    nota: "Según las bases y la vigencia de cada aseguradora."
+    hasta: 2026-12-31
+
+  - id: revision-gratis
+    etiqueta: "Gratis y sin compromiso"
+    titulo: "Te revisamos tus seguros"
+    texto: "Mándanos tus pólizas: si hay algo mejor con las mismas coberturas, te lo decimos. Si no, también."
+    boton: "Quiero la revisión"
+    enlace: "presupuesto/?desde=revision-gratis&comentario=Quiero%20que%20me%20revis%C3%A9is%20mis%20seguros.#precio"
+
+  - id: calculadora-hipoteca
+    etiqueta: "Si tienes hipoteca"
+    titulo: "¿Te compensa el seguro del banco?"
+    texto: "Pon tu hipoteca y tus seguros: en un minuto sabes cuáles te compensa cambiar."
+    boton: "Hacer la cuenta"
+    enlace: "calculadora-bonificacion-hipoteca/"

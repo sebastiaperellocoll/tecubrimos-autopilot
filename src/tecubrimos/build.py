@@ -12,6 +12,7 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import quote_plus, urlparse
 
+import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from xml.sax.saxutils import escape as xml_escape
 
@@ -175,6 +176,41 @@ def avisos_portada(legales, posts: list[Post], today) -> list[dict]:
     return avisos
 
 
+def ofertas_portada(settings: Settings, today, paginas: set[str]) -> list[dict]:
+    """Ofertas de content/ofertas.yaml que están en fecha hoy (las mismas que anuncian los reels)."""
+    archivo = settings.root / "content" / "ofertas.yaml"
+    if not archivo.exists():
+        return []
+    datos = yaml.safe_load(archivo.read_text(encoding="utf-8")) or {}
+    errores, activas = [], []
+    for i, o in enumerate(datos.get("ofertas") or []):
+        nombre = f"ofertas.yaml, oferta {o.get('id') or i + 1}"
+        faltan = [k for k in ("id", "titulo", "texto", "boton", "enlace") if not str(o.get(k) or "").strip()]
+        if faltan:
+            errores.append(f"{nombre}: falta {', '.join(faltan)}")
+            continue
+        enlace = str(o["enlace"]).strip()
+        destino = enlace.split("?")[0].split("#")[0].strip("/").split("/")[0]
+        if enlace.startswith(("/", "http")) or destino not in paginas:
+            errores.append(f"{nombre}: «enlace» debe ser una ruta de la web sin barra inicial (presupuesto/…); "
+                           f"«{destino}» no es una página")
+            continue
+        desde, hasta = (o.get(k) for k in ("desde", "hasta"))
+        try:
+            desde = date.fromisoformat(_iso(desde)[:10]) if desde else None
+            hasta = date.fromisoformat(_iso(hasta)[:10]) if hasta else None
+        except ValueError:
+            errores.append(f"{nombre}: «desde» y «hasta» van como AAAA-MM-DD")
+            continue
+        if (desde and today < desde) or (hasta and today > hasta):
+            continue
+        activas.append({**{k: str(o.get(k) or "").strip() for k in ("id", "etiqueta", "titulo", "texto", "boton", "nota")},
+                        "enlace": enlace, "hasta": f"{hasta.isoformat()}T23:59:59+01:00" if hasta else ""})
+    if errores:
+        raise ValueError("Hay errores en content/ofertas.yaml:\n  - " + "\n  - ".join(errores))
+    return activas
+
+
 def build_site(settings: Settings, out: Path, today=None) -> Path:
     out.mkdir(parents=True, exist_ok=True)
     env = Environment(loader=FileSystemLoader(str(settings.site_dir)), autoescape=select_autoescape(["html", "j2"]))
@@ -195,8 +231,11 @@ def build_site(settings: Settings, out: Path, today=None) -> Path:
     legales = load_paginas(legal_dir(settings))
     avisos = avisos_portada(legales, load_posts(settings.content_file), today)
 
+    paginas_web = {pr.slug for pr in productos} | {h.slug for h in herramientas} | PAGINAS_FIJAS \
+        | {pg.slug for pg in load_paginas(paginas_dir(settings))}
+    ofertas = ofertas_portada(settings, today, paginas_web)
     html = env.get_template("index.html.j2").render(
-        **common, root="", seccion="inicio", ultimas=articulos[:3], avisos=avisos,
+        **common, root="", seccion="inicio", ultimas=articulos[:3], avisos=avisos, ofertas=ofertas,
         schema={"@context": "https://schema.org", "@graph": [org]})
     (out / "index.html").write_text(html, encoding="utf-8")
 
