@@ -747,7 +747,7 @@ publicaciones:
   formato: reel
   diapositivas:
     - plantilla: portada
-      clip: lupa-graficos
+      clip: manos-reunion-papeles
       titulo: "¿Por qué ir a una *correduría*?"
     - plantilla: texto
       titulo: "Comparamos por ti."
@@ -1070,7 +1070,7 @@ publicaciones:
   formato: reel
   diapositivas:
     - plantilla: portada
-      clip: boli-papeles
+      clip: manos-ordenando-papeles
       etiqueta: "Sin compromiso"
       titulo: "Tráenos tus pólizas. *Las revisamos* contigo."
       subtitulo: "Salud, vida y decesos: qué cubren, cuánto pagas y si hay algo que te encaje mejor."

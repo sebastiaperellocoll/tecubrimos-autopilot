@@ -418,20 +418,50 @@ clips:
     productos: [decesos, vida, marca]
 
   # ── Añadidos en la revisión de enero de 2027: manos y papeles, sin caras ──
-  lupa-graficos:
-    pexels: 6120119
-    autor: Nataliya Vaitkevich
-    pagina: https://www.pexels.com/video/a-hand-with-a-magnifying-glass-6120119/
-    archivo: https://videos.pexels.com/video-files/6120119/6120119-hd_1080_1920_30fps.mp4
+  manos-reunion-papeles:
+    pexels: 7687760
+    autor: Kindel Media
+    pagina: https://www.pexels.com/video/a-person-pointing-to-a-paperwork-7687760/
+    archivo: https://videos.pexels.com/video-files/7687760/7687760-uhd_2560_1440_30fps.mp4
     inicio: 1
-    descripcion: Mano con una lupa repasando gráficos y papeles junto a un portátil (sin caras).
+    encuadre: 0.5
+    descripcion: Manos señalando unos papeles sobre la mesa en una reunión (horizontal).
     productos: [marca, vida, salud]
 
-  boli-papeles:
-    pexels: 5971266
-    autor: cottonbro studio
-    pagina: https://www.pexels.com/video/a-person-holding-a-pen-while-scanning-through-pieces-of-paper-5971266/
-    archivo: https://videos.pexels.com/video-files/5971266/5971266-uhd_1440_2732_25fps.mp4
+  manos-ordenando-papeles:
+    pexels: 7710497
+    autor: kaboompics
+    pagina: https://www.pexels.com/video/people-organizing-paperwork-7710497/
+    archivo: https://videos.pexels.com/video-files/7710497/7710497-uhd_2732_1440_25fps.mp4
     inicio: 1
-    descripcion: Mano con bolígrafo repasando unos papeles sobre la mesa (sin caras).
+    encuadre: 0.5
+    descripcion: Manos ordenando papeles junto a un portátil (horizontal).
     productos: [marca, vida, salud, decesos]
+
+  documento-en-mano:
+    pexels: 7821618
+    autor: RDNE Stock project
+    pagina: https://www.pexels.com/video/person-at-office-holding-a-document-7821618/
+    archivo: https://videos.pexels.com/video-files/7821618/7821618-hd_1080_1920_30fps.mp4
+    inicio: 1
+    descripcion: Documento en la mano en una reunión de oficina.
+    productos: [marca, vida, salud]
+
+  ordenando-documentos:
+    pexels: 6177732
+    autor: Cup of Couple
+    pagina: https://www.pexels.com/video/person-arranging-documents-at-office-desk-6177732/
+    archivo: https://videos.pexels.com/video-files/6177732/6177732-hd_1080_1920_24fps.mp4
+    inicio: 1
+    descripcion: Alguien ordena carpetas y papeles en un escritorio de casa.
+    productos: [marca, vida, salud, decesos]
+
+  papeles-mesa-redonda:
+    pexels: 8731579
+    autor: Mikhail Nilov
+    pagina: https://www.pexels.com/video/video-of-a-documents-on-table-8731579/
+    archivo: https://videos.pexels.com/video-files/8731579/8731579-hd_1920_1080_25fps.mp4
+    inicio: 1
+    encuadre: 0.5
+    descripcion: Papeles y lápices sobre una mesa redonda de madera, vistos desde arriba (horizontal).
+    productos: [marca, vida, decesos]
