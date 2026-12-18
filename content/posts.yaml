@@ -72,7 +72,7 @@ publicaciones:
       titulo: "Varias aseguradoras tienen ahora meses gratis o descuentos."
       cuerpo: "Cada una con sus condiciones: modalidad, número de asegurados, permanencia…"
     - plantilla: texto
-      clip: explicando-contrato
+      clip: formulario-boli
       titulo: "No todas te convienen."
       cuerpo: "Las comparamos por ti y te decimos cuál te sale mejor."
     - plantilla: cta
@@ -212,7 +212,7 @@ publicaciones:
       cuerpo: "Puedes no renovar al vencimiento si avisas por escrito con un mes de antelación."
       fuente: "Ley de Contrato de Seguro, art. 22"
     - plantilla: texto
-      clip: explicando-contrato
+      clip: manos-reunion-papeles
       titulo: "Antes, mira las carencias."
       cuerpo: "Y las enfermedades previas. Te lo revisamos antes de que firmes nada."
     - plantilla: cta
