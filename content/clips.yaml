@@ -425,7 +425,7 @@ clips:
     archivo: https://videos.pexels.com/video-files/7687760/7687760-uhd_2560_1440_30fps.mp4
     inicio: 1
     encuadre: 0.5
-    descripcion: Manos señalando unos papeles sobre la mesa en una reunión (horizontal).
+    descripcion: Dos manos señalan una tabla de cifras impresa, con un lápiz (horizontal; sin caras; abajo a la izquierda asoman unas letras «UC» que tapa el texto).
     productos: [marca, vida, salud]
 
   subrayando-papeles:
@@ -434,15 +434,5 @@ clips:
     pagina: https://www.pexels.com/video/person-highlighting-text-on-paperwork-8257361/
     archivo: https://videos.pexels.com/video-files/8257361/8257361-uhd_1440_2732_24fps.mp4
     inicio: 1
-    descripcion: Manos subrayando unos papeles con un rotulador sobre la mesa.
-    productos: [marca, vida, salud, decesos]
-
-  papeles-gafas-mesa:
-    pexels: 7054942
-    autor: Kindel Media
-    pagina: https://www.pexels.com/video/stack-of-paperwork-on-the-desk-7054942/
-    archivo: https://videos.pexels.com/video-files/7054942/7054942-uhd_2560_1440_24fps.mp4
-    inicio: 1
-    encuadre: 0.5
-    descripcion: Papeles y unas gafas sobre un escritorio ordenado (horizontal).
+    descripcion: Mano subrayando un documento con un rotulador fluorescente junto a un portátil (sin caras).
     productos: [marca, vida, salud, decesos]
