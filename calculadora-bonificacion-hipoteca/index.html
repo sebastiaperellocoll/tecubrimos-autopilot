@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculadora: ¿te compensa la bonificación de tu hipoteca? | Te Cubrimos</title>
+<meta name="description" content="Calcula si te sale a cuenta tener los seguros de la hipoteca con el banco por la bonificación o contratarlos con nosotros. Gratis, con tus números.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://tecubrimos.com/calculadora-bonificacion-hipoteca/">
+<meta name="theme-color" content="#1C2431">
+<meta property="og:title" content="Calculadora: ¿te compensa la bonificación de tu hipoteca?">
+<meta property="og:description" content="Calcula si te sale a cuenta tener los seguros de la hipoteca con el banco por la bonificación o contratarlos con nosotros. Gratis, con tus números.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tecubrimos.com/calculadora-bonificacion-hipoteca/">
+<meta property="og:image" content="https://tecubrimos.com/assets/og.jpg">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="../assets/symbol.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('../assets/fonts/fraunces-latin-full-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212; }
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('../assets/fonts/fraunces-latin-ext-full-normal.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 100 900; font-display: swap; src: url('../assets/fonts/fraunces-latin-full-italic.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('../assets/fonts/inter-latin-opsz-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('../assets/fonts/inter-latin-ext-opsz-normal.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F,U+A720-A7FF; }
+
+:root {
+  --ink: #1C2431; --ink-2: #4A5262; --cream: #FBF5EC; --sand: #F3E6D4;
+  --ember: #E2643A; --ember-deep: #B7471F; --ochre: #F2B14C;
+  --salud: #3E7A5F; --salud-soft: #DCEBE2;
+  --vida: #B7471F; --vida-soft: #F8DCCD;
+  --decesos: #4E4B7D; --decesos-soft: #E4E2F0;
+  --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --radius: 26px;
+  --wrap: 1120px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; border-radius: 8px; }
+.wrap { width: min(100% - 40px, var(--wrap)); margin-inline: auto; }
+.serif { font-family: var(--serif); font-variation-settings: "SOFT" 100, "opsz" 144; }
+em { font-style: italic; font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; }
+
+/* Barra superior */
+.bar { position: sticky; top: 0; z-index: 20; background: rgba(251,245,236,.9); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid rgba(28,36,49,.08); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand img { height: 34px; width: auto; }
+.brand small { font-size: 11.5px; color: var(--ink-2); line-height: 1.25; border-left: 1px solid rgba(28,36,49,.18); padding-left: 12px; }
+.brand small span { display: block; }
+.bar .call { font-weight: 650; font-size: 15px; text-decoration: none; padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--cream); white-space: nowrap; }
+
+/* Botones */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 14px 24px; border-radius: 999px; font-weight: 650; font-size: 16.5px; text-decoration: none; border: 2px solid transparent; transition: transform .15s ease, box-shadow .15s ease; }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(28,36,49,.14); }
+.btn-primary { background: var(--ember-deep); color: #fff; }
+.btn-dark { background: var(--ink); color: var(--cream); }
+.btn-ghost { border-color: rgba(28,36,49,.22); color: var(--ink); background: transparent; }
+.btn-light { background: var(--cream); color: var(--ink); }
+.btn .arr { font-size: 18px; line-height: 1; }
+
+/* Portada */
+.hero { position: relative; overflow: hidden; padding: 56px 0 64px; }
+.hero::before { content: ""; position: absolute; width: 620px; height: 620px; right: -240px; top: -260px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, rgba(242,177,76,.55), rgba(226,100,58,.25) 45%, rgba(226,100,58,0) 70%); pointer-events: none; }
+.kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ember-deep); }
+.dot { width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 42% 38%, var(--ochre), #EE8A3F 55%, var(--ember)); box-shadow: 0 0 14px rgba(242,177,76,.6); flex: none; }
+.hero h1 { position: relative; font-family: var(--serif); font-weight: 600; font-size: clamp(44px, 9vw, 84px); line-height: 1.0; letter-spacing: -0.02em; margin: 18px 0 18px; font-variation-settings: "SOFT" 100, "opsz" 144; max-width: 14ch; }
+.hero h1 em { color: var(--ember-deep); font-weight: 560; }
+.hero p.lead { position: relative; font-size: clamp(18px, 2.4vw, 21px); color: var(--ink-2); max-width: 36em; margin: 0 0 28px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; position: relative; }
+.trust { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 26px; font-size: 14.5px; color: var(--ink-2); position: relative; }
+.trust span { display: inline-flex; align-items: center; gap: 8px; }
+.trust .dot { width: 8px; height: 8px; box-shadow: none; }
+
+/* Productos */
+section { padding: 56px 0; }
+.sec-title { font-family: var(--serif); font-weight: 600; font-size: clamp(32px, 5vw, 48px); line-height: 1.05; letter-spacing: -0.015em; margin: 10px 0 12px; font-variation-settings: "SOFT" 100, "opsz" 144; }
+.sec-lead { color: var(--ink-2); max-width: 40em; margin: 0 0 30px; }
+.cards { display: grid; gap: 18px; grid-template-columns: 1fr; }
+@media (min-width: 820px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+.card { position: relative; border-radius: var(--radius); padding: 26px 24px 24px; display: flex; flex-direction: column; gap: 14px; background: #fff; border: 1px solid rgba(28,36,49,.08); box-shadow: 0 1px 0 rgba(28,36,49,.04); }
+.card .tag { align-self: flex-start; font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 7px 12px; border-radius: 999px; color: #fff; }
+.card h3 { font-family: var(--serif); font-weight: 600; font-size: 28px; line-height: 1.1; margin: 4px 0 0; font-variation-settings: "SOFT" 100, "opsz" 144; }
+.card p { margin: 0; color: var(--ink-2); }
+.card ul { margin: 2px 0 6px; padding: 0; list-style: none; display: grid; gap: 9px; }
+.card li { display: flex; gap: 10px; font-size: 15.5px; }
+.card li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; margin-top: 8px; background: currentColor; opacity: .55; }
+.card .btn { margin-top: auto; width: 100%; color: #fff; }
+.card.salud .tag, .card.salud .btn { background: var(--salud); }
+.card.vida .tag, .card.vida .btn { background: var(--vida); }
+.card.decesos .tag, .card.decesos .btn { background: var(--decesos); }
+.card.salud { background: linear-gradient(180deg, var(--salud-soft), #fff 46%); }
+.card.vida { background: linear-gradient(180deg, var(--vida-soft), #fff 46%); }
+.card.decesos { background: linear-gradient(180deg, var(--decesos-soft), #fff 46%); }
+
+/* Por qué */
+.why { background: var(--sand); }
+.why-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .why-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .why-grid { grid-template-columns: repeat(4, 1fr); } }
+.why-item { background: rgba(255,255,255,.66); border-radius: 22px; padding: 22px; }
+.why-item b { display: block; font-family: var(--serif); font-size: 22px; font-weight: 600; line-height: 1.15; margin-bottom: 6px; font-variation-settings: "SOFT" 100, "opsz" 144; }
+.why-item span { color: var(--ink-2); font-size: 15.5px; }
+
+/* Datos */
+.data { background: var(--ink); color: var(--cream); }
+.data .kicker { color: var(--ochre); }
+.data .sec-title { color: var(--cream); }
+.stats { display: grid; gap: 14px; grid-template-columns: 1fr; margin-top: 12px; }
+@media (min-width: 820px) { .stats { grid-template-columns: repeat(3, 1fr); } }
+.stat { border: 1px solid rgba(251,245,236,.16); border-radius: 22px; padding: 22px; }
+.stat .n { font-family: var(--serif); font-weight: 700; font-size: 56px; line-height: 1; color: var(--ochre); letter-spacing: -0.03em; font-variation-settings: "SOFT" 100, "opsz" 144; }
+.stat .n small { font-size: 24px; color: var(--cream); font-weight: 560; margin-left: 6px; letter-spacing: 0; }
+.stat p { margin: 10px 0 8px; color: rgba(251,245,236,.9); }
+.stat cite { font-style: normal; font-size: 13px; color: rgba(251,245,236,.68); }
+
+/* Preguntas */
+.faq details { border-bottom: 1px solid rgba(28,36,49,.12); padding: 4px 0; }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 18px; padding: 18px 0; font-weight: 650; font-size: 18px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-family: var(--serif); font-size: 28px; line-height: 1; color: var(--ember-deep); transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq .answer { padding: 0 0 18px; color: var(--ink-2); max-width: 46em; }
+
+/* Cierre */
+.closing { position: relative; overflow: hidden; background: var(--ink); color: var(--cream); border-radius: 32px; padding: 44px 28px; text-align: left; }
+.closing::before { content: ""; position: absolute; width: 520px; height: 520px; right: -200px; bottom: -260px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, rgba(242,177,76,.42), rgba(226,100,58,.18) 45%, rgba(226,100,58,0) 70%); }
+.closing h2 { position: relative; font-family: var(--serif); font-weight: 600; font-size: clamp(34px, 6vw, 56px); line-height: 1.02; margin: 0 0 12px; font-variation-settings: "SOFT" 100, "opsz" 144; }
+.closing h2 em { color: var(--ochre); }
+.closing p { position: relative; color: rgba(251,245,236,.86); margin: 0 0 24px; max-width: 36em; }
+.closing .actions { position: relative; }
+
+/* Pie legal */
+footer { padding: 40px 0 56px; font-size: 13.5px; color: var(--ink-2); }
+footer .legal { border-top: 1px solid rgba(28,36,49,.12); padding-top: 24px; display: grid; gap: 10px; }
+footer .legal p { margin: 0; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 8px; }
+footer img { height: 30px; width: auto; margin-bottom: 14px; }
+
+/* Botón flotante móvil */
+.sticky-cta { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 30; display: flex; gap: 10px; }
+.sticky-cta .btn { flex: 1 1 auto; min-height: 54px; white-space: nowrap; box-shadow: 0 12px 30px rgba(28,36,49,.25); }
+.sticky-cta .btn-primary { flex: 2 1 auto; }
+@media (min-width: 820px) { .sticky-cta { display: none; } }
+@media (max-width: 819px) { .bar .call { display: none; } }
+@media (max-width: 819px) { body { padding-bottom: 84px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+
+/* Menú */
+.menu { display: flex; align-items: center; gap: 18px; }
+.menu-link { font-weight: 650; font-size: 15px; text-decoration: none; color: var(--ink); padding: 8px 2px; border-bottom: 2px solid transparent; }
+.menu-link:hover, .menu-link[aria-current] { border-bottom-color: var(--ember); }
+
+/* Noticias: tarjetas */
+.news { padding: 72px 0 8px; }
+.news-grid { display: grid; gap: 18px; margin-top: 28px; }
+@media (min-width: 760px) { .news-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1060px) { .news-grid { grid-template-columns: repeat(3, 1fr); } }
+.news-card { position: relative; background: #fff; border: 1px solid rgba(28,36,49,.08); border-radius: 22px; padding: 24px 24px 22px; display: flex; flex-direction: column; gap: 10px; transition: transform .15s ease, box-shadow .15s ease; }
+.news-card:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(28,36,49,.10); }
+.news-card h3 { font-family: var(--serif); font-weight: 600; font-size: 22px; line-height: 1.2; margin: 2px 0 0; font-variation-settings: "SOFT" 100, "opsz" 144; }
+.news-card h3 a { text-decoration: none; }
+.news-card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 22px; }
+.news-card p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
+.news-card time { margin-top: auto; padding-top: 6px; font-size: 13.5px; color: var(--ink-2); }
+.pill { align-self: flex-start; display: inline-flex; gap: 6px; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; background: var(--sand); color: var(--ink); }
+.pill.salud { background: var(--salud-soft); } .pill.vida { background: var(--vida-soft); } .pill.decesos { background: var(--decesos-soft); }
+.news .more { margin: 26px 0 0; }
+
+/* Páginas de noticias */
+.page-head { padding: 56px 0 8px; }
+.page-head h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(38px, 7vw, 64px); line-height: 1.02; letter-spacing: -0.02em; margin: 14px 0 14px; font-variation-settings: "SOFT" 100, "opsz" 144; max-width: 18ch; }
+.page-head .lead { max-width: 60ch; color: var(--ink-2); font-size: 19px; margin: 0; }
+.crumbs { font-size: 14px; color: var(--ink-2); margin: 0; }
+.crumbs a { color: var(--ink-2); }
+.article { padding: 40px 0 24px; }
+.article-head { max-width: 780px; }
+.article-head h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(34px, 6vw, 54px); line-height: 1.06; letter-spacing: -0.015em; margin: 16px 0 14px; font-variation-settings: "SOFT" 100, "opsz" 144; }
+.article-head .meta { color: var(--ink-2); font-size: 15px; margin: 0; }
+.prose { max-width: 720px; font-size: 18.5px; line-height: 1.7; margin-top: 28px; }
+.prose h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(24px, 3.4vw, 30px); line-height: 1.15; margin: 40px 0 10px; font-variation-settings: "SOFT" 100, "opsz" 144; }
+.prose h3 { font-size: 19px; margin: 28px 0 6px; }
+.prose p { margin: 0 0 18px; }
+.prose ul, .prose ol { padding-left: 1.3em; margin: 0 0 18px; }
+.prose li { margin: 6px 0; }
+.prose a { color: var(--ember-deep); text-underline-offset: 3px; }
+.prose strong { font-weight: 700; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 16px; margin: 8px 0 22px; display: block; overflow-x: auto; }
+.prose th, .prose td { text-align: left; padding: 10px 12px; border-bottom: 1px solid rgba(28,36,49,.12); vertical-align: top; }
+.prose th { background: var(--sand); }
+.prose blockquote { margin: 0 0 18px; padding: 14px 18px; border-left: 4px solid var(--ochre); background: #fff; border-radius: 0 14px 14px 0; }
+.prose blockquote p:last-child { margin: 0; }
+.cta-box { max-width: 720px; margin: 36px 0 8px; padding: 26px; border-radius: 24px; background: var(--ink); color: var(--cream); display: grid; gap: 12px; }
+.cta-box h2 { font-family: var(--serif); font-weight: 600; font-size: 26px; line-height: 1.15; margin: 0; font-variation-settings: "SOFT" 100, "opsz" 144; }
+.cta-box p { margin: 0; color: rgba(251,245,236,.85); }
+.cta-box .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+.sources { max-width: 720px; margin: 30px 0 0; font-size: 15px; color: var(--ink-2); }
+.sources h2 { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 8px; color: var(--ink); }
+.sources ul { margin: 0; padding-left: 1.2em; }
+.sources a { color: var(--ink-2); }
+.note { max-width: 720px; font-size: 14px; color: var(--ink-2); margin: 18px 0 0; }
+.aviso { background: var(--ink); color: #fff; font-size: 15px; line-height: 1.4; padding: 11px 0; text-align: center; }
+.aviso a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.legal .lead { max-width: 60ch; color: var(--ink-2); font-size: 19px; margin: 0 0 6px; }
+.legal .actions { margin-top: 20px; }
+
+/* Menú: productos en escritorio, «Seguros» en móvil */
+.menu-seguros { display: none; }
+@media (max-width: 819px) { .menu-prod { display: none; } .menu-seguros { display: inline; } .menu { gap: 14px; } }
+/* Móvil: «una marca de Servibroker Perelló» va debajo del logo, en pequeño, para no pisar el menú */
+@media (max-width: 819px) { .brand { flex-direction: column; align-items: flex-start; gap: 3px; } .brand img { height: 28px; } .brand small { border-left: 0; padding-left: 0; font-size: 10px; letter-spacing: .01em; white-space: nowrap; } .brand small span { display: inline; } }
+@media (max-width: 420px) { .menu-link { font-size: 14.5px; } }
+@media (max-width: 340px) { .brand small { display: none; } }
+@media (min-width: 820px) and (max-width: 1000px) { .menu { gap: 12px; } .bar .call { padding: 10px 14px; } }
+.card .more-link { align-self: center; font-size: 14.5px; font-weight: 600; color: var(--ink-2); text-underline-offset: 3px; }
+
+/* Páginas de producto */
+.p-hero { position: relative; overflow: hidden; padding: 40px 0 48px; }
+.p-hero::before { content: ""; position: absolute; width: 620px; height: 620px; right: -260px; top: -300px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, rgba(242,177,76,.45), rgba(226,100,58,.18) 45%, rgba(226,100,58,0) 70%); pointer-events: none; }
+.p-hero.salud { background: linear-gradient(180deg, var(--salud-soft), var(--cream) 70%); }
+.p-hero.vida { background: linear-gradient(180deg, var(--vida-soft), var(--cream) 70%); }
+.p-hero.decesos { background: linear-gradient(180deg, var(--decesos-soft), var(--cream) 70%); }
+.p-grid { position: relative; display: grid; gap: 28px; align-items: start; }
+@media (min-width: 960px) { .p-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 48px; } }
+.p-intro h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(36px, 6vw, 58px); line-height: 1.04; letter-spacing: -0.02em; margin: 14px 0 16px; font-variation-settings: "SOFT" 100, "opsz" 144; }
+.p-intro .lead { font-size: clamp(17.5px, 2.2vw, 20px); color: var(--ink-2); margin: 0 0 20px; max-width: 34em; }
+.p-intro .crumbs { margin-bottom: 14px; }
+.p-puntos, .p-pasos { margin: 0 0 22px; padding: 0; list-style: none; display: grid; gap: 10px; }
+.p-puntos li { display: flex; gap: 12px; font-weight: 600; }
+.p-puntos li::before { content: "✓"; flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; color: #fff; background: var(--ember-deep); }
+.p-hero.salud .p-puntos li::before { background: var(--salud); }
+.p-hero.vida .p-puntos li::before { background: var(--vida); }
+.p-hero.decesos .p-puntos li::before { background: var(--decesos); }
+.p-pasos { counter-reset: paso; }
+.p-pasos li { counter-increment: paso; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; color: var(--ink-2); }
+.p-pasos li > span { padding-top: 5px; }
+.p-pasos li::before { content: counter(paso); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: var(--cream); background: var(--ink); }
+.p-pasos b { color: var(--ink); }
+.p-links { font-size: 15px; color: var(--ink-2); }
+.p-links a { color: var(--ember-deep); }
+.p-body { padding-top: 8px; }
+.p-body .prose { margin-top: 0; }
+
+/* Formulario «Pide tu precio» */
+.lead-form { background: #fff; border-radius: 26px; padding: 26px 22px 22px; box-shadow: 0 18px 44px rgba(28,36,49,.12); border: 1px solid rgba(28,36,49,.08); scroll-margin-top: 80px; }
+.lead-form h2 { font-family: var(--serif); font-weight: 600; font-size: 30px; line-height: 1.08; margin: 0 0 6px; font-variation-settings: "SOFT" 100, "opsz" 144; }
+.lead-form h2 em { color: var(--ember-deep); }
+.form-lead { margin: 0 0 18px; color: var(--ink-2); font-size: 15.5px; }
+.lead-form .field { margin: 0 0 12px; }
+.lead-form label { display: block; font-weight: 650; font-size: 15px; margin: 0 0 6px; }
+.lead-form .opt { font-weight: 500; color: var(--ink-2); }
+.lead-form input:not([type=checkbox]):not([type=radio]), .lead-form select, .lead-form textarea { width: 100%; min-height: 50px; padding: 12px 14px; font: inherit; font-size: 16.5px; color: var(--ink); background: var(--cream); border: 1.5px solid rgba(28,36,49,.18); border-radius: 14px; }
+.lead-form textarea { min-height: 84px; resize: vertical; }
+.lead-form input:focus, .lead-form select:focus, .lead-form textarea:focus { outline: none; border-color: var(--ember); box-shadow: 0 0 0 3px rgba(226,100,58,.18); background: #fff; }
+.lead-form [aria-invalid="true"] { border-color: #B42318 !important; }
+.lead-form .err { margin: 6px 0 0; color: #B42318; font-size: 14px; font-weight: 600; }
+.lead-form .err:empty { display: none; }
+.lead-form .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.lead-form .seg { border: 0; padding: 0; margin: 0 0 14px; }
+.lead-form .seg legend { font-weight: 650; font-size: 15px; margin-bottom: 8px; padding: 0; }
+.lead-form .seg label { display: inline-flex; align-items: center; gap: 8px; margin: 0 6px 8px 0; padding: 10px 16px; border: 1.5px solid rgba(28,36,49,.18); border-radius: 999px; cursor: pointer; font-weight: 600; background: var(--cream); }
+.lead-form .seg label:has(input:checked) { border-color: var(--ember-deep); background: #FDEBE2; }
+.lead-form .seg input { accent-color: var(--ember-deep); }
+.lead-form .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; font-size: 14.5px; color: var(--ink-2); margin: 10px 0 4px; }
+.lead-form .check input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--ember-deep); }
+.lead-form .check a, .lead-form .form-fine a, .lead-form .rgpd a { color: var(--ember-deep); }
+.lead-form .btn { width: 100%; margin-top: 12px; cursor: pointer; font-family: inherit; }
+.lead-form .btn[disabled] { opacity: .6; cursor: wait; }
+.lead-form .form-fine { margin: 10px 0 0; font-size: 13.5px; color: var(--ink-2); text-align: center; }
+.lead-form .form-status { margin-top: 10px; font-size: 14.5px; font-weight: 600; color: var(--ink); }
+.lead-form .form-status:empty { display: none; }
+.lead-form .rgpd { margin-top: 14px; font-size: 12.5px; color: var(--ink-2); border-top: 1px solid rgba(28,36,49,.1); padding-top: 10px; }
+.lead-form .rgpd summary { cursor: pointer; font-weight: 600; }
+.lead-form .rgpd p { margin: 8px 0 0; }
+.lead-form .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.form-ok { padding: 8px 2px; outline: none; }
+.form-ok h2 { color: var(--ink); }
+.form-ok p { color: var(--ink-2); margin: 10px 0 0; }
+.form-ok a { color: var(--ember-deep); font-weight: 650; }
+
+/* Calculadora online, WhatsApp y aseguradoras */
+.p-actions { margin: 0 0 18px; }
+.p-calc-title { font-weight: 650; margin: 4px 0 10px; }
+.p-aseguradoras { position: relative; margin: 16px 0 0; font-size: 14.5px; color: var(--ink-2); max-width: 46em; }
+.why .p-aseguradoras { margin-top: 22px; }
+.lead-form .btn-alt { display: block; width: 100%; margin-top: 10px; min-height: 46px; border-radius: 999px; border: 1.5px solid rgba(28,36,49,.2); background: transparent; font: inherit; font-size: 15px; font-weight: 650; color: var(--ink); cursor: pointer; }
+.btn-wa { background: #1F7A4D; color: #fff; }
+.sticky-cta { gap: 8px; }
+.sticky-cta .btn { padding: 12px 14px; font-size: 15.5px; }
+.sticky-cta .btn-primary { flex: 1 1 auto; }
+.sticky-cta .btn-wa, .sticky-cta .btn-dark { flex: 0 0 auto; }
+@media (max-width: 400px) { .sticky-cta { left: 8px; right: 8px; gap: 6px; } .sticky-cta .btn { padding: 10px 11px; font-size: 14.5px; min-height: 50px; } }
+@media (max-width: 339px) { .sticky-cta .btn-wa { display: none; } }
+
+/* Según tu caso y oficinas */
+.casos { padding: 40px 0 8px; }
+.casos-grid { display: grid; gap: 14px; margin-top: 22px; }
+@media (min-width: 760px) { .casos-grid { grid-template-columns: repeat(2, 1fr); } }
+.caso { display: grid; gap: 6px; padding: 20px 22px; border-radius: 20px; background: #fff; border: 1px solid rgba(28,36,49,.08); text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
+.caso:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(28,36,49,.10); }
+.caso b { font-family: var(--serif); font-size: 22px; font-weight: 600; font-variation-settings: "SOFT" 100, "opsz" 144; }
+.caso b::after { content: " →"; color: var(--ember-deep); }
+.caso span { color: var(--ink-2); font-size: 15px; }
+.caso.salud { background: linear-gradient(180deg, var(--salud-soft), #fff 70%); }
+.caso.vida { background: linear-gradient(180deg, var(--vida-soft), #fff 70%); }
+.caso.decesos { background: linear-gradient(180deg, var(--decesos-soft), #fff 70%); }
+.p-oficinas-t { font-family: var(--serif); font-weight: 600; font-size: 24px; margin: 26px 0 10px; font-variation-settings: "SOFT" 100, "opsz" 144; }
+.p-oficinas { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.p-oficinas li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; background: rgba(255,255,255,.7); border-radius: 14px; }
+.p-oficinas a, .p-aseguradoras a { color: var(--ember-deep); font-weight: 600; }
+
+/* Calculadora: aviso en la portada y recuadro en la página de producto */
+.banner-calc { position: relative; overflow: hidden; display: grid; gap: 10px; margin-top: 22px; padding: 26px 24px; border-radius: var(--radius); background: var(--ink); color: var(--cream); text-decoration: none; }
+.banner-calc::before { content: ""; position: absolute; width: 420px; height: 420px; right: -170px; top: -210px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, rgba(242,177,76,.42), rgba(226,100,58,.16) 45%, rgba(226,100,58,0) 70%); pointer-events: none; }
+.banner-calc > * { position: relative; }
+.banner-calc .kicker { color: var(--ochre); }
+.banner-calc b { font-family: var(--serif); font-weight: 600; font-size: clamp(25px, 3.6vw, 32px); line-height: 1.12; font-variation-settings: "SOFT" 100, "opsz" 144; }
+.banner-calc-txt { color: rgba(251,245,236,.86); max-width: 40em; }
+.banner-calc .btn { justify-self: start; margin-top: 6px; }
+@media (min-width: 820px) { .banner-calc { grid-template-columns: 1fr auto; column-gap: 32px; padding: 30px 34px; } .banner-calc > :not(.btn) { grid-column: 1; } .banner-calc .btn { grid-column: 2; grid-row: 1 / span 3; align-self: center; margin: 0; } }
+.p-herramienta { position: relative; display: grid; gap: 6px; margin-top: 20px; padding: 20px 22px; border-radius: 22px; background: var(--ink); color: var(--cream); text-decoration: none; max-width: 34em; transition: transform .15s ease, box-shadow .15s ease; }
+.p-herramienta:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(28,36,49,.18); }
+.p-herramienta .kicker { color: var(--ochre); font-size: 12px; }
+.p-herramienta b { font-family: var(--serif); font-weight: 600; font-size: 23px; line-height: 1.15; font-variation-settings: "SOFT" 100, "opsz" 144; }
+.p-herramienta > span:not(.kicker):not(.p-herramienta-btn) { color: rgba(251,245,236,.85); font-size: 15.5px; }
+.p-herramienta-btn { justify-self: start; margin-top: 6px; font-weight: 700; color: var(--ochre); }
+/* Ofertas de la portada (las mismas que anuncian los reels) */
+.ofertas { padding: 6px 0 10px; }
+.vh-ofertas { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ofertas-fila { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(78%, 1fr); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 12px; scrollbar-width: none; }
+.ofertas-fila::-webkit-scrollbar { display: none; }
+@media (min-width: 820px) { .ofertas-fila { grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); overflow: visible; } }
+.oferta { scroll-snap-align: start; display: flex; flex-direction: column; gap: 6px; padding: 18px 18px 16px; border-radius: 22px; background: #fff; border: 1px solid rgba(28,36,49,.1); box-shadow: 0 10px 26px rgba(28,36,49,.08); color: var(--ink); text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
+.oferta:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(28,36,49,.12); }
+.oferta:first-child { background: var(--ink); color: var(--cream); border-color: transparent; }
+.oferta-et { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ember-deep); }
+.oferta:first-child .oferta-et { color: var(--ochre); }
+.oferta b { font-family: var(--serif); font-weight: 600; font-size: 22px; line-height: 1.15; font-variation-settings: "SOFT" 100, "opsz" 144; }
+.oferta-txt { font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.oferta:first-child .oferta-txt { color: rgba(251,245,236,.85); }
+.oferta-btn { margin-top: auto; padding-top: 6px; font-weight: 700; color: var(--ember-deep); }
+.oferta:first-child .oferta-btn { color: var(--ochre); }
+.oferta small { font-size: 12px; color: var(--ink-2); }
+.oferta:first-child small { color: rgba(251,245,236,.6); }
+/* Calculadora de la bonificación de la hipoteca (solo en su página) */
+.vh { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.calc-hero { padding: 40px 0 26px; background: linear-gradient(180deg, var(--vida-soft), var(--cream) 78%); }
+.calc-hero h1 { max-width: 17ch; }
+.calc-hero h1 em { color: var(--ember-deep); font-weight: 560; }
+.calc-hero .lead { max-width: 38em; }
+.calc-hero .trust { margin-top: 0; }
+.calc { padding: 12px 0 40px; }
+.calc-grid { display: grid; gap: 20px; align-items: start; }
+@media (min-width: 960px) { .calc-grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 32px; } }
+
+.calc-form { background: #fff; border-radius: 26px; padding: 24px 18px 22px; box-shadow: 0 18px 44px rgba(28,36,49,.10); border: 1px solid rgba(28,36,49,.08); }
+@media (min-width: 480px) { .calc-form { padding: 28px 26px 26px; } }
+.calc-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.calc-form fieldset + fieldset { margin-top: 24px; padding-top: 22px; border-top: 1px solid rgba(28,36,49,.1); }
+.calc-form legend { float: left; width: 100%; display: flex; align-items: center; gap: 10px; padding: 0; margin: 0 0 14px; font-family: var(--serif); font-weight: 600; font-size: 25px; line-height: 1.15; font-variation-settings: "SOFT" 100, "opsz" 144; }
+.calc-n { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-family: var(--sans); font-size: 15px; font-weight: 700; color: var(--cream); background: var(--ink); }
+.calc-form legend + * { clear: both; }
+.calc-field { margin: 0 0 16px; }
+.calc-field > label, .calc-producto label { display: block; font-weight: 650; font-size: 15px; line-height: 1.3; margin: 0 0 4px; }
+.calc-hint { margin: 0 0 8px; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+.calc-hint a { color: var(--ember-deep); font-weight: 600; }
+.calc-input { position: relative; }
+.calc-input input { width: 100%; min-height: 52px; padding: 12px 16px; font: inherit; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); background: var(--cream); border: 1.5px solid rgba(28,36,49,.18); border-radius: 14px; }
+.calc-input input { padding-right: 72px; }
+.calc-input span { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-2); font-size: 14.5px; font-weight: 600; pointer-events: none; white-space: nowrap; }
+.calc-input input::placeholder { color: rgba(74,82,98,.5); font-weight: 500; }
+.calc-input input:focus, .calc-p-nombre input:focus { outline: none; border-color: var(--ember); box-shadow: 0 0 0 3px rgba(226,100,58,.18); background: #fff; }
+.calc-form [aria-invalid="true"] { border-color: #B42318 !important; }
+.calc-form .err { margin: 6px 0 0; color: #B42318; font-size: 14px; font-weight: 600; }
+.calc-form .err:empty { display: none; }
+.calc-link { display: inline-block; background: none; border: 0; padding: 8px 0 0; font: inherit; font-size: 14.5px; font-weight: 650; color: var(--ember-deep); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left; }
+.calc-nota { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+.calc-aviso { margin: 0 0 12px; padding: 10px 14px; border-radius: 12px; background: #FFF4E5; color: #7A3E00; font-size: 14.5px; font-weight: 600; }
+.calc-dato { margin: 12px 0 0; padding: 10px 14px; border-radius: 12px; background: var(--sand); font-size: 15px; }
+.calc-dato b { font-variant-numeric: tabular-nums; }
+
+.calc-periodo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 14px; font-size: 15px; font-weight: 650; }
+.calc-periodo label { display: inline-flex; align-items: center; gap: 7px; margin-right: 6px; padding: 8px 14px; border: 1.5px solid rgba(28,36,49,.18); border-radius: 999px; cursor: pointer; background: var(--cream); font-weight: 600; }
+.calc-periodo label:has(input:checked) { border-color: var(--ember-deep); background: #FDEBE2; }
+.calc-periodo input { accent-color: var(--ember-deep); margin: 0; }
+.calc-producto { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "nombre nombre" "banco bonif" "nuestro nuestro"; gap: 10px 10px; padding: 14px; margin: 0 0 10px; border-radius: 18px; background: var(--cream); border: 1px solid rgba(28,36,49,.08); }
+.calc-p-nombre { grid-area: nombre; }
+.calc-p-banco { grid-area: banco; }
+.calc-p-bonif { grid-area: bonif; }
+.calc-p-nuestro { grid-area: nuestro; }
+.calc-quitar { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid rgba(28,36,49,.18); background: #fff; color: var(--ink-2); font-size: 24px; line-height: 1; cursor: pointer; }
+.calc-quitar:hover { color: #B42318; border-color: #B42318; }
+.calc-p-nombre { padding-right: 44px; }
+.calc-p-nombre input { width: 100%; min-height: 48px; padding: 10px 14px; font: inherit; font-size: 16.5px; font-weight: 600; color: var(--ink); background: #fff; border: 1.5px solid rgba(28,36,49,.18); border-radius: 14px; }
+.calc-producto .calc-input input { background: #fff; min-height: 48px; font-size: 17px; padding-right: 58px; }
+.calc-producto .calc-input span { font-size: 13px; right: 10px; }
+.calc-p-bonif .calc-input input { padding-right: 34px; }
+.calc-p-nuestro label { color: var(--ember-deep); }
+.calc-productos { container: calc-filas / inline-size; }
+@container calc-filas (min-width: 640px) {
+  .calc-producto { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, .75fr) minmax(0, 1fr) auto; grid-template-areas: "nombre banco bonif nuestro quitar"; align-items: end; }
+  .calc-p-nombre { padding-right: 0; }
+  .calc-quitar { position: static; grid-area: quitar; width: 44px; height: 44px; margin-bottom: 2px; }
+  .calc-producto { align-items: start; }
+}
+.calc-anadir { display: inline-flex; align-items: center; min-height: 46px; padding: 10px 18px; margin: 2px 0 12px; border-radius: 999px; border: 1.5px dashed rgba(28,36,49,.3); background: transparent; font: inherit; font-size: 15.5px; font-weight: 650; color: var(--ink); cursor: pointer; }
+.calc-anadir:hover { border-color: var(--ember-deep); color: var(--ember-deep); }
+.calc-pide { margin: 4px 0 0; }
+
+/* Resultado */
+.calc-parcial { margin: -6px 0 14px; padding: 10px 14px; border-radius: 12px; background: rgba(242,177,76,.16); color: #fff !important; font-weight: 600; font-size: 15px; }
+.calc-detalle { margin: 14px 0 4px; padding-top: 12px; border-top: 1px solid rgba(251,245,236,.14); }
+.calc-detalle-t { margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(251,245,236,.6) !important; }
+.calc-detalle ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.calc-detalle li { padding: 12px 14px; border-radius: 14px; background: rgba(251,245,236,.06); }
+.calc-detalle li p { margin: 0; font-size: 14.5px; line-height: 1.45; }
+.calc-detalle li p:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 4px; }
+.calc-detalle b { color: #fff; font-size: 15.5px; }
+.calc-etiqueta { font-size: 12px; font-weight: 700; letter-spacing: .03em; padding: 3px 10px; border-radius: 999px; background: rgba(251,245,236,.14); color: var(--cream); white-space: nowrap; }
+.calc-etiqueta[data-tipo="cambiar"] { background: var(--ochre); color: var(--ink); }
+.calc-etiqueta[data-tipo="banco"] { background: rgba(251,245,236,.22); color: #fff; }
+.calc-res { position: relative; overflow: hidden; border-radius: 26px; background: var(--ink); color: var(--cream); padding: 26px 22px 22px; scroll-margin-top: 80px; }
+@media (min-width: 480px) { .calc-res { padding: 30px 28px 24px; } }
+@media (min-width: 960px) { .calc-res { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(251,245,236,.3) transparent; } }
+.calc-res::before { content: ""; position: absolute; width: 460px; height: 460px; right: -220px; top: -240px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, rgba(242,177,76,.40), rgba(226,100,58,.16) 45%, rgba(226,100,58,0) 70%); pointer-events: none; }
+.calc-res > * { position: relative; }
+.calc-res .kicker { color: var(--ochre); }
+.calc-res-t { font-family: var(--serif); font-weight: 600; font-size: 30px; line-height: 1.1; margin: 12px 0 10px; font-variation-settings: "SOFT" 100, "opsz" 144; }
+.calc-res p { color: rgba(251,245,236,.86); }
+.calc-veredicto { margin: 14px 0 2px; font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ochre) !important; }
+.calc-veredicto, .calc-cifra, .calc-res-t { text-wrap: balance; }
+.calc-cifra { margin: 0 0 8px; font-family: var(--serif); font-weight: 650; font-size: clamp(34px, 6vw, 48px); line-height: 1.02; letter-spacing: -0.02em; color: #fff !important; font-variant-numeric: lining-nums; font-variation-settings: "SOFT" 100, "opsz" 144; }
+.calc-res[data-veredicto="cambiar"] .calc-cifra { color: var(--ochre) !important; }
+.calc-sub { margin: 0 0 16px; font-size: 16px; }
+.calc-tabla { width: 100%; border-collapse: collapse; margin: 4px 0 12px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.calc-tabla caption { text-align: left; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(251,245,236,.6); padding: 0 0 6px; }
+.calc-tabla th, .calc-tabla td { padding: 9px 4px; border-bottom: 1px solid rgba(251,245,236,.14); text-align: right; white-space: nowrap; }
+.calc-tabla thead th { font-size: 12.5px; font-weight: 700; letter-spacing: .04em; color: var(--ochre); white-space: normal; vertical-align: bottom; }
+.calc-tabla tbody th { text-align: left; font-weight: 500; color: rgba(251,245,236,.8); white-space: normal; }
+.calc-tabla .total th, .calc-tabla .total td { border-bottom: 0; font-weight: 700; color: #fff; }
+.calc-explica { margin: 0 0 4px; font-size: 15px; }
+.calc-explica b { color: #fff; }
+.calc-acciones { display: grid; gap: 10px; margin-top: 16px; }
+.calc-acciones .btn { width: 100%; text-align: center; }
+.calc-acciones .btn-ghost { color: var(--cream); border-color: rgba(251,245,236,.35); }
+.calc-res .calc-link { color: var(--ochre); justify-self: center; text-align: center; }
+.calc-letra { margin: 16px 0 0; font-size: 12.5px; line-height: 1.45; color: rgba(251,245,236,.6) !important; }
+.calc-contacto { padding: 24px 0 32px; }
+.calc-contacto .sec-title em { color: var(--ember-deep); }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "applicationCategory": "FinanceApplication", "browserRequirements": "Requiere JavaScript", "description": "Calcula si te sale a cuenta tener los seguros de la hipoteca con el banco por la bonificaci\u00f3n o contratarlos con nosotros. Gratis, con tus n\u00fameros.", "inLanguage": "es-ES", "isAccessibleForFree": true, "name": "Calculadora: \u00bfte compensa la bonificaci\u00f3n de tu hipoteca?", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "operatingSystem": "Cualquiera (navegador web)", "provider": {"@id": "https://tecubrimos.com/#organizacion"}, "url": "https://tecubrimos.com/calculadora-bonificacion-hipoteca/"}, {"@id": "https://tecubrimos.com/#organizacion", "@type": "InsuranceAgency", "address": {"@type": "PostalAddress", "addressCountry": "ES", "addressLocality": "Inca", "addressRegion": "Illes Balears", "postalCode": "07300", "streetAddress": "C/ Bisbe Llompart, 40"}, "contactPoint": {"@type": "ContactPoint", "availableLanguage": ["es"], "contactType": "customer service", "telephone": "+34971881159"}, "email": "info@servibroker.es", "image": "https://tecubrimos.com/assets/og.jpg", "logo": "https://tecubrimos.com/assets/logo-512.png", "name": "Te Cubrimos", "parentOrganization": {"@type": "Organization", "name": "Servibroker Perell\u00f3 Corredur\u00eda de Seguros, S.L."}, "sameAs": ["https://www.instagram.com/tecubrimosseguros/"], "telephone": "+34971881159", "url": "https://tecubrimos.com/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://tecubrimos.com/", "name": "Inicio", "position": 1}, {"@type": "ListItem", "item": "https://tecubrimos.com/seguro-de-vida-hipoteca/", "name": "Seguro de vida para tu hipoteca", "position": 2}, {"@type": "ListItem", "item": "https://tecubrimos.com/calculadora-bonificacion-hipoteca/", "name": "Calculadora: \u00bfte compensa la bonificaci\u00f3n de tu hipoteca?", "position": 3}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Es la rebaja del tipo de inter\u00e9s que te hace el banco si contratas o mantienes otros productos con \u00e9l: seguros, n\u00f3mina, tarjetas\u2026 Puedes tener la hipoteca sin ellos, pero con un tipo m\u00e1s alto. Si dejas uno de esos productos, puedes perder la parte de la rebaja que te daba."}, "name": "\u00bfQu\u00e9 es la bonificaci\u00f3n de la hipoteca?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "En la escritura del pr\u00e9stamo, normalmente en la cl\u00e1usula de intereses o de bonificaciones, o en la oferta del banco. Suele venir la rebaja de cada producto, por ejemplo 0,20 puntos por el seguro de vida y 0,10 por el de hogar. Si te lo dan en puntos b\u00e1sicos (\u00ab20\u00bb o \u00ab10\u00bb), escr\u00edbelo as\u00ed y lo pasamos a 0,20 % y 0,10 %."}, "name": "\u00bfD\u00f3nde veo cu\u00e1nto me bonifica cada seguro?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "No hace falta. Si los mantienes, su bonificaci\u00f3n no cambia y ya est\u00e1 incluida en el tipo que pagas. Pon solo los seguros que podr\u00edas cambiar."}, "name": "\u00bfPongo tambi\u00e9n la n\u00f3mina u otros productos que no son seguros?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "El que pagas ahora: el Eur\u00edbor de tu \u00faltima revisi\u00f3n m\u00e1s tu diferencial, ya con tus bonificaciones. Cada bonificaci\u00f3n que pierdas se suma a ese tipo, as\u00ed que la cuenta vale igual."}, "name": "Mi hipoteca es variable, \u00bfqu\u00e9 tipo pongo?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Pon nuestro precio solo en ese: los seguros sin nuestro precio se quedan en el banco y mantienes su bonificaci\u00f3n. Adem\u00e1s, la calculadora prueba todas las combinaciones y te dice, seguro a seguro, cu\u00e1les te compensa cambiar."}, "name": "\u00bfY si solo quiero cambiar uno de los seguros?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "No. La cuenta se hace en tu navegador y no se env\u00eda a ning\u00fan sitio. Solo nos llega lo que t\u00fa decidas mandarnos por WhatsApp o con el formulario."}, "name": "\u00bfGuard\u00e1is los datos que pongo?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "P\u00eddenoslo con el formulario de esta p\u00e1gina, por WhatsApp o por tel\u00e9fono. Con las condiciones que exige tu banco, comparamos varias aseguradoras y te damos el precio de una p\u00f3liza equivalente, sin compromiso. Mientras tanto, deja nuestro precio en blanco: la calculadora te dice con qu\u00e9 precio te compensar\u00eda cambiar cada seguro."}, "name": "\u00bfC\u00f3mo consigo vuestro precio?"}]}]}</script>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Te Cubrimos, inicio">
+      <img src="../assets/logo.svg" alt="Te Cubrimos" width="321" height="56">
+      <small><span>una marca de</span> <span>Servibroker Perelló</span></small>
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a class="menu-link menu-prod" href="../seguro-de-salud/">Salud</a>
+      <a class="menu-link menu-prod" href="../seguro-de-vida/">Vida</a>
+      <a class="menu-link menu-prod" href="../seguro-de-decesos/">Decesos</a>
+      <a class="menu-link menu-seguros" href="../#seguros">Seguros</a>
+      <a class="menu-link" href="../noticias/">Noticias</a>
+      <a class="call" href="tel:+34971881159">Llamar 971 88 11 59</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="p-hero calc-hero">
+    <div class="wrap p-intro">
+      <p class="crumbs"><a href="../">Inicio</a> › <a href="../seguro-de-vida-hipoteca/">Seguro de vida para tu hipoteca</a> › Calculadora</p>
+      <span class="kicker"><span class="dot"></span>Calculadora · Hipoteca</span>
+      <h1>¿Te compensa la <em>bonificación</em> de tu hipoteca?</h1>
+      <p class="lead">Pon lo que te queda de hipoteca, el tipo que pagas y, de cada seguro, lo que te cuesta, cuánto te bonifica y nuestro precio. Te decimos al momento, seguro a seguro, si te compensa cambiarte.</p>
+      <div class="trust">
+        <span><span class="dot"></span>Gratis y sin registrarte</span>
+        <span><span class="dot"></span>La cuenta se hace en tu móvil: no guardamos nada</span>
+        <span><span class="dot"></span>Correduría desde 1996</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="calc" aria-label="Calculadora">
+    <div class="wrap calc-grid">
+      <form class="calc-form" id="calculadora" novalidate autocomplete="off" data-whatsapp="34971881159">
+        <fieldset>
+          <legend><span class="calc-n">1</span> Tu hipoteca</legend>
+          <div class="calc-field">
+            <label for="c-capital">Capital pendiente</label>
+            <p class="calc-hint" id="h-capital">Lo que te queda por pagar. Lo ves en el recibo o en la app del banco.</p>
+            <div class="calc-input"><input id="c-capital" name="capital" inputmode="decimal" placeholder="150.000" maxlength="14" aria-describedby="h-capital" data-clase="dinero"><span>€</span></div>
+            <p class="err" data-err="capital"></p>
+          </div>
+          <div class="calc-field" data-modo="meses">
+            <label for="c-meses">Mensualidades que te quedan</label>
+            <p class="calc-hint" id="h-meses">Las cuotas que te faltan por pagar: 20 años son 240.</p>
+            <div class="calc-input"><input id="c-meses" name="meses" inputmode="numeric" placeholder="240" maxlength="4" aria-describedby="h-meses" data-clase="entero"><span data-salida="plazo">meses</span></div>
+            <p class="err" data-err="meses"></p>
+            <button type="button" class="calc-link" data-cambiar-modo="cuota">¿No lo sabes? Pon lo que pagas al mes</button>
+          </div>
+          <div class="calc-field" data-modo="cuota" hidden>
+            <label for="c-cuota">Lo que pagas al mes</label>
+            <p class="calc-hint" id="h-cuota">Tu cuota de ahora, con la bonificación. Con ella calculamos las mensualidades que te quedan.</p>
+            <div class="calc-input"><input id="c-cuota" name="cuota" inputmode="decimal" placeholder="700" maxlength="10" aria-describedby="h-cuota" data-clase="dinero"><span>€/mes</span></div>
+            <p class="err" data-err="cuota"></p>
+            <p class="calc-dato" data-salida="meses-cuota" hidden></p>
+            <button type="button" class="calc-link" data-cambiar-modo="meses">Prefiero poner las mensualidades</button>
+          </div>
+          <div class="calc-field">
+            <label for="c-tipo">Tipo de interés que pagas ahora</label>
+            <p class="calc-hint" id="h-tipo">Con todas tus bonificaciones. Si tu hipoteca es variable, el Euríbor de tu última revisión más tu diferencial.</p>
+            <div class="calc-input"><input id="c-tipo" name="tipo" inputmode="decimal" placeholder="2,75" maxlength="6" aria-describedby="h-tipo" data-clase="porcentaje"><span>%</span></div>
+            <p class="err" data-err="tipo"></p>
+          </div>
+          <p class="calc-dato" data-salida="cuotas" hidden></p>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="calc-n">2</span> Tus seguros y nuestro precio</legend>
+          <p class="calc-hint">De cada seguro que tienes con el banco por la hipoteca, pon lo que te cuesta, cuánto te rebaja el tipo de interés (la bonificación, por ejemplo 0,20 %) y nuestro precio por uno equivalente. Lo que bonifica cada uno lo pone tu escritura.</p>
+          <div class="calc-periodo">
+            <span id="t-periodo">Los precios son</span>
+            <span role="radiogroup" aria-labelledby="t-periodo">
+              <label><input type="radio" name="periodo" value="ano" checked> al año</label>
+              <label><input type="radio" name="periodo" value="mes"> al mes</label>
+            </span>
+          </div>
+          <div class="calc-productos" id="c-productos"></div>
+          <button type="button" class="calc-anadir" id="c-anadir">+ Añadir otro seguro</button>
+          <p class="calc-aviso" data-salida="aviso-seguros" hidden></p>
+          <p class="calc-hint calc-pide">¿Aún no tienes nuestro precio? Déjalo en blanco: ese seguro se queda en el banco y te decimos con qué precio te compensaría cambiarlo. <a href="#precio">Pídenoslo</a> y te lo damos sin compromiso.</p>
+        </fieldset>
+        <template id="t-producto">
+          <div class="calc-producto">
+            <div class="calc-p-nombre" data-campo="nombre"><label>Seguro</label><input name="p_nombre" list="l-seguros" maxlength="40" autocomplete="off"></div>
+            <div class="calc-p-banco" data-campo="banco"><label>Con el banco</label><div class="calc-input"><input name="p_banco" inputmode="decimal" placeholder="0" maxlength="10" data-clase="dinero"><span data-unidad>€/año</span></div><p class="err"></p></div>
+            <div class="calc-p-bonif" data-campo="bonif"><label>Te bonifica</label><div class="calc-input"><input name="p_bonif" inputmode="decimal" placeholder="0,20" maxlength="6" data-clase="bonificacion"><span>%</span></div><p class="err"></p></div>
+            <div class="calc-p-nuestro" data-campo="nuestro"><label>Con Te Cubrimos</label><div class="calc-input"><input name="p_nuestro" inputmode="decimal" placeholder="0" maxlength="10" data-clase="dinero"><span data-unidad>€/año</span></div><p class="err"></p></div>
+            <button type="button" class="calc-quitar" aria-label="Quitar este seguro">&times;</button>
+          </div>
+        </template>
+        <datalist id="l-seguros">
+          <option value="Seguro de vida"></option><option value="Seguro de hogar"></option>
+          <option value="Protección de pagos"></option><option value="Seguro de salud"></option>
+          <option value="Seguro de decesos"></option><option value="Alarma"></option>
+        </datalist>
+      </form>
+
+      <aside class="calc-res" id="resultado" data-estado="vacio" aria-labelledby="t-resultado">
+        <span class="kicker"><span class="dot"></span>Resultado</span>
+        <p class="vh" role="status" data-salida="anuncio"></p>
+        <div>
+          <div data-bloque="vacio">
+            <h2 id="t-resultado" class="calc-res-t">Pon tus números y te lo decimos</h2>
+            <p>Con tu hipoteca y lo que te cuesta y te bonifica cada seguro sabrás cuánto vale tu bonificación. Con nuestro precio, si te compensa cambiar, seguro a seguro.</p>
+            <noscript><p><b>Para usar la calculadora, activa JavaScript</b> o pídenos que hagamos la cuenta contigo.</p></noscript>
+          </div>
+          <div data-bloque="datos" hidden>
+            <p class="calc-veredicto" data-salida="titulo"></p>
+            <p class="calc-cifra" data-salida="cifra"></p>
+            <p class="calc-sub" data-salida="sub"></p>
+            <p class="calc-parcial" data-salida="parcial" hidden></p>
+            <table class="calc-tabla" data-salida="tabla" hidden>
+              <caption>Lo que pagarías cada mes</caption>
+              <thead><tr><th scope="col"><span class="vh">Concepto</span></th><th scope="col">Con el banco</th><th scope="col">Con Te Cubrimos</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Tipo de interés</th><td data-salida="tipo-con"></td><td data-salida="tipo-sin"></td></tr>
+                <tr><th scope="row">Cuota de la hipoteca</th><td data-salida="cuota-con"></td><td data-salida="cuota-sin"></td></tr>
+                <tr><th scope="row">Seguros</th><td data-salida="seg-banco"></td><td data-salida="seg-nuestro"></td></tr>
+                <tr class="total"><th scope="row">Total al mes</th><td data-salida="total-banco"></td><td data-salida="total-nuestro"></td></tr>
+              </tbody>
+            </table>
+            <p class="calc-explica" data-salida="explica"></p>
+            <div class="calc-detalle" data-salida="detalle" hidden>
+              <p class="calc-detalle-t">Seguro a seguro</p>
+              <ul></ul>
+            </div>
+            <div class="calc-acciones">
+              <a class="btn btn-wa" data-accion="whatsapp" href="https://wa.me/34971881159" rel="noopener">Envíanoslo por WhatsApp</a>
+              <a class="btn btn-ghost" data-accion="llamar" href="#precio">Que me llaméis para revisarlo</a>
+              <button class="calc-link" type="button" data-accion="compartir">Compartir este cálculo</button>
+            </div>
+          </div>
+        </div>
+        <p class="calc-letra">Cálculo orientativo con cuota constante (sistema francés) y los precios de hoy. No es una oferta vinculante: lo que pierdes al cambiar depende de tu escritura.</p>
+      </aside>
+    </div>
+  </section>
+
+  <article class="article p-body">
+    <div class="wrap">
+      <div class="prose">
+        <h2>Cómo hacemos la cuenta</h2>
+<ol>
+<li><strong>Tu cuota de ahora.</strong> Con el capital que te queda, las mensualidades pendientes y el tipo que pagas, calculamos tu cuota con el sistema de cuota constante (el sistema francés, el más habitual en España).</li>
+<li><strong>Lo que vale cada bonificación.</strong> A tu tipo le sumamos la bonificación de cada seguro que pasarías a nosotros y volvemos a calcular la cuota: la diferencia es lo que pagarías de más cada mes. Los seguros que se quedan en el banco mantienen la suya.</li>
+<li><strong>Lo que te ahorras en seguros.</strong> A lo que pagas al banco le restamos lo que pagarías con nosotros por el mismo seguro.</li>
+<li><strong>El resultado, seguro a seguro.</strong> Probamos todas las combinaciones y te decimos cuál te sale mejor: cambiarlo todo, cambiar solo algunos seguros o seguir con el banco. Si gana el banco, te lo decimos igual, y también con qué precio te compensaría cambiar cada seguro.</li>
+</ol>
+<p>La cuenta usa los precios de hoy. El seguro de vida suele subir con la edad, en el banco y fuera, así que conviene repetirla en cada renovación.</p>
+<h2>Antes de cambiar</h2>
+<ul>
+<li><strong>Mira tu escritura.</strong> Ahí pone qué productos te rebajan el tipo, cuánto y qué pasa si los cancelas. En muchas hipotecas cada producto rebaja una parte por separado.</li>
+<li><strong>Seguro exigido o seguro bonificado.</strong> Si el banco te exige un seguro para darte la hipoteca, tiene que aceptar uno equivalente de otra compañía, no puede cobrarte por estudiarlo y aceptarlo no puede empeorar tu préstamo (artículo 17 de la Ley 5/2019). Si el seguro es opcional y a cambio te rebaja el tipo, lo que el Banco de España llama venta combinada, puedes cambiarlo, pero perderás esa rebaja: es justo lo que calcula esta herramienta.</li>
+<li><strong>Que la nueva póliza cubra lo mismo.</strong> Mismas coberturas y un capital suficiente, como mínimo lo que te queda por pagar.</li>
+<li><strong>No te quedes sin cobertura.</strong> No canceles el seguro del banco hasta tener la nueva póliza y, si tu préstamo lo exige, la aceptación del banco por escrito.</li>
+</ul>
+<p>Te lo explicamos con más detalle en <a href="/seguro-de-vida-hipoteca/">Seguro de vida para tu hipoteca</a> y en <a href="/noticias/seguro-vida-hipoteca-banco/">¿Es obligatorio contratar el seguro de vida del banco con la hipoteca?</a>.</p>
+<h2>Qué necesitas tener a mano</h2>
+<ul>
+<li><strong>El recibo de la hipoteca</strong> o la app del banco: el capital pendiente, la cuota y el tipo de interés.</li>
+<li><strong>La escritura</strong> o la oferta del banco: lo que te rebaja el tipo cada seguro.</li>
+<li><strong>Los recibos de tus seguros</strong>: lo que pagas por cada uno y cuándo se renuevan.</li>
+<li><strong>Nuestro precio</strong>: si aún no lo tienes, pídenoslo con el formulario de esta página. Comparamos varias aseguradoras y te damos el de una póliza equivalente a la que pide tu banco.</li>
+</ul>
+      </div>
+    </div>
+  </article>
+
+  <section class="calc-contacto" aria-labelledby="t-contacto">
+    <div class="wrap p-grid">
+      <div class="p-intro">
+        <span class="kicker"><span class="dot"></span>Te ayudamos</span>
+        <h2 class="sec-title" id="t-contacto">¿Hacemos la cuenta <em>contigo</em>?</h2>
+        <p class="lead">Te damos el precio de unos seguros equivalentes a los que pide tu banco, comparando varias aseguradoras, y revisamos tu escritura para saber qué bonificación pierdes de verdad.</p>
+        <ol class="p-pasos">
+          <li><span><b>Nos cuentas tu caso.</b> Capital, tipos y los seguros que tienes con el banco.</span></li>
+          <li><span><b>Comparamos varias aseguradoras.</b> Pólizas con las mismas coberturas que exige tu préstamo.</span></li>
+          <li><span><b>Te decimos si te compensa.</b> Y si es así, te ayudamos con el cambio sin quedarte sin cobertura.</span></li>
+        </ol>
+        <div class="actions p-actions">
+          <a class="btn btn-ghost" href="tel:+34971881159">Llamar 971 88 11 59</a>
+        </div>
+      </div>
+      <div class="p-form">
+        <form class="lead-form" id="pide-precio" method="post" action="#" novalidate
+      data-endpoint="" data-whatsapp="34971881159" data-email="info@servibroker.es"
+      data-telefono="971 88 11 59" aria-labelledby="precio">
+  <h2 id="precio">¿Lo revisamos <em>contigo</em>?</h2>
+  <p class="form-lead">Déjanos tus datos y te llamamos con el precio de unos seguros equivalentes a los de tu banco. Es gratis y sin compromiso.</p>
+
+  
+  <input type="hidden" name="producto" value="vida">
+  
+
+  <div class="field">
+    <label for="f-nombre">Nombre</label>
+    <input id="f-nombre" name="nombre" autocomplete="name" maxlength="80" required>
+    <p class="err" data-err="nombre"></p>
+  </div>
+  <div class="field">
+    <label for="f-telefono">Teléfono</label>
+    <input id="f-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required>
+    <p class="err" data-err="telefono"></p>
+  </div>
+  <div class="field">
+    <label for="f-email">Email <span class="opt">(opcional)</span></label>
+    <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120">
+    <p class="err" data-err="email"></p>
+  </div>
+  <div class="row2">
+    <div class="field">
+      <label for="f-edad">Edad</label>
+      <input id="f-edad" name="edad" inputmode="numeric" maxlength="3" placeholder="Ej.: 42">
+      <p class="err" data-err="edad"></p>
+    </div>
+    <div class="field">
+      <label for="f-cp">Código postal</label>
+      <input id="f-cp" name="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="Ej.: 28001">
+      <p class="err" data-err="cp"></p>
+    </div>
+  </div>
+  
+  
+  <div class="field" data-solo="vida">
+    <label for="f-capital">Capital que buscas</label>
+    <select id="f-capital" name="capital">
+      <option value="">Elige…</option>
+      <option>50.000 €</option><option>100.000 €</option><option>150.000 €</option><option>200.000 €</option>
+      <option>300.000 € o más</option><option>No lo sé, ayudadme a calcularlo</option>
+    </select>
+  </div>
+  
+  <div class="field">
+    <label for="f-horario">¿Cuándo te llamamos?</label>
+    <select id="f-horario" name="horario">
+      <option>Cuando podáis</option><option>Por la mañana</option><option>Por la tarde</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="f-comentario">¿Algo más? <span class="opt">(opcional)</span></label>
+    <textarea id="f-comentario" name="comentario" rows="3" maxlength="600"
+              placeholder="Por ejemplo: ya tengo un seguro y quiero comparar. No escribas datos de salud."></textarea>
+  </div>
+
+  <div class="hp" aria-hidden="true"><label>No rellenes este campo <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+  <input type="hidden" name="origen" value="">
+  <input type="hidden" name="asunto" value="Hola, quiero revisar los seguros de mi hipoteca.">
+  <input type="hidden" name="_subject" value="Solicitud de precio desde tecubrimos.com">
+
+  <label class="check"><input type="checkbox" name="privacidad" value="sí" required>
+    <span>He leído la <a href="#info-datos">información sobre protección de datos</a> y quiero que me contactéis para darme precio.</span></label>
+  <p class="err" data-err="privacidad"></p>
+  <label class="check"><input type="checkbox" name="comunicaciones" value="sí">
+    <span>Quiero recibir novedades y ofertas de seguros por email o teléfono <span class="opt">(opcional)</span>.</span></label>
+
+  <button class="btn btn-primary" type="submit">Enviar por WhatsApp <span class="arr">&rarr;</span></button>
+  <button class="btn-alt" type="button" data-alt="email">Prefiero enviarlo por email</button>
+  <p class="form-fine">Se abrirá WhatsApp con tus datos ya escritos: solo tendrás que enviarlo. ¿Prefieres hablar ya? <a href="tel:+34971881159">971 88 11 59</a></p>
+  <div class="form-status" role="status" aria-live="polite"></div>
+
+  <details class="rgpd" id="info-datos">
+    <summary>Información básica sobre protección de datos</summary>
+    <p><b>Responsable:</b> Servibroker Perelló Correduría de Seguros, S.L. (CIF B07775638). <b>Finalidad:</b> atender tu solicitud y prepararte un presupuesto y, solo si lo marcas, enviarte información comercial de seguros. <b>Legitimación:</b> tu solicitud de presupuesto y, para las comunicaciones comerciales, tu consentimiento. <b>Destinatarios:</b> las aseguradoras a las que pidamos precio para ti, cuando sea necesario. No se ceden datos a terceros con otros fines. Si envías la solicitud por WhatsApp o por email, el mensaje pasa por ese servicio. <b>Derechos:</b> acceso, rectificación, supresión, oposición, limitación y portabilidad, escribiendo a <a href="mailto:info@servibroker.es">info@servibroker.es</a>. <b>Más información:</b> <a href="https://servibroker.es/politica-de-privacidad/" rel="noopener" target="_blank">política de privacidad</a>.</p>
+  </details>
+</form>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="t-faq">
+    <div class="wrap">
+      <span class="kicker"><span class="dot"></span>Preguntas frecuentes</span>
+      <h2 class="sec-title" id="t-faq">Bonificación de la hipoteca: lo que más nos preguntáis</h2>
+      
+      <details>
+        <summary>¿Qué es la bonificación de la hipoteca?</summary>
+        <div class="answer">Es la rebaja del tipo de interés que te hace el banco si contratas o mantienes otros productos con él: seguros, nómina, tarjetas… Puedes tener la hipoteca sin ellos, pero con un tipo más alto. Si dejas uno de esos productos, puedes perder la parte de la rebaja que te daba.</div>
+      </details>
+      
+      <details>
+        <summary>¿Dónde veo cuánto me bonifica cada seguro?</summary>
+        <div class="answer">En la escritura del préstamo, normalmente en la cláusula de intereses o de bonificaciones, o en la oferta del banco. Suele venir la rebaja de cada producto, por ejemplo 0,20 puntos por el seguro de vida y 0,10 por el de hogar. Si te lo dan en puntos básicos («20» o «10»), escríbelo así y lo pasamos a 0,20 % y 0,10 %.</div>
+      </details>
+      
+      <details>
+        <summary>¿Pongo también la nómina u otros productos que no son seguros?</summary>
+        <div class="answer">No hace falta. Si los mantienes, su bonificación no cambia y ya está incluida en el tipo que pagas. Pon solo los seguros que podrías cambiar.</div>
+      </details>
+      
+      <details>
+        <summary>Mi hipoteca es variable, ¿qué tipo pongo?</summary>
+        <div class="answer">El que pagas ahora: el Euríbor de tu última revisión más tu diferencial, ya con tus bonificaciones. Cada bonificación que pierdas se suma a ese tipo, así que la cuenta vale igual.</div>
+      </details>
+      
+      <details>
+        <summary>¿Y si solo quiero cambiar uno de los seguros?</summary>
+        <div class="answer">Pon nuestro precio solo en ese: los seguros sin nuestro precio se quedan en el banco y mantienes su bonificación. Además, la calculadora prueba todas las combinaciones y te dice, seguro a seguro, cuáles te compensa cambiar.</div>
+      </details>
+      
+      <details>
+        <summary>¿Guardáis los datos que pongo?</summary>
+        <div class="answer">No. La cuenta se hace en tu navegador y no se envía a ningún sitio. Solo nos llega lo que tú decidas mandarnos por WhatsApp o con el formulario.</div>
+      </details>
+      
+      <details>
+        <summary>¿Cómo consigo vuestro precio?</summary>
+        <div class="answer">Pídenoslo con el formulario de esta página, por WhatsApp o por teléfono. Con las condiciones que exige tu banco, comparamos varias aseguradoras y te damos el precio de una póliza equivalente, sin compromiso. Mientras tanto, deja nuestro precio en blanco: la calculadora te dice con qué precio te compensaría cambiar cada seguro.</div>
+      </details>
+      
+      <section class="sources" aria-labelledby="t-fuentes">
+        <h2 id="t-fuentes">Fuentes</h2>
+        <ul>
+          <li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814" rel="noopener" target="_blank">Ley 5/2019, reguladora de los contratos de crédito inmobiliario, artículo 17 (BOE, texto consolidado)</a></li>
+          <li><a href="https://clientebancario.bde.es/pcb/es/blog/venta-cruzada.html" rel="noopener" target="_blank">Banco de España, Portal del Cliente Bancario: «Y también un seguro: así es la venta cruzada»</a></li>
+          
+        </ul>
+      </section>
+      <p class="note">Herramienta orientativa, revisada el 17/12/2026. No sustituye a la lectura de tu escritura ni es asesoramiento financiero: antes de cancelar un seguro, confirma qué bonificación pierdes.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="../assets/logo.svg" alt="Te Cubrimos" width="264" height="46">
+    <div class="legal">
+      <p><strong>Te Cubrimos</strong> es una marca comercial de <strong>Servibroker Perelló Correduría de Seguros, S.L.</strong>, correduría de seguros · CIF B07775638 · C/ Bisbe Llompart, 40 · 07300 Inca (Illes Balears).</p>
+      <p>Inscrita en el Registro Administrativo de Distribuidores de Seguros y Reaseguros de las Illes Balears con la clave <strong>IBS050MA</strong> · Registro Mercantil de Illes Balears, T 1367, F 135, S 8, H PM 23498.</p>
+      <p>Servicio de atención al cliente: Servicio de Atención al Cliente de Aunna Asociación · C/ Doctor Fleming, 53 · 28036 Madrid · atencionalcliente@aunnaasociacion.es.</p>
+      <p>La información de esta página es orientativa y no constituye una oferta vinculante. Coberturas, carencias y precios dependen de cada aseguradora y de la póliza contratada.</p>
+      <nav aria-label="Información legal">
+        <a href="../seguro-de-salud/">Seguro de salud</a>
+        <a href="../seguro-de-salud-autonomos/">Salud para autónomos</a>
+        <a href="../seguro-de-salud-empresas/">Salud para empresas</a>
+        <a href="../seguro-de-vida/">Seguro de vida</a>
+        <a href="../seguro-de-vida-hipoteca/">Vida para tu hipoteca</a>
+        <a href="../seguro-de-decesos/">Seguro de decesos</a>
+        <a href="../calculadora-bonificacion-hipoteca/">Calculadora de la hipoteca</a>
+        <a href="../presupuesto/">Pide tu precio</a>
+        <a href="../correduria-de-seguros-mallorca/">Quiénes somos</a>
+        <a href="../noticias/">Noticias y guías</a>
+        <a href="https://servibroker.es/aviso-legal/">Aviso legal</a>
+        <a href="https://servibroker.es/politica-de-privacidad/">Privacidad</a>
+        <a href="https://servibroker.es/politica-de-cookies/">Cookies</a>
+        <a href="mailto:info@servibroker.es">info@servibroker.es</a>
+        <a href="https://servibroker.es">servibroker.es</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a class="btn btn-primary" href="#resultado">Ver resultado</a>
+  <a class="btn btn-wa" href="https://wa.me/34971881159?text=Hola%2C%20vengo%20de%20tecubrimos.com%20y%20quiero%20informaci%C3%B3n%20sobre%20seguros.">WhatsApp</a>
+  <a class="btn btn-dark" href="tel:+34971881159" aria-label="Llamar al 971 88 11 59">Llamar</a>
+</div>
+
+<script>
+/* Pasa los parámetros UTM con los que llega la visita (p. ej. desde la bio de Instagram)
+   a todos los enlaces del portal, para medir qué ventas vienen de Te Cubrimos. */
+(function () {
+  var incoming = new URLSearchParams(window.location.search);
+  var keys = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "fbclid"];
+  document.querySelectorAll("a[data-portal]").forEach(function (a) {
+    try {
+      var url = new URL(a.getAttribute("href"), window.location.href);
+      keys.forEach(function (k) {
+        var v = incoming.get(k);
+        if (v && k !== "utm_campaign" && k !== "utm_content") url.searchParams.set(k, v);
+      });
+      var camp = incoming.get("utm_campaign");
+      if (camp) url.searchParams.set("utm_term", camp);
+      a.setAttribute("href", url.toString());
+    } catch (e) {}
+  });
+})();
+</script>
+<script src="../assets/formulario.js" defer></script>
+<script src="../assets/calculadora-hipoteca.js" defer></script>
+</body>
+</html>
