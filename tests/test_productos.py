@@ -94,6 +94,9 @@ def test_build_site_renders_product_pages_and_form(settings, tmp_path):
     assert '<meta name="robots" content="noindex, follow">' in general
     assert 'name="producto" value="salud" required' in general
     assert "/presupuesto/" not in sitemap
+    # Un botón por producto (no uno por página: autónomos, empresas e hipoteca son del mismo producto)
+    assert re.findall(r'class="btn btn-ghost" data-portal="(\w+)"', general) == ["salud", "vida", "decesos"]
+    assert "Salud para autónomos" in general and "Vida para tu hipoteca" in general
 
     portada = (out / "index.html").read_text(encoding="utf-8")
     assert 'href="seguro-de-salud/"' in portada and 'href="presupuesto/"' in portada
