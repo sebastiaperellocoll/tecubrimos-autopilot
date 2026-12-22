@@ -1,6 +1,7 @@
 # Ejecútalo a mano (Actions → Comprobar cuenta de Instagram → Run workflow) tras guardar el token:
 # te dice si el token funciona, tu IG_USER_ID, cuántas publicaciones llevas en 24 h y si Meta
-# puede descargar las piezas desde la web (prepara un contenedor de prueba, sin publicar nada).
+# puede descargar las piezas desde la web (prepara un contenedor de prueba, sin publicar nada), y
+# también la historia con enlace del próximo reel (otro contenedor de prueba, tampoco se publica).
 name: Comprobar cuenta de Instagram
 
 on:

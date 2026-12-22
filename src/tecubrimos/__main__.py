@@ -358,6 +358,28 @@ def cmd_probar_meta(args) -> int:
         return 1
     print(f"✓ Meta descarga bien las piezas desde la web: {url}")
     print(f"  Contenedor de prueba {cid}: no se publica y Meta lo descarta solo.")
+    # Historias: el vídeo con enlace del próximo reel, preparado como historia sin publicarlo.
+    from .links import story_link
+    from .publisher import story_url
+
+    hechas = State.load(s.state_file).published_ids()
+    reel = post if post.formato == "reel" else next_post(posts, hechas, date.today(), ("reel",))
+    try:
+        info = story_link(reel, s.brand) if reel else None
+    except ValueError as exc:
+        print(f"✗ {exc}")
+        return 1
+    if info:
+        surl = story_url(reel, s.public_base_url)
+        try:
+            sid = client.create_story_video(surl)
+            client.wait_ready(sid, timeout=600, interval=10)
+        except InstagramError as exc:
+            print(f"✗ Meta no pudo preparar la historia {surl}: {exc}")
+            print("  (Instagram solo deja publicar historias por la API a las cuentas de tipo Empresa.)")
+            return 1
+        print(f"✓ Historias: Meta prepara bien {surl} (enlace {info['texto']}).")
+        print(f"  Contenedor de prueba {sid}: no se publica y Meta lo descarta solo.")
     return 0
 
 
