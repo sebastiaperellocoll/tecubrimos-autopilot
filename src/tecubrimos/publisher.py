@@ -159,7 +159,9 @@ def publish_post(settings: Settings, post: Post, hashtags: dict, *, client: Inst
                  dry_run: bool = False, http: Any = None, verify_urls: bool = True) -> tuple[str, str | None, str]:
     """Publica una pieza concreta. Devuelve (media_id, permalink, caption). La historia de los reels va
     aparte (publish_story_for), cuando el reel ya está apuntado en el registro."""
-    caption = build_caption(post, settings.brand, hashtags)
+    from .comentarios import operativos
+
+    caption = build_caption(post, settings.brand, hashtags, comentarios=operativos(settings))
     probs = caption_problems(caption)
     if probs:
         raise ValueError(f"[{post.id}] " + "; ".join(probs))

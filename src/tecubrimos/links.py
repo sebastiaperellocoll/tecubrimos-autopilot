@@ -88,7 +88,7 @@ def story_link(post, brand: dict) -> dict | None:
     if not cfg.get("activa") or propia is False or post.formato not in (cfg.get("formatos") or ["reel"]):
         return None
     propia = propia if isinstance(propia, dict) else {}
-    ruta = str(propia.get("enlace") or (cfg.get("enlace") or {}).get(post.producto) or "").strip()
+    ruta = ruta_enlace(post, brand)
     enlaces = short_links(brand)
     if ruta not in enlaces:
         raise ValueError(f"[{post.id}] historia: no hay enlace corto «{ruta or '?'}» en enlaces_cortos")
@@ -96,3 +96,27 @@ def story_link(post, brand: dict) -> dict | None:
     pista = str(propia.get("pista") or cfg.get("pista") or "").replace("{palabra}", palabra).strip()
     return {"ruta": ruta, "texto": short_link_text(brand, ruta), "destino": enlaces[ruta],
             "palabra": palabra, "pista": pista or None}
+
+
+def ruta_enlace(post, brand: dict) -> str:
+    """Enlace corto que corresponde a una pieza: el de «historia: {enlace: …}» o el de su producto
+    (historias.enlace en config/brand.yaml). Vale para cualquier formato, vaya o no a historias."""
+    propia = post.raw.get("historia")
+    propia = propia if isinstance(propia, dict) else {}
+    cfg = brand.get("historias") or {}
+    return str(propia.get("enlace") or (cfg.get("enlace") or {}).get(post.producto) or "").strip()
+
+
+def enlace_directo(post, brand: dict, medio: str = "mensaje") -> str | None:
+    """URL completa, para tocar, al tarificador de la pieza (o a su página de pedir precio), marcada con
+    el medio por el que llega (utm_medium o «desde»). None si la pieza no tiene enlace corto."""
+    raw = str((brand.get("enlaces_cortos") or {}).get(ruta_enlace(post, brand)) or "").strip()
+    if not raw:
+        return None
+    if raw.startswith("portal:"):
+        return portal_url(brand, raw.split(":", 1)[1].strip(), medium=medio, content=post.id)
+    web = str(brand.get("marca", {}).get("web") or "").rstrip("/")
+    parts = urlsplit(f"{web}/{raw.lstrip('/')}")
+    query = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True) if k != "desde"]
+    query.append(("desde", f"{medio}-{post.id}"))
+    return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query), parts.fragment))

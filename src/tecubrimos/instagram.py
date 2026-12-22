@@ -242,6 +242,36 @@ class InstagramClient:
     def whoami(self) -> dict:
         return self._request("GET", self.ig_user_id, {"fields": "id,username"})
 
+    # ── Comentarios y mensajes (comenta PRECIO → enlace por mensaje directo) ──
+    def permissions(self) -> list[str] | None:
+        """Permisos concedidos al token. Solo se pueden consultar con tokens de Facebook («EAA…»):
+        con los de Instagram Login devuelve None (no se sabe hasta probar)."""
+        if self.host != "graph.facebook.com":
+            return None
+        data = self._request("GET", "me/permissions")
+        return [str(p.get("permission")) for p in data.get("data", []) if p.get("status") == "granted"]
+
+    def comments(self, media_id: str, limit: int = 300) -> list[dict]:
+        """Comentarios de primer nivel de una publicación (las respuestas van aparte)."""
+        out: list[dict] = []
+        path: str | None = f"{media_id}/comments"
+        params: dict | None = {"fields": "id,text,timestamp,username,from", "limit": 50}
+        while path and len(out) < limit:
+            data = self._request("GET", path, params)
+            out += data.get("data", [])
+            path, params = (data.get("paging") or {}).get("next"), None
+        return out
+
+    def private_reply(self, comment_id: str, text: str) -> dict:
+        """Mensaje directo a quien escribió el comentario (uno por comentario y en los 7 días siguientes).
+        En los mensajes, a diferencia de las publicaciones, los enlaces sí se pueden tocar."""
+        return self._request("POST", f"{self.ig_user_id}/messages", {
+            "recipient": json.dumps({"comment_id": comment_id}),
+            "message": json.dumps({"text": text}, ensure_ascii=False)})
+
+    def reply_comment(self, comment_id: str, message: str) -> str:
+        return self._request("POST", f"{comment_id}/replies", {"message": message})["id"]
+
     def me(self) -> dict:
         """Con «Instagram Login»: devuelve user_id y username del token (para rellenar IG_USER_ID)."""
         return self._request("GET", "me", {"fields": "user_id,username"})

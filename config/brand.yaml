@@ -78,6 +78,28 @@ historias:
   pista: "Escríbelo en el navegador o respóndenos «{palabra}»"
   segundos_cierre_extra: 1.5
 
+# COMENTA «PRECIO» → ENLACE POR MENSAJE: Instagram no deja que los enlaces de las publicaciones y los reels
+#   se puedan tocar (solo pagando Meta One Advanced, y poniéndolos a mano desde la app). En los mensajes
+#   directos, sí. Quien comenta una de estas palabras en una publicación de los últimos 7 días recibe por
+#   mensaje el enlace directo al tarificador del producto de esa publicación, y se le contesta en público.
+#   El flujo «Contestar comentarios» lo revisa cada 15 minutos. La invitación a comentar solo sale en los
+#   textos cuando está comprobado que funciona: el token necesita los permisos instagram_manage_comments
+#   e instagram_manage_messages. {accion} y {enlace} se rellenan según la publicación.
+comentarios:
+  activa: true
+  palabras: ["precio", "precios", "info", "informacion", "enlace", "link", "cotizar", "presupuesto"]
+  llamada: "💬 Comenta PRECIO y te mandamos por mensaje el enlace directo para calcular tu precio."
+  mensaje: "¡Hola! 👋 Aquí tienes el enlace directo para {accion}:\n{enlace}\n\nSi prefieres que te llamemos, contéstanos aquí con tu teléfono. Te Cubrimos, de Servibroker Perelló Correduría de Seguros."
+  respuesta_publica: "¡Te lo hemos mandado por mensaje! 📩"
+  dias: 7
+  acciones:       # según el enlace corto de la publicación (historias.enlace o «historia: {enlace}»)
+    salud: "calcular tu precio del seguro de salud"
+    vida: "calcular tu precio del seguro de vida"
+    decesos: "calcular tu precio del seguro de decesos"
+    baja: "pedir tu precio del seguro de baja laboral"
+    precio: "pedir tu precio"
+    hipoteca: "hacer la cuenta de tu hipoteca con nuestra calculadora"
+
 # ⚠ FORMULARIO «PIDE TU PRECIO» DE LA WEB (páginas de producto y /presupuesto/)
 #   endpoint: dirección del servicio que recibe las solicitudes (por ejemplo, el enlace de un
 #   formulario de Formspree, «https://formspree.io/f/…», o el de tu CRM). Es pública: nunca pongas

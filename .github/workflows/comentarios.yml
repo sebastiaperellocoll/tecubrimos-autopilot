@@ -1,0 +1,54 @@
+# Comenta PRECIO → enlace por mensaje. Instagram no deja que los enlaces de las publicaciones se puedan
+# tocar, pero en los mensajes directos sí: cada 15 minutos se revisan los comentarios de las publicaciones
+# de los últimos 7 días y, a quien escribe la palabra clave (config/brand.yaml → comentarios), se le manda
+# por mensaje el enlace directo al tarificador del producto de esa publicación. No publica nada nuevo.
+name: Contestar comentarios
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # GitHub puede retrasarlo unos minutos
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: comentarios
+  cancel-in-progress: false
+
+jobs:
+  comentarios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-publish.txt
+
+      - name: Instalar dependencias
+        run: pip install -r requirements-publish.txt
+
+      - name: Contestar comentarios con el enlace
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          PUBLIC_BASE_URL: ${{ vars.PUBLIC_BASE_URL }}
+        run: PYTHONPATH=src python -m tecubrimos comentarios
+
+      - name: Guardar lo atendido
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain state/comentarios.json)" ]; then
+            git config user.name "tecubrimos-autopilot"
+            git config user.email "tecubrimos-autopilot@users.noreply.github.com"
+            git add state/comentarios.json
+            git commit -m "Comentarios atendidos [skip ci]"
+            for intento in 1 2 3; do
+              git pull --rebase --autostash && git push && break
+              sleep 5
+            done
+          fi

@@ -41,7 +41,7 @@ def cmd_check(args) -> int:
     catalog = load_clips(s)
     errors = validate_posts(posts, hashtags, clips=catalog) + validate_clips(catalog)
     for p in posts:
-        cap = build_caption(p, s.brand, hashtags)
+        cap = build_caption(p, s.brand, hashtags, comentarios=True)   # la versión más larga
         errors += [f"[{p.id}] {e}" for e in caption_problems(cap)]
     for key in ("salud", "vida", "decesos", "cita", "general"):
         try:
@@ -196,7 +196,9 @@ def cmd_caption(args) -> int:
     if args.post_id not in posts:
         print(f"No existe «{args.post_id}»", file=sys.stderr)
         return 1
-    cap = build_caption(posts[args.post_id], s.brand, load_yaml(s.hashtags_file))
+    from .comentarios import operativos
+
+    cap = build_caption(posts[args.post_id], s.brand, load_yaml(s.hashtags_file), comentarios=operativos(s))
     print(cap)
     print(f"\n— {len(cap)} caracteres")
     return 0
@@ -298,6 +300,39 @@ def cmd_musica(args) -> int:
     return 0
 
 
+def _cuenta_comentarios(s, client) -> None:
+    """Permisos para «comenta PRECIO → enlace por mensaje» y cómo va."""
+    from .comentarios import PERMISOS, EstadoComentarios, estado_path
+    from .instagram import InstagramError
+
+    try:
+        permisos = client.permissions()
+    except InstagramError as exc:
+        permisos = None
+        print(f"  No se pudieron consultar los permisos del token: {exc}")
+    if permisos is not None:
+        print("  Permisos del token: " + ", ".join(sorted(permisos)))
+        faltan = [p for p in PERMISOS if p not in permisos]
+        if faltan:
+            print("  ✗ Contestar comentarios con el enlace por mensaje: faltan " + ", ".join(faltan)
+                  + ". Genera un token nuevo con esos permisos y pégalo en IG_ACCESS_TOKEN.")
+        else:
+            print("  ✓ El token puede leer comentarios y contestar por mensaje.")
+    est = EstadoComentarios.load(estado_path(s))
+    estado = "funciona" if est.operativo else "aún no comprobado" if est.comprobado is None else "no funciona"
+    print(f"  Comenta PRECIO → enlace por mensaje: {estado}" + (f" ({est.aviso})" if est.aviso else ""))
+
+
+def cmd_comentarios(args) -> int:
+    """Contesta por mensaje, con el enlace del tarificador, a quien comenta la palabra clave."""
+    from .comentarios import responder
+
+    s = _settings(args)
+    for line in responder(s, datetime.now(tz(s.schedule))):
+        print(line)
+    return 0
+
+
 def cmd_cuenta(args) -> int:
     """Comprueba el token y muestra el IG_USER_ID y el uso del límite de publicación."""
     from .instagram import InstagramError
@@ -321,6 +356,7 @@ def cmd_cuenta(args) -> int:
             used = item.get("quota_usage")
             total = (item.get("config") or {}).get("quota_total")
             print(f"  Publicaciones por API en las últimas 24 h: {used} de {total}")
+        _cuenta_comentarios(s, client)
     except InstagramError as exc:
         print(f"✗ {exc}")
         if exc.code == 190:
@@ -466,6 +502,9 @@ def main(argv: list[str] | None = None) -> int:
 
     p = sub.add_parser("cuenta", help="comprueba el token, muestra tu IG_USER_ID y el límite de publicación")
     p.set_defaults(func=cmd_cuenta)
+
+    p = sub.add_parser("comentarios", help="manda por mensaje el enlace del tarificador a quien comenta PRECIO")
+    p.set_defaults(func=cmd_comentarios)
 
     p = sub.add_parser("probar-meta", help="comprueba que Meta descarga las piezas de la web (sin publicar nada)")
     p.add_argument("pieza", nargs="?", default=None, help="id de la pieza (por defecto, la siguiente de la cola)")
