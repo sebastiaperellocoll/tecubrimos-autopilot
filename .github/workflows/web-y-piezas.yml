@@ -23,7 +23,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60   # la primera vez que cambia una plantilla se rehacen todas las piezas y sus historias
     steps:
       - uses: actions/checkout@v4
 
