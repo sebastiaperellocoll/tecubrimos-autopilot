@@ -461,6 +461,6 @@ clips:
     autor: Monstera Production
     pagina: https://www.pexels.com/video/a-person-opening-a-box-5900273/
     archivo: https://videos.pexels.com/video-files/5900273/5900273-uhd_1440_2732_30fps.mp4
-    inicio: 1
-    descripcion: Manos abriendo una caja de regalo envuelta en papel kraft con lazo (vertical; sin caras; en los primeros 5 s no se ve la tarjeta de dentro).
+    inicio: 0
+    descripcion: Manos abriendo una caja de regalo envuelta en papel kraft con lazo (vertical; sin caras). Hacia el segundo 6 se abre la caja y se lee «Thank you» en una tarjeta, así que se usa desde el principio y como mucho 5,5 s.
     productos: [salud, marca]
