@@ -224,6 +224,17 @@ class InstagramClient:
         mid = self.publish_container(cid)
         return PublishResult(mid, None, cid)
 
+    def create_story_video(self, video_url: str) -> str:
+        # La API no admite pegatinas en las historias (ni la de enlace): el enlace va escrito en el vídeo.
+        params = {"media_type": "STORIES", "video_url": video_url, **self._ai()}
+        return self._request("POST", f"{self.ig_user_id}/media", params)["id"]
+
+    def publish_story_video(self, video_url: str) -> PublishResult:
+        cid = self.create_story_video(video_url)
+        self.wait_ready(cid, timeout=600, interval=10)
+        mid = self.publish_container(cid)
+        return PublishResult(mid, None, cid)
+
     # ── Utilidades ───────────────────────────────────────────
     def publishing_limit(self) -> dict:
         return self._request("GET", f"{self.ig_user_id}/content_publishing_limit", {"fields": "config,quota_usage"})

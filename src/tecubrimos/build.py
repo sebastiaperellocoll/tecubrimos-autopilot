@@ -19,7 +19,7 @@ from xml.sax.saxutils import escape as xml_escape
 from .articles import Article, load_articles, published, related, today_madrid, validate_articles
 from .config import Settings, load_yaml
 from .content import Post, load_posts, validate_posts
-from .links import portal_url
+from .links import portal_url, short_links
 from .productos import (PAGINAS_FIJAS, Producto, casos, load_paginas, load_productos, principales,
                         validate_paginas, validate_productos)
 from .render import Renderer
@@ -174,6 +174,47 @@ def avisos_portada(legales, posts: list[Post], today) -> list[dict]:
         avisos.append({"texto": str(m["aviso"]).strip(), "bases": lg.url_path,
                        "enlace": str(m.get("aviso_enlace") or ""), "desde": _iso(m.get("aviso_desde")), "hasta": hasta})
     return avisos
+
+
+# Direcciones de la web que ningún enlace corto puede ocupar (carpetas que ya existen en dist/).
+RUTAS_RESERVADAS = frozenset({"assets", "media", "noticias", "presupuesto", "sitemap", "robots"})
+
+
+def enlaces_cortos_web(brand: dict, paginas: set[str]) -> dict[str, str]:
+    """Enlaces cortos de config/brand.yaml comprobados contra la web: que no pisen ninguna página y que
+    los que llevan a una página de la web lleven a una que existe."""
+    enlaces = short_links(brand)
+    errores = []
+    for ruta, destino in enlaces.items():
+        if ruta in paginas or ruta in RUTAS_RESERVADAS:
+            errores.append(f"enlaces_cortos.{ruta}: ya hay una página de la web con esa dirección")
+        if destino.startswith("/"):
+            primero = destino[1:].split("?")[0].split("#")[0].split("/")[0]
+            if primero not in paginas:
+                errores.append(f"enlaces_cortos.{ruta}: la web no tiene la página «{primero}/»")
+    if errores:
+        raise ValueError("Hay errores en enlaces_cortos (config/brand.yaml):\n  - " + "\n  - ".join(errores))
+    return enlaces
+
+
+def pagina_redireccion(destino: str) -> str:
+    """Página mínima que lleva al destino nada más abrirse (GitHub Pages no hace redirecciones)."""
+    from html import escape
+
+    d = escape(destino, quote=True)
+    js = json.dumps(destino).replace("</", "<\\/")
+    return (
+        '<!doctype html>\n<html lang="es"><head><meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
+        "<title>Te Cubrimos</title>\n"
+        '<meta name="robots" content="noindex,follow">\n'
+        f'<meta http-equiv="refresh" content="0; url={d}">\n'
+        f"<script>location.replace({js});</script>\n"
+        "<style>body{font:18px/1.5 system-ui,-apple-system,sans-serif;background:#FBF5EC;color:#1C2431;"
+        "display:grid;place-items:center;min-height:90vh;margin:0;padding:0 24px;text-align:center}"
+        "a{color:#B7471F;font-weight:600}</style>\n"
+        f'</head><body><p>Un momento, te llevamos…<br><a href="{d}">Si no se abre, toca aquí</a></p></body></html>\n'
+    )
 
 
 def ofertas_portada(settings: Settings, today, paginas: set[str]) -> list[dict]:
@@ -375,6 +416,11 @@ def build_site(settings: Settings, out: Path, today=None) -> Path:
             **common, root="../", seccion="legal", pg=lg, url=url, schema=schema,
             producto="", sticky_href="../presupuesto/"), encoding="utf-8")
 
+    # Enlaces cortos (tecubrimos.com/salud…): los que salen escritos en las historias. Fuera del sitemap.
+    for ruta, destino in enlaces_cortos_web(brand, validos | {lg.slug for lg in legales}).items():
+        (out / ruta).mkdir(parents=True, exist_ok=True)
+        (out / ruta / "index.html").write_text(pagina_redireccion(destino), encoding="utf-8")
+
     # Página de error 404 (GitHub Pages la sirve para cualquier dirección que no exista)
     (out / "404.html").write_text(env.get_template("404.html.j2").render(**common, root="/", seccion="404"),
                                   encoding="utf-8")
@@ -508,8 +554,10 @@ def _digest(post: Post, settings: Settings, catalog: dict | None = None) -> str:
     for f in sorted(settings.templates_dir.glob("*")):
         h.update(f.read_bytes())
     h.update((settings.root / "config" / "brand.yaml").read_bytes())
+    h.update((Path(__file__).parent / "render.py").read_bytes())
     if post.formato == "reel":
         h.update((Path(__file__).parent / "video.py").read_bytes())
+        h.update((Path(__file__).parent / "links.py").read_bytes())   # enlace de la versión para historias
         clip_ids = [str(s.data["clip"]) for s in post.slides if s.data.get("clip")]
         if clip_ids:
             catalog = catalog if catalog is not None else load_clips(settings)

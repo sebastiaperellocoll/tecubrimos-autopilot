@@ -13,6 +13,7 @@ from PIL import Image
 from .clips import available, load_clips
 from .config import Settings
 from .content import Post
+from .links import story_link
 
 DEFAULT_BG = {
     "portada": "claro",
@@ -98,6 +99,7 @@ class RenderResult:
     post_id: str
     images: list[Path]          # JPEG listos para Instagram (en orden)
     video: Path | None = None   # MP4 si es un reel
+    story: Path | None = None   # MP4 de la historia (el reel con el enlace corto escrito) si va a historias
     cover: Path | None = None   # portada del reel
     warnings: list[str] | None = None   # problemas que hay que corregir (texto que no cabe…)
     notes: list[str] | None = None      # avisos informativos (p. ej. falta un vídeo y se usa el fondo de marca)
@@ -148,18 +150,28 @@ class Renderer:
                 self._pw.stop()
 
     # ── HTML ──────────────────────────────────────────────────
-    def slide_html(self, post: Post, index: int, bg: str, con_video: bool = False) -> str:
+    def slide_html(self, post: Post, index: int, bg: str, con_video: bool = False,
+                   historia: dict | None = None) -> str:
+        """HTML de una diapositiva. Con `historia` (ver links.story_link) es la versión para historias:
+        el enlace corto va arriba en lugar del producto y, en el cierre, en el botón."""
         slide = post.slides[index]
         dark = bg in ("oscuro", "color", "video")
         product = post.producto
         pill = None
         if product != "marca":
             pill = self.brand["productos"][product]["nombre"]
+        data = dict(slide.data)
+        if historia:
+            pill = historia["texto"]
+            if slide.template == "cta" and index == len(post.slides) - 1:
+                data["boton"] = historia["texto"]
+                if historia.get("pista"):
+                    data["pista"] = historia["pista"]
         tpl = self.env.get_template(f"{slide.template}.html.j2")
         return tpl.render(
             post=post,
             slide=slide,
-            s=_Obj(slide.data),
+            s=_Obj(data),
             brand=self.brand,
             theme=theme_for(product, self.brand),
             bg=bg,
@@ -167,6 +179,7 @@ class Renderer:
             index=index + 1,
             total=len(post.slides) if post.formato == "carrusel" else 1,
             pill=pill,
+            pill_url=bool(historia),
             logo=Markup(self.logo_light if dark else self.logo_dark),
             legal=self.brand["legal"]["pie_imagen"],
             fonts=self.settings.fonts_dir.resolve().as_uri(),
@@ -206,6 +219,32 @@ class Renderer:
             specs.append(spec)
         return specs, notes
 
+    def _render_story(self, post: Post, out_dir: Path, bgs: list[str], specs: list, durations: list[float],
+                      historia: dict, warnings: list[str]) -> Path:
+        """historia.mp4: el mismo montaje que el reel, con el enlace corto escrito (la API de Instagram no
+        deja poner la pegatina de enlace) y el cierre un poco más largo para que dé tiempo a apuntarlo."""
+        from .video import make_reel
+
+        tmp = out_dir / "_historia"
+        tmp.mkdir(parents=True, exist_ok=True)
+        pngs: list[Path] = []
+        try:
+            for i in range(len(post.slides)):
+                png = tmp / f"{i + 1:02d}.png"
+                html = self.slide_html(post, i, bgs[i], con_video=any(specs), historia=historia)
+                if not self._shoot(html, post.size, png, transparent=bgs[i] == "video"):
+                    warnings.append(f"[{post.id}] historia: la diapositiva {i + 1} no cabe ni reduciendo el texto")
+                pngs.append(png)
+            extra = float((self.brand.get("historias") or {}).get("segundos_cierre_extra") or 0)
+            durs = list(durations)
+            if post.slides[-1].template == "cta":
+                durs[-1] += extra
+            story = out_dir / "historia.mp4"
+            make_reel(pngs, story, clips=specs, durations=durs)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+        return story
+
     def render_post(self, post: Post, out_root: Path, make_video: bool = True) -> RenderResult:
         out_dir = Path(out_root) / post.id
         if out_dir.exists():
@@ -242,8 +281,12 @@ class Renderer:
             result.cover = cover
             if make_video:
                 video = out_dir / "reel.mp4"
-                make_reel(pngs, video, clips=specs, durations=[reading_seconds(sl) for sl in post.slides])
+                durations = [reading_seconds(sl) for sl in post.slides]
+                make_reel(pngs, video, clips=specs, durations=durations)
                 result.video = video
+                historia = story_link(post, self.brand)
+                if historia:
+                    result.story = self._render_story(post, out_dir, bgs, specs, durations, historia, warnings)
             result.images = [cover]
             # Conservamos los fotogramas como JPEG por si quieres revisarlos o reutilizarlos
             for png, still in zip(pngs, stills):

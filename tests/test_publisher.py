@@ -31,6 +31,10 @@ class FakeClient:
         self.published.append(("reel", [url], caption))
         return PublishResult("M3", "https://www.instagram.com/p/3/", "C3")
 
+    def publish_story_video(self, url):
+        self.published.append(("historia", [url], None))
+        return PublishResult("S1", None, "CS")
+
 
 def test_publishes_once_per_slot(settings):
     fc = FakeClient()
@@ -56,6 +60,7 @@ def test_reel_on_saturday(settings):
     out = publish_due(settings, datetime(2026, 12, 19, 11, 7, tzinfo=MAD), client=fc, http=OkHead())
     assert out.status == "published" and fc.published[0][0] == "reel"
     assert fc.published[0][1][0].endswith("/reel.mp4")
+    assert fc.published[1][0] == "historia" and fc.published[1][1][0].endswith("/historia.mp4")
 
 
 def test_missing_registry_key_blocks_publication(settings):

@@ -56,3 +56,22 @@ class State:
 
     def recent_failures(self, post_id: str) -> int:
         return sum(1 for f in self.failures if f.get("post_id") == post_id)
+
+    # ── Historias de los reels (van dentro del registro del reel: «historia») ──
+    @staticmethod
+    def story_key(post_id: str) -> str:
+        """Clave con la que se apuntan los fallos al subir la historia de una pieza."""
+        return f"{post_id}#historia"
+
+    def last_record(self, post_id: str) -> dict | None:
+        return next((p for p in reversed(self.published) if p.get("post_id") == post_id), None)
+
+    def record_story(self, post_id: str, media_id: str, enlace: str, when: datetime) -> None:
+        rec = self.last_record(post_id)
+        if rec is not None:
+            rec["historia"] = {"media_id": media_id, "enlace": enlace,
+                               "published_at": when.isoformat(timespec="seconds")}
+
+    def story_done(self, post_id: str) -> bool:
+        rec = self.last_record(post_id)
+        return bool(rec and rec.get("historia"))

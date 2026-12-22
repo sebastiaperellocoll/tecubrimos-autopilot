@@ -92,6 +92,8 @@ body {
 .bg-claro .pill, .bg-arena .pill, .bg-suave .pill { --pill-bg: var(--p); --pill-fg: #fff; }
 .bg-oscuro .pill { --pill-bg: rgba(251,245,236,.12); --pill-fg: var(--cream); }
 .bg-color .pill  { --pill-bg: rgba(255,255,255,.18); --pill-fg: #fff; }
+/* En las historias la píldora lleva el enlace corto (tecubrimos.com/salud): en minúscula, como se escribe */
+.pill.pill-url { text-transform: none; letter-spacing: .01em; font-size: 30px; font-weight: 700; padding: 13px 24px 12px; }
 
 .main {
   position: relative; z-index: 2;

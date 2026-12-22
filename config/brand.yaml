@@ -53,6 +53,30 @@ portal:
   cita: "https://servibroker.es/contacto/"
   general: "https://servibroker.es/"
 
+# ENLACES CORTOS: tecubrimos.com/<ruta> lleva directo al destino. Salen escritos en las historias
+#   (Instagram no deja que ninguna app ponga la pegatina de enlace) y sirven también para decirlos por
+#   teléfono o ponerlos en un cartel. «portal:<producto>» = el tarificador de servibroker.es de ese
+#   producto (con UTM de historia); si no, una página de la web (sin la barra del principio).
+enlaces_cortos:
+  salud: "portal:salud"
+  vida: "portal:vida"
+  decesos: "portal:decesos"
+  precio: "presupuesto/?desde=historia#precio"          # formulario «Pide tu precio» (cualquier seguro)
+  hipoteca: "calculadora-bonificacion-hipoteca/?desde=historia"
+
+# HISTORIAS: cada reel se sube también a historias justo después de publicarse, con el enlace corto de
+#   su producto arriba en todas las pantallas y en el botón del cierre (el cierre dura un poco más).
+#   En una pieza de content/posts.yaml: «historia: false» para no subirla, o «historia: {enlace: hipoteca}»
+#   para llevar a otro enlace corto.
+historias:
+  activa: true
+  formatos: [reel]
+  enlace: {salud: salud, vida: vida, decesos: decesos, marca: precio}
+  # Texto bajo el botón del cierre. {palabra} = la ruta del enlace en mayúsculas (SALUD, VIDA…): quien
+  # responde a la historia con esa palabra te escribe por mensaje directo y ahí el enlace sí se puede tocar.
+  pista: "Escríbelo en el navegador o respóndenos «{palabra}»"
+  segundos_cierre_extra: 1.5
+
 # ⚠ FORMULARIO «PIDE TU PRECIO» DE LA WEB (páginas de producto y /presupuesto/)
 #   endpoint: dirección del servicio que recibe las solicitudes (por ejemplo, el enlace de un
 #   formulario de Formspree, «https://formspree.io/f/…», o el de tu CRM). Es pública: nunca pongas

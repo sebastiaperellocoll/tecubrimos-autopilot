@@ -65,6 +65,20 @@ def cmd_check(args) -> int:
     validos = {pr.slug for pr in productos} | {pg.slug for pg in paginas + herramientas} | PAGINAS_FIJAS
     errors += [f"[páginas] {e}" for e in validate_paginas(paginas, validos)]
     errors += [f"[herramientas] {e}" for e in validate_paginas(herramientas, validos)]
+    from .build import enlaces_cortos_web, legal_dir
+    from .links import short_link_text, story_link
+
+    enlaces = {}
+    try:
+        enlaces = enlaces_cortos_web(s.brand, validos | {lg.slug for lg in load_paginas(legal_dir(s))})
+    except ValueError as exc:
+        errors.append(str(exc))
+    historias = 0
+    for p in posts:
+        try:
+            historias += story_link(p, s.brand) is not None
+        except ValueError as exc:
+            errors.append(str(exc))
     try:
         form = form_settings(s.brand)
     except ValueError as exc:
@@ -78,6 +92,9 @@ def cmd_check(args) -> int:
     destino = form.get("endpoint") or (f"WhatsApp {form['whatsapp']}" if form.get("whatsapp") else
                                        f"correo del visitante → {form.get('email')}")
     print(f"Formulario «Pide tu precio»: {destino}")
+    if enlaces:
+        print("Enlaces cortos: " + ", ".join(short_link_text(s.brand, r) for r in enlaces))
+    print(f"Piezas que también salen en historias: {historias}")
     state = State.load(s.state_file)
     print(f"Ya publicadas: {len(state.published_ids())}")
     print(f"Enlace para la bio de Instagram: {bio_link(s.brand)}")

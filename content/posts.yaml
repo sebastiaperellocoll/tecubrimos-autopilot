@@ -484,6 +484,7 @@ publicaciones:
   hashtags: hipoteca
   compartir: "Envíaselo a tu pareja si tenéis hipoteca."
   cta: "Haz la cuenta gratis con nuestra calculadora"
+  historia: {enlace: hipoteca}   # en historias lleva a la calculadora, como el propio reel
   fuentes:
     - "OCU: «Hipotecas y seguros»"
     - "Cálculo con cuota constante (sistema francés) de la calculadora de tecubrimos.com"
@@ -600,6 +601,7 @@ publicaciones:
   hashtags: hipoteca
   compartir: "Guárdatelo para cuando te toque renovar."
   cta: "Te ayudamos con los 4 pasos"
+  historia: {enlace: hipoteca}   # en historias lleva a la calculadora, como el propio reel
   fuentes:
     - "Ley 5/2019, reguladora de los contratos de crédito inmobiliario, artículo 17"
   diapositivas:

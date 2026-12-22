@@ -31,7 +31,7 @@
   <div class="glow g2"></div>
   <header class="top">
     <div class="logo">{{ logo|safe }}</div>
-    {% if pill %}<div class="pill">{{ pill }}</div>{% endif %}
+    {% if pill %}<div class="pill{% if pill_url %} pill-url{% endif %}">{{ pill }}</div>{% endif %}
   </header>
   <main class="main">
 {% block main %}{% endblock %}

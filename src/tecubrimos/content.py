@@ -186,6 +186,13 @@ def validate_posts(posts: list[Post], hashtag_sets: dict | None = None, clips: d
                     _parse_bound(bound)
                 except ValueError:
                     errors.append(f"{tag} fecha no válida: {bound} (usa AAAA-MM-DD o MM-DD)")
+        historia = p.raw.get("historia")
+        if historia is not None and historia is not False:
+            if not isinstance(historia, dict) or set(historia) - {"enlace", "pista"} or not all(
+                    isinstance(v, str) and v.strip() for v in historia.values()):
+                errors.append(f"{tag} «historia» debe ser false o {{enlace: <enlace corto>, pista: <texto>}}")
+            elif p.formato != "reel":
+                errors.append(f"{tag} «historia» solo se usa en reels (las piezas de formato historia ya lo son)")
         for i, s in enumerate(p.slides, 1):
             stag = f"{tag} diapositiva {i}"
             if s.template not in TEMPLATES:

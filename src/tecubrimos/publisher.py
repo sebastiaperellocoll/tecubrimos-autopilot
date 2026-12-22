@@ -4,7 +4,7 @@ from __future__ import annotations
 import hashlib
 import re
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Any
 
 import requests
@@ -13,10 +13,15 @@ from .captions import build_caption, caption_problems
 from .config import Settings, load_yaml
 from .content import Post, load_posts, validate_posts
 from .instagram import InstagramClient, InstagramError
+from .links import story_link
 from .scheduler import Slot, next_post, open_slot, tz, upcoming_slot
 from .state import State
 
 MAX_FAILURES_PER_POST = 3
+# Historias de los reels: si la subida falla, se reintenta en las siguientes ejecuciones del publicador
+# (cada 30 min) durante unas horas; pasado ese rato ya no tiene sentido (la historia dura 24 h).
+MAX_STORY_FAILURES = 3
+STORY_RETRY_HOURS = 6
 
 
 @dataclass
@@ -33,6 +38,11 @@ def media_urls(post: Post, base_url: str) -> dict:
         return {"video": f"{base}/reel.mp4", "cover": f"{base}/cover.jpg"}
     n = len(post.slides)
     return {"images": [f"{base}/{i:02d}.jpg" for i in range(1, n + 1)]}
+
+
+def story_url(post: Post, base_url: str) -> str:
+    """Vídeo de la versión para historias de un reel (lo genera build: el reel con el enlace corto escrito)."""
+    return f"{base_url.rstrip('/')}/media/{post.id}/historia.mp4"
 
 
 def check_urls(urls: dict, session: Any = None, timeout: int = 20) -> list[str]:
@@ -147,7 +157,8 @@ def pick_music(client, post: Post, brand: dict) -> tuple[str | None, str | None]
 
 def publish_post(settings: Settings, post: Post, hashtags: dict, *, client: InstagramClient | None = None,
                  dry_run: bool = False, http: Any = None, verify_urls: bool = True) -> tuple[str, str | None, str]:
-    """Publica una pieza concreta. Devuelve (media_id, permalink, caption)."""
+    """Publica una pieza concreta. Devuelve (media_id, permalink, caption). La historia de los reels va
+    aparte (publish_story_for), cuando el reel ya está apuntado en el registro."""
     caption = build_caption(post, settings.brand, hashtags)
     probs = caption_problems(caption)
     if probs:
@@ -180,6 +191,94 @@ def publish_post(settings: Settings, post: Post, hashtags: dict, *, client: Inst
     return (res.media_id, res.permalink, caption)
 
 
+def publish_story_for(settings: Settings, post: Post, state: State, *, client: InstagramClient,
+                      now: datetime, http: Any = None) -> str | None:
+    """Sube a historias la versión con enlace de un reel ya publicado y lo apunta en el registro.
+
+    Nunca lanza (el reel ya está publicado y la historia no puede estropearlo): devuelve una línea para el
+    registro de la ejecución, o None si la pieza no va a historias. Si falla, se apunta el fallo y la
+    siguiente ejecución lo reintenta (pending_stories).
+    """
+    try:
+        info = story_link(post, settings.brand)
+    except ValueError as exc:
+        return f"Aviso: historia no subida: {exc}"
+    if not info:
+        return None
+    key = State.story_key(post.id)
+    try:
+        url = story_url(post, settings.public_base_url)
+        missing = check_urls({"video": url}, session=http)
+        if missing:
+            raise RuntimeError("no está el vídeo de la historia en la web: " + ", ".join(missing))
+        res = client.publish_story_video(url)
+    except Exception as exc:  # noqa: BLE001 - cualquier fallo de la historia se apunta y se reintenta
+        state.record_failure(key, None, f"{exc.__class__.__name__}: {exc}", now)
+        quedan = MAX_STORY_FAILURES - state.recent_failures(key)
+        return (f"Aviso: la historia de «{post.id}» no se pudo subir ({exc}); "
+                + ("se reintenta en la próxima ejecución." if quedan > 0 else "no se reintenta más."))
+    state.record_story(post.id, res.media_id, info["texto"], now)
+    return f"Historia con el enlace {info['texto']} subida ({res.media_id})."
+
+
+def pending_stories(settings: Settings, state: State, posts: list[Post], now: datetime) -> list[Post]:
+    """Reels publicados hace menos de STORY_RETRY_HOURS cuya historia aún no se ha subido (y no ha fallado
+    ya MAX_STORY_FAILURES veces)."""
+    by_id = {p.id: p for p in posts}
+    out: list[Post] = []
+    for post_id in dict.fromkeys(r.get("post_id") for r in state.published):
+        post, rec = by_id.get(post_id), state.last_record(post_id)
+        if post is None or rec is None or rec.get("historia") or rec.get("formato") != "reel":
+            continue
+        if not _within(rec.get("published_at"), now, STORY_RETRY_HOURS):
+            continue
+        if state.recent_failures(State.story_key(post_id)) >= MAX_STORY_FAILURES:
+            continue
+        try:
+            if story_link(post, settings.brand) is None:
+                continue
+        except ValueError:
+            continue
+        out.append(post)
+    return out
+
+
+def _within(iso: Any, now: datetime, hours: float) -> bool:
+    """¿La fecha ISO del registro («published_at») es de las últimas `hours` horas?"""
+    try:
+        return timedelta(0) <= now - datetime.fromisoformat(str(iso)) <= timedelta(hours=hours)
+    except (ValueError, TypeError):
+        return False
+
+
+def retry_stories(settings: Settings, now: datetime, *, client: InstagramClient | None = None,
+                  http: Any = None, skip: set[str] = frozenset()) -> list[str]:
+    """Reintenta las historias pendientes (ver pending_stories). Devuelve líneas para el registro."""
+    state = State.load(settings.state_file)
+    recientes = [r for r in state.published if r.get("formato") == "reel" and not r.get("historia")
+                 and r.get("post_id") not in skip and _within(r.get("published_at"), now, STORY_RETRY_HOURS)]
+    if not recientes:
+        return []   # lo normal: nada pendiente (ni se leen las piezas ni se llama a Instagram)
+    try:
+        posts, _ = _load(settings)
+    except ValueError as exc:
+        return [f"Aviso: no se pudieron reintentar las historias pendientes ({exc})."]
+    pending = [p for p in pending_stories(settings, state, posts, now) if p.id not in skip]
+    if not pending or preflight(settings):
+        return []
+    lines = []
+    try:
+        client = client or make_client(settings)
+    except (InstagramError, requests.RequestException, KeyError, ValueError) as exc:
+        return [f"Aviso: no se pudieron reintentar las historias pendientes ({exc})."]
+    for post in pending:
+        line = publish_story_for(settings, post, state, client=client, now=now, http=http)
+        if line:
+            lines.append(f"[{post.id}] {line}")
+    state.save()
+    return lines
+
+
 def wait_for_slot(settings: Settings, now: datetime | None = None, max_minutes: int = 140) -> tuple[float, Slot] | None:
     """Segundos que faltan para la próxima franja, si empieza dentro de `max_minutes` y aún no está cubierta.
 
@@ -200,6 +299,19 @@ def publish_due(settings: Settings, now: datetime | None = None, *, dry_run: boo
                 client: InstagramClient | None = None, http: Any = None) -> Outcome:
     schedule = settings.schedule
     now = (now or datetime.now(tz(schedule))).astimezone(tz(schedule))
+    outcome = _publish_slot(settings, now, dry_run=dry_run, client=client, http=http)
+    if not dry_run:
+        # Historias de reels que fallaron en una ejecución anterior (la del reel de ahora ya se intentó).
+        hecho = {outcome.post_id} if outcome.post_id else set()
+        extra = retry_stories(settings, now, client=client, http=http, skip=hecho)
+        if extra:
+            outcome.message += "\n" + "\n".join(extra)
+    return outcome
+
+
+def _publish_slot(settings: Settings, now: datetime, *, dry_run: bool, client: InstagramClient | None,
+                  http: Any) -> Outcome:
+    schedule = settings.schedule
     slot: Slot | None = open_slot(now, schedule)
     if slot is None:
         return Outcome("idle", f"{now:%Y-%m-%d %H:%M}: no hay ninguna franja abierta ahora.")
@@ -217,17 +329,34 @@ def publish_due(settings: Settings, now: datetime | None = None, *, dry_run: boo
     if problems:
         return Outcome("error", "No se puede publicar:\n  - " + "\n  - ".join(problems), post.id)
     try:
+        if not dry_run:
+            client = client or make_client(settings)
         media_id, permalink, caption = publish_post(settings, post, hashtags, client=client, dry_run=dry_run, http=http)
-    except (InstagramError, RuntimeError, ValueError) as exc:
+    except (InstagramError, RuntimeError, ValueError, requests.RequestException) as exc:
         if not dry_run:
             state.record_failure(post.id, slot.key, str(exc), now)
             state.save()
         return Outcome("error", f"Error publicando {post.id}: {exc}", post.id)
     if dry_run:
-        return Outcome("dry-run", f"[simulación] En la franja {slot.key} se publicaría «{post.id}»:\n\n{caption}", post.id)
+        return Outcome("dry-run", f"[simulación] En la franja {slot.key} se publicaría «{post.id}»"
+                       f"{_story_note(settings, post)}:\n\n{caption}", post.id)
     state.record(post.id, slot.key, media_id, permalink, post.formato, now)
     state.save()
-    return Outcome("published", f"Publicado «{post.id}» en la franja {slot.key}: {permalink or media_id}", post.id, permalink)
+    msg = f"Publicado «{post.id}» en la franja {slot.key}: {permalink or media_id}"
+    historia = publish_story_for(settings, post, state, client=client, now=now, http=http)
+    if historia:
+        state.save()
+        msg += f"\n{historia}"
+    return Outcome("published", msg, post.id, permalink)
+
+
+def _story_note(settings: Settings, post: Post) -> str:
+    """Para las simulaciones: « y la subiría a historias con el enlace …»."""
+    try:
+        info = story_link(post, settings.brand)
+    except ValueError as exc:
+        return f" (la historia fallaría: {exc})"
+    return f" y la subiría a historias con el enlace {info['texto']}" if info else ""
 
 
 def publish_now(settings: Settings, post_id: str, *, dry_run: bool = False, force: bool = False,
@@ -245,14 +374,22 @@ def publish_now(settings: Settings, post_id: str, *, dry_run: bool = False, forc
         return Outcome("error", "No se puede publicar:\n  - " + "\n  - ".join(problems), post_id)
     now = datetime.now(tz(settings.schedule))
     try:
+        if not dry_run:
+            client = client or make_client(settings)
         media_id, permalink, caption = publish_post(settings, post, hashtags, client=client, dry_run=dry_run, http=http)
-    except (InstagramError, RuntimeError, ValueError) as exc:
+    except (InstagramError, RuntimeError, ValueError, requests.RequestException) as exc:
         if not dry_run:
             state.record_failure(post_id, None, str(exc), now)
             state.save()
         return Outcome("error", f"Error publicando {post_id}: {exc}", post_id)
     if dry_run:
-        return Outcome("dry-run", f"[simulación] Se publicaría «{post_id}»:\n\n{caption}", post_id)
+        return Outcome("dry-run", f"[simulación] Se publicaría «{post_id}»{_story_note(settings, post)}:\n\n{caption}",
+                       post_id)
     state.record(post_id, f"manual-{now:%Y-%m-%dT%H:%M}", media_id, permalink, post.formato, now)
     state.save()
-    return Outcome("published", f"Publicado «{post_id}»: {permalink or media_id}", post_id, permalink)
+    msg = f"Publicado «{post_id}»: {permalink or media_id}"
+    historia = publish_story_for(settings, post, state, client=client, now=now, http=http)
+    if historia:
+        state.save()
+        msg += f"\n{historia}"
+    return Outcome("published", msg, post_id, permalink)
