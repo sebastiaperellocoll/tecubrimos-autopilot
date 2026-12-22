@@ -115,6 +115,14 @@
           <a class="more-link" href="seguro-de-decesos/">Más información o pide que te llamemos</a>
         </article>
       </div>
+      {% for pr in avisos_productos or [] %}
+      <a class="banner-calc banner-{{ pr.producto }}" href="{{ pr.url_path }}">
+        <span class="kicker"><span class="dot"></span>{{ pr.portada.etiqueta }}</span>
+        <b>{{ pr.portada.titulo }}</b>
+        <span class="banner-calc-txt">{{ pr.portada.texto }}</span>
+        <span class="btn btn-light">{{ pr.portada.boton }} <span class="arr">&rarr;</span></span>
+      </a>
+      {% endfor %}
       {% for h in herramientas or [] %}{% if h.meta.portada %}
       <a class="banner-calc" href="{{ h.url_path }}">
         <span class="kicker"><span class="dot"></span>{{ h.meta.portada.etiqueta }}</span>

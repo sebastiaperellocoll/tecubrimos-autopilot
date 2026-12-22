@@ -4,10 +4,11 @@
 Cada archivo es Markdown con una cabecera YAML entre líneas «---»:
 
     ---
-    producto: salud                     # salud | vida | decesos
+    producto: salud                     # salud | vida | decesos | baja
     principal: true                     # la página principal del producto (una por producto);
                                         # false = página para un caso concreto (autónomos, hipoteca…)
     caso: "Para autónomos"              # solo en las de caso concreto: nombre corto para enlaces y migas
+    portada: {etiqueta, titulo, texto, boton}   # opcional: aviso en la portada, bajo las tarjetas
     titulo: "Texto de la pestaña y de Google (se añade « | Te Cubrimos»)"
     h1: "Título visible de la página"
     descripcion: "Entre 70 y 170 caracteres: lo que enseña Google bajo el título."
@@ -37,7 +38,7 @@ import yaml
 
 from .articles import Article, _as_date, published
 
-PRODUCTOS = {"salud": "Salud", "vida": "Vida", "decesos": "Decesos"}
+PRODUCTOS = {"salud": "Salud", "vida": "Vida", "decesos": "Decesos", "baja": "Baja laboral"}
 _FRONT = re.compile(r"\A---\s*\n(.*?)\n---\s*\n(.*)\Z", re.S)
 _ENLACE_NOTICIA = re.compile(r"\]\(/noticias/([a-z0-9-]+)/?(?:#[^)]*)?\)")
 _ENLACE_PAGINA = re.compile(r"\]\(/([a-z0-9-]+)/?(?:#[^)]*)?\)")
@@ -62,6 +63,7 @@ class Producto:
     caso: str = ""
     archivo: Path | None = None
     herramienta: dict = field(default_factory=dict)
+    portada: dict = field(default_factory=dict)   # aviso en la portada, bajo las tarjetas de producto
 
     @property
     def url_path(self) -> str:
@@ -98,6 +100,7 @@ def load_producto(path: Path) -> Producto:
         caso=str(meta.get("caso") or "").strip(),
         archivo=path,
         herramienta=dict(meta.get("herramienta") or {}),
+        portada=dict(meta.get("portada") or {}),
     )
 
 
@@ -175,6 +178,8 @@ def validate_productos(productos: list[Producto], articulos: list[Article], toda
                 errors.append(f"{name}: «herramienta» necesita titulo, texto, boton y enlace")
             elif str(h["enlace"]).strip("/") not in paginas:
                 errors.append(f"{name}: la herramienta enlaza a {h['enlace']}, que no existe")
+        if p.portada and not all(str(p.portada.get(k) or "").strip() for k in ("etiqueta", "titulo", "texto", "boton")):
+            errors.append(f"{name}: «portada» necesita etiqueta, titulo, texto y boton")
     for producto in {p.producto for p in productos if p.producto in PRODUCTOS} - vistos:
         errors.append(f"«{producto}» no tiene página principal (principal: true)")
     return errors

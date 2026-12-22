@@ -15,6 +15,7 @@ Cada búsqueda importante tiene **una sola página** que la trabaja. Un artícul
 | seguro de vida hipoteca, cambiar seguro de vida del banco | /seguro-de-vida-hipoteca/ |
 | calculadora bonificación hipoteca, compensa seguro del banco hipoteca | /calculadora-bonificacion-hipoteca/ (calculadora; los artículos sobre bonificaciones, seguros de la hipoteca o cancelar el seguro del banco enlazan aquí) |
 | seguro de decesos, seguro de decesos precio | /seguro-de-decesos/ |
+| seguro de baja laboral autónomos, seguro ILT, cuánto cobra un autónomo de baja | /seguro-de-baja-laboral/ |
 | correduría de seguros Mallorca, seguros Inca | /correduria-de-seguros-mallorca/ |
 
 ## 2. Temas pendientes para artículos, por prioridad

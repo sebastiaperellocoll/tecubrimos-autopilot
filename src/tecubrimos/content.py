@@ -9,7 +9,7 @@ from typing import Any
 
 from .config import load_yaml
 
-PRODUCTS = ("salud", "vida", "decesos", "marca")
+PRODUCTS = ("salud", "vida", "decesos", "baja", "marca")
 FORMATS = ("imagen", "carrusel", "reel", "historia")
 TEMPLATES = ("portada", "dato", "lista", "mito", "frase", "compara", "texto", "cta")
 BACKGROUNDS = ("claro", "arena", "suave", "oscuro", "color")

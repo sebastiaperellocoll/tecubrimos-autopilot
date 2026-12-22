@@ -10,6 +10,7 @@
   --salud: {{ brand.productos.salud.color }}; --salud-soft: {{ brand.productos.salud.color_suave }};
   --vida: {{ brand.productos.vida.color }}; --vida-soft: {{ brand.productos.vida.color_suave }};
   --decesos: {{ brand.productos.decesos.color }}; --decesos-soft: {{ brand.productos.decesos.color_suave }};
+  --baja: {{ brand.productos.baja.color }}; --baja-soft: {{ brand.productos.baja.color_suave }};
   --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   --sans: 'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --radius: 26px;
@@ -132,7 +133,8 @@ footer img { height: 30px; width: auto; margin-bottom: 14px; }
 
 /* Menú */
 .menu { display: flex; align-items: center; gap: 18px; }
-.menu-link { font-weight: 650; font-size: 15px; text-decoration: none; color: var(--ink); padding: 8px 2px; border-bottom: 2px solid transparent; }
+.menu-link { font-weight: 650; font-size: 15px; text-decoration: none; color: var(--ink); padding: 8px 2px; border-bottom: 2px solid transparent; white-space: nowrap; }
+@media (max-width: 1039px) { .menu-baja { display: none; } }   /* no cabe: está en la portada, el pie y «Pide tu precio» */
 .menu-link:hover, .menu-link[aria-current] { border-bottom-color: var(--ember); }
 
 /* Noticias: tarjetas */
@@ -148,7 +150,7 @@ footer img { height: 30px; width: auto; margin-bottom: 14px; }
 .news-card p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
 .news-card time { margin-top: auto; padding-top: 6px; font-size: 13.5px; color: var(--ink-2); }
 .pill { align-self: flex-start; display: inline-flex; gap: 6px; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; background: var(--sand); color: var(--ink); }
-.pill.salud { background: var(--salud-soft); } .pill.vida { background: var(--vida-soft); } .pill.decesos { background: var(--decesos-soft); }
+.pill.salud { background: var(--salud-soft); } .pill.vida { background: var(--vida-soft); } .pill.decesos { background: var(--decesos-soft); } .pill.baja { background: var(--baja-soft); }
 .news .more { margin: 26px 0 0; }
 
 /* Páginas de noticias */
@@ -204,6 +206,7 @@ footer img { height: 30px; width: auto; margin-bottom: 14px; }
 .p-hero.salud { background: linear-gradient(180deg, var(--salud-soft), var(--cream) 70%); }
 .p-hero.vida { background: linear-gradient(180deg, var(--vida-soft), var(--cream) 70%); }
 .p-hero.decesos { background: linear-gradient(180deg, var(--decesos-soft), var(--cream) 70%); }
+.p-hero.baja { background: linear-gradient(180deg, var(--baja-soft), var(--cream) 70%); }
 .p-grid { position: relative; display: grid; gap: 28px; align-items: start; }
 @media (min-width: 960px) { .p-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 48px; } }
 .p-intro h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(36px, 6vw, 58px); line-height: 1.04; letter-spacing: -0.02em; margin: 14px 0 16px; font-variation-settings: "SOFT" 100, "opsz" 144; }
@@ -215,6 +218,7 @@ footer img { height: 30px; width: auto; margin-bottom: 14px; }
 .p-hero.salud .p-puntos li::before { background: var(--salud); }
 .p-hero.vida .p-puntos li::before { background: var(--vida); }
 .p-hero.decesos .p-puntos li::before { background: var(--decesos); }
+.p-hero.baja .p-puntos li::before { background: var(--baja); }
 .p-pasos { counter-reset: paso; }
 .p-pasos li { counter-increment: paso; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; color: var(--ink-2); }
 .p-pasos li > span { padding-top: 5px; }
@@ -288,6 +292,7 @@ footer img { height: 30px; width: auto; margin-bottom: 14px; }
 .caso.salud { background: linear-gradient(180deg, var(--salud-soft), #fff 70%); }
 .caso.vida { background: linear-gradient(180deg, var(--vida-soft), #fff 70%); }
 .caso.decesos { background: linear-gradient(180deg, var(--decesos-soft), #fff 70%); }
+.caso.baja { background: linear-gradient(180deg, var(--baja-soft), #fff 70%); }
 .p-oficinas-t { font-family: var(--serif); font-weight: 600; font-size: 24px; margin: 26px 0 10px; font-variation-settings: "SOFT" 100, "opsz" 144; }
 .p-oficinas { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .p-oficinas li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; background: rgba(255,255,255,.7); border-radius: 14px; }
@@ -298,6 +303,8 @@ footer img { height: 30px; width: auto; margin-bottom: 14px; }
 .banner-calc::before { content: ""; position: absolute; width: 420px; height: 420px; right: -170px; top: -210px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, rgba(242,177,76,.42), rgba(226,100,58,.16) 45%, rgba(226,100,58,0) 70%); pointer-events: none; }
 .banner-calc > * { position: relative; }
 .banner-calc .kicker { color: var(--ochre); }
+.banner-calc.banner-baja { background: var(--baja); }
+.banner-calc.banner-baja .kicker { color: var(--cream); }
 .banner-calc b { font-family: var(--serif); font-weight: 600; font-size: clamp(25px, 3.6vw, 32px); line-height: 1.12; font-variation-settings: "SOFT" 100, "opsz" 144; }
 .banner-calc-txt { color: rgba(251,245,236,.86); max-width: 40em; }
 .banner-calc .btn { justify-self: start; margin-top: 6px; }

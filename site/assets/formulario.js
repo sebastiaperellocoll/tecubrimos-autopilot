@@ -4,7 +4,7 @@
    No guarda nada en el navegador ni usa cookies. */
 (function () {
   "use strict";
-  var NOMBRES = { salud: "salud", vida: "vida", decesos: "decesos" };
+  var NOMBRES = { salud: "salud", vida: "vida", decesos: "decesos", baja: "baja laboral (ILT)" };
   var params = new URLSearchParams(window.location.search);
   var inicio = Date.now();
 
@@ -21,7 +21,7 @@
     form.querySelectorAll("[data-solo]").forEach(function (el) {
       var visible = !p || el.getAttribute("data-solo").split(" ").indexOf(p) >= 0;
       el.hidden = !visible;
-      if (!visible) { var s = el.querySelector("select"); if (s) s.value = ""; }
+      if (!visible) el.querySelectorAll("select, input").forEach(function (c) { c.value = ""; });
     });
   }
 
@@ -68,6 +68,8 @@
     if (d.cp) lineas.push("Código postal: " + d.cp);
     if (d.personas) lineas.push("Personas a asegurar: " + d.personas);
     if (d.capital) lineas.push("Capital: " + d.capital);
+    if (d.profesion) lineas.push("Profesión: " + d.profesion);
+    if (d.subsidio) lineas.push("Cobrar por día de baja: " + d.subsidio);
     if (d.horario) lineas.push("Cuándo llamarme: " + d.horario);
     if (d.comentario) lineas.push("Comentario: " + d.comentario);
     lineas.push("He leído la información sobre protección de datos.");

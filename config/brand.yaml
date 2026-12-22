@@ -63,6 +63,7 @@ enlaces_cortos:
   decesos: "portal:decesos"
   precio: "presupuesto/?desde=historia#precio"          # formulario «Pide tu precio» (cualquier seguro)
   hipoteca: "calculadora-bonificacion-hipoteca/?desde=historia"
+  baja: "seguro-de-baja-laboral/?desde=historia#precio"     # seguro de baja laboral (ILT): su formulario
 
 # HISTORIAS: cada reel se sube también a historias justo después de publicarse, con el enlace corto de
 #   su producto arriba en todas las pantallas y en el botón del cierre (el cierre dura un poco más).
@@ -71,7 +72,7 @@ enlaces_cortos:
 historias:
   activa: true
   formatos: [reel]
-  enlace: {salud: salud, vida: vida, decesos: decesos, marca: precio}
+  enlace: {salud: salud, vida: vida, decesos: decesos, baja: baja, marca: precio}
   # Texto bajo el botón del cierre. {palabra} = la ruta del enlace en mayúsculas (SALUD, VIDA…): quien
   # responde a la historia con esa palabra te escribe por mensaje directo y ahí el enlace sí se puede tocar.
   pista: "Escríbelo en el navegador o respóndenos «{palabra}»"
@@ -115,6 +116,13 @@ productos:
     color: "#4E4B7D"
     color_suave: "#E4E2F0"
     cta: "Calcula tu seguro de decesos"
+  # Seguro de baja laboral (ILT, incapacidad laboral transitoria), sobre todo para autónomos. No hay
+  # tarificador online en servibroker.es: los enlaces llevan al formulario de su página de la web.
+  baja:
+    nombre: "Baja laboral"
+    color: "#2F6B8A"
+    color_suave: "#DCE9F1"
+    cta: "Pide tu precio del seguro de baja"
   marca:
     nombre: "Te Cubrimos"
     color: "#1C2431"
@@ -166,11 +174,13 @@ instagram:
       vida:    ["177945734116924", "1598698241796540", "4067782200155864"]    # Beautiful (Instrumental) · Acoustic Daybreak · Morning Magic
       decesos: ["2477944699150252", "134367083941949", "2901292166597584"]   # Peaceful Piano · Moments Emotional · Luna
       marca:   ["1579921342191993", "1704551184273568", "9513789255356881"]   # Motive · Waves · Power On (instrumentales)
+      baja:    ["1579921342191993", "1704551184273568", "9513789255356881"]   # las de marca: ritmo de trabajo
     busquedas:
       salud: "uplifting"
       vida: "acoustic"
       decesos: "piano"
       marca: "happy"
+      baja: "motivational"
     sin_tendencias: [decesos]
   # Las imágenes de Te Cubrimos son diseños gráficos, no fotos generadas por IA.
   # Si algún día publicas imágenes o vídeos generados con IA, ponlo a true.

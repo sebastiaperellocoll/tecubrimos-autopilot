@@ -10,7 +10,7 @@ puntos:
   - "Hasta 500 € al año deducibles por cada persona asegurada"
   - "Especialistas y pruebas sin esperar la lista pública"
   - "Para ti solo o para toda tu familia"
-actualizado: 2026-12-10
+actualizado: 2026-12-22
 faq:
   - pregunta: "¿Cuánto me desgrava el seguro de salud si soy autónomo?"
     respuesta: "Si tributas en estimación directa, puedes restar como gasto de tu actividad hasta 500 € al año por cada persona asegurada (tú, tu cónyuge y tus hijos menores de 25 años que vivan contigo), o 1.500 € por cada persona con discapacidad."
@@ -61,7 +61,7 @@ Esos 2.000 € reducen el rendimiento neto de su actividad. Con un tipo marginal
 - **Con copago**, si vas poco al médico: cuota más baja y un pequeño pago por uso.
 - **Sin copago**, si aseguras a la familia o vas a menudo.
 - **Con reembolso**, si quieres elegir médico con libertad, aunque esté fuera del cuadro.
-- **Coberturas para la baja**: algunas pólizas o seguros complementarios pagan una cantidad por cada día de hospitalización o de baja. Si vives de tu trabajo diario, merece la pena valorarlo.
+- **Coberturas para la baja**: algunas pólizas o seguros complementarios pagan una cantidad por cada día de hospitalización o de baja. Si vives de tu trabajo diario, merece la pena valorarlo: te lo explicamos en el [seguro de baja laboral para autónomos](/seguro-de-baja-laboral/).
 
 Antes de firmar, revisa las **carencias** (el tiempo que debe pasar para usar algunas coberturas) y contesta con exactitud el **cuestionario de salud**.
 

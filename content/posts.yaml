@@ -228,6 +228,122 @@ publicaciones:
 
       Mándanos tu póliza y te la comparamos gratis con varias aseguradoras. Si no mejoramos lo que tienes, te lo decimos.
 
+# Seguro de baja laboral (ILT) para autónomos: una imagen antes de Año Nuevo, el carrusel y el reel en enero.
+- id: baja-mito-autonomo
+  titulo: "Mito: de baja, el autónomo cobra lo que factura"
+  producto: baja
+  formato: imagen
+  desde: "2026-12-30"
+  compartir: "Envíaselo a ese amigo autónomo que nunca se coge una baja."
+  fuentes:
+    - "Real Decreto 1273/2003, artículos 10 y 11"
+  diapositivas:
+    - plantilla: mito
+      etiqueta: "Autónomos"
+      mito: "Si soy autónomo y me pongo de baja, cobro lo que facturo."
+      realidad: "Los 3 primeros días, nada. Después, el 60 % de tu base de cotización, y el 75 % desde el día 21."
+      fuente: "Real Decreto 1273/2003, arts. 10 y 11"
+  texto:
+    gancho: "Autónomo: si mañana te pones de baja, ¿sabes cuánto vas a cobrar? 🤒"
+    cuerpo: |
+      Spoiler: no lo que facturas. Por una enfermedad común o un accidente que no es de trabajo, los 3 primeros días no cobras nada. Del día 4 al 20, el 60 % de tu base de cotización, y desde el día 21, el 75 %.
+
+      Si cotizas por la base mínima, eso se queda en muy poco. Para eso está el seguro de baja laboral (ILT): te paga una cantidad fija por cada día de baja, además de lo de la Seguridad Social.
+
+- id: baja-cuanto-cobras
+  titulo: "Carrusel: autónomo de baja, lo que cobras día a día"
+  producto: baja
+  formato: carrusel
+  desde: "2027-01-11"
+  compartir: "Guárdalo y envíaselo a quien trabaje por su cuenta."
+  fuentes:
+    - "Real Decreto 1273/2003, artículos 10 y 11"
+    - "Ley General de la Seguridad Social, artículo 309"
+  diapositivas:
+    - plantilla: portada
+      etiqueta: "Autónomos"
+      titulo: "Si te pones de baja, *¿cuánto cobras?*"
+      subtitulo: "Lo que paga la Seguridad Social, día a día."
+    - plantilla: dato
+      cifra: "0"
+      unidad: "€"
+      texto: "Los 3 primeros días de baja por enfermedad común o accidente no laboral."
+      fuente: "Real Decreto 1273/2003, art. 10"
+    - plantilla: lista
+      titulo: "Después, solo *una parte de tu base*"
+      puntos:
+        - "Del día 4 al 20: el 60 %"
+        - "Desde el día 21: el 75 %"
+        - "De tu base de cotización, no de lo que facturas"
+    - plantilla: dato
+      cifra: "590"
+      unidad: "€"
+      texto: "Por un mes entero de baja si cotizas por 1.000 € al mes."
+      fuente: "Ejemplo: 17 días a 20 € y 10 días a 25 €"
+    - plantilla: texto
+      titulo: "Y la cuota, *la sigues pagando*"
+      cuerpo: "Los primeros 60 días de baja, tu cuota de autónomos sale de tu cuenta como siempre. Desde el día 61, la paga la mutua."
+      fuente: "Ley General de la Seguridad Social, art. 309"
+    - plantilla: texto
+      titulo: "El seguro de baja te paga *cada día*"
+      cuerpo: "Una cantidad fija por día de baja, la que elijas al contratarlo, además de lo que te pague la Seguridad Social."
+    - plantilla: cta
+      titulo: "¿Cuánto te *costaría* a ti?"
+      texto: "Te lo calculamos gratis comparando varias aseguradoras."
+      boton: "Pide tu precio en tecubrimos.com"
+  texto:
+    gancho: "Autónomo y de baja: esto es lo que cobras de verdad, día a día 👇"
+    cuerpo: |
+      Por una enfermedad común o un accidente que no es de trabajo: los 3 primeros días, nada. Del día 4 al 20, el 60 % de tu base de cotización. Desde el día 21, el 75 %.
+
+      Con una base de 1.000 € al mes, un mes entero de baja son unos 590 €. Y la cuota de autónomos la sigues pagando tú los primeros 60 días.
+
+      El seguro de baja laboral (ILT) te paga una cantidad fija por cada día de baja, la que elijas, y se suma a lo de la Seguridad Social. Te decimos cuánto te costaría a ti, comparando varias aseguradoras.
+
+- id: reel-baja-autonomo
+  titulo: "Reel: autónomo, si mañana te pones de baja"
+  producto: baja
+  formato: reel
+  desde: "2027-01-12"
+  compartir: "Envíaselo a ese amigo autónomo que nunca se coge una baja."
+  fuentes:
+    - "Real Decreto 1273/2003, artículos 10 y 11"
+    - "Ley General de la Seguridad Social, artículo 309"
+  diapositivas:
+    - plantilla: portada
+      clip: carpintero
+      etiqueta: "Autónomos"
+      titulo: "Si mañana te pones de baja, *¿quién te paga?*"
+    - plantilla: texto
+      clip: reloj-agujas
+      titulo: "Los 3 primeros días: *0 €*."
+      cuerpo: "Si es por una enfermedad común o un accidente que no es de trabajo."
+    - plantilla: texto
+      clip: calculadora-billetes
+      titulo: "Después, el 60 % de tu base."
+      cuerpo: "Y el 75 % desde el día 21. De tu base de cotización, no de lo que facturas."
+    - plantilla: dato
+      cifra: "590"
+      unidad: "€"
+      texto: "Por un mes de baja si cotizas por 1.000 € al mes. Y la cuota la sigues pagando."
+      fuente: "Ejemplo"
+    - plantilla: texto
+      clip: panadero-horno
+      titulo: "El seguro de baja te paga *cada día*."
+      cuerpo: "La cantidad que elijas, además de lo de la Seguridad Social."
+    - plantilla: cta
+      titulo: "¿Cuánto te *costaría* a ti?"
+      texto: "Te lo calculamos gratis comparando varias aseguradoras."
+      boton: "Pide tu precio en tecubrimos.com"
+  texto:
+    gancho: "Autónomo: si mañana te pones de baja, los 3 primeros días cobras 0 € 😬"
+    cuerpo: |
+      Por una enfermedad común o un accidente que no es de trabajo, la Seguridad Social te paga desde el día 4: el 60 % de tu base de cotización hasta el día 20 y el 75 % desde el día 21. Con una base de 1.000 € al mes, un mes de baja son unos 590 €. Y la cuota la sigues pagando tú los primeros 60 días.
+
+      El seguro de baja laboral (ILT) te paga una cantidad fija por cada día de baja, la que elijas, y se suma a lo de la Seguridad Social.
+
+      ¿Cuánto te costaría a ti? Te lo calculamos gratis comparando varias aseguradoras.
+
 - id: san-valentin-vida
   titulo: "San Valentín: un te quiero que dura"
   producto: vida

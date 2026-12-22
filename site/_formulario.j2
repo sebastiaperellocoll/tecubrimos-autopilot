@@ -1,4 +1,4 @@
-{#- Formulario «Pide tu precio». Variables: brand, form (endpoint, whatsapp, email, proveedor), producto (salud|vida|decesos o vacío), root. -#}
+{#- Formulario «Pide tu precio». Variables: brand, form (endpoint, whatsapp, email, proveedor), producto (salud|vida|decesos|baja o vacío), root. -#}
 <form class="lead-form" id="pide-precio" method="post" action="{{ form.endpoint or '#' }}" novalidate
       data-endpoint="{{ form.endpoint }}" data-whatsapp="{{ form.whatsapp }}" data-email="{{ form.email }}"
       data-telefono="{{ brand.empresa.telefono }}" aria-labelledby="precio">
@@ -13,6 +13,7 @@
     <label><input type="radio" name="producto" value="salud" required> Salud</label>
     <label><input type="radio" name="producto" value="vida"> Vida</label>
     <label><input type="radio" name="producto" value="decesos"> Decesos</label>
+    <label><input type="radio" name="producto" value="baja"> Baja laboral</label>
     <p class="err" data-err="producto"></p>
   </fieldset>
   {% endif %}
@@ -44,7 +45,7 @@
       <p class="err" data-err="cp"></p>
     </div>
   </div>
-  {% if producto != 'vida' %}
+  {% if (producto or '') in ('', 'salud', 'decesos') %}
   <div class="field" data-solo="salud decesos">
     <label for="f-personas">Personas a asegurar{% if not producto %} <span class="opt">(salud y decesos)</span>{% endif %}</label>
     <select id="f-personas" name="personas">
@@ -60,6 +61,20 @@
       <option value="">Elige…</option>
       <option>50.000 €</option><option>100.000 €</option><option>150.000 €</option><option>200.000 €</option>
       <option>300.000 € o más</option><option>No lo sé, ayudadme a calcularlo</option>
+    </select>
+  </div>
+  {% endif %}
+  {% if not producto or producto == 'baja' %}
+  <div class="field" data-solo="baja">
+    <label for="f-profesion">Tu profesión o actividad{% if not producto %} <span class="opt">(baja laboral)</span>{% endif %}</label>
+    <input id="f-profesion" name="profesion" maxlength="80" placeholder="Ej.: fontanero, peluquera, diseñador">
+  </div>
+  <div class="field" data-solo="baja">
+    <label for="f-subsidio">¿Cuánto querrías cobrar por día de baja?</label>
+    <select id="f-subsidio" name="subsidio">
+      <option value="">Elige…</option>
+      <option>20 € al día</option><option>30 € al día</option><option>50 € al día</option>
+      <option>75 € al día</option><option>100 € al día o más</option><option>No lo sé, ayudadme a calcularlo</option>
     </select>
   </div>
   {% endif %}

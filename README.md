@@ -34,7 +34,7 @@ Instagram (bio) ──► tecubrimos.com ──► portal de cotización (con UT
 | `content/datos.yaml` | Datos verificados con su fuente (los únicos números que usa el redactor con IA). |
 | `templates/` | Diseño de las piezas (HTML/CSS). 8 plantillas: portada, dato, lista, mito, frase, compara, texto, cta. |
 | `site/` | Web de enlace (link en bio) que lleva al portal, y las plantillas de la sección de noticias. |
-| `content/productos/` | Páginas de producto de la web (salud, vida y decesos) con su formulario «Pide tu precio». |
+| `content/productos/` | Páginas de producto de la web (salud, vida, decesos y baja laboral) con su formulario «Pide tu precio». |
 | `content/articulos/` | Noticias y guías de la web, una por archivo Markdown, con fecha de publicación y fuentes. |
 | `brand/` | Logotipo (el arco que cubre el «te»), foto de perfil para Instagram (`avatar-instagram.png`) y tipografías (licencia libre OFL). |
 | `src/tecubrimos/` | El programa. |
@@ -117,7 +117,7 @@ Todo se puede hacer desde la web de GitHub (lápiz ✏️ sobre el archivo → *
 ```yaml
 - id: mi-nueva-pieza                 # único, en minúsculas y con guiones
   titulo: "Nota interna"
-  producto: salud                    # salud | vida | decesos | marca
+  producto: salud                    # salud | vida | decesos | baja | marca
   formato: carrusel                  # imagen | carrusel | reel
   hashtags: autonomos                # opcional: tema de hashtags (ver content/hashtags.yaml)
   compartir: "Envíaselo a…"          # opcional: línea 📩 para que la reenvíen por mensaje
@@ -160,7 +160,7 @@ Todas admiten `fondo: claro | arena | suave | oscuro | color`. En los textos, `*
 
 **Para llegar a más gente:** Instagram reparte cada pieza sobre todo según el tiempo de visionado, los «me gusta» y las veces que se reenvía por mensaje. Por eso la mitad de las publicaciones son reels (martes y jueves 20:30, sábado 11:00), los reels llevan música autorizada de Instagram (`config/brand.yaml → instagram.musica_reels`; si algo falla, salen sin música) y las piezas más útiles terminan con una línea `compartir`. Los hashtags (máximo 5) sirven para que Instagram entienda el tema y para su buscador: usa el tema más concreto de `content/hashtags.yaml`. Para ver qué música se pondría: *Actions → Comprobar cuenta de Instagram*.
 
-**Historias con enlace al tarificador:** cada reel se sube también a historias justo después de publicarse. La historia es el mismo reel con el **enlace corto** de su producto escrito arriba en todas las pantallas y en el botón del cierre, que dura un poco más para que dé tiempo a apuntarlo: `tecubrimos.com/salud`, `/vida` y `/decesos` llevan al tarificador de servibroker.es de cada producto (con UTM `utm_medium=historia` para ver lo que traen), `/precio` al formulario «Pide tu precio» (reels de marca) y `/hipoteca` a la calculadora (los reels que la anuncian). Debajo del botón pone «Escríbelo en el navegador o respóndenos «SALUD»»: quien responde a la historia te escribe por mensaje directo, y ahí el enlace sí se puede tocar. La API de Instagram no deja a ninguna aplicación poner la **pegatina de enlace** en las historias (Meta lo dice en su documentación), por eso el enlace va escrito. Si quieres la pegatina en alguna, súbela tú desde el móvil (el vídeo está en `tecubrimos.com/media/<id>/historia.mp4`). Si la subida de la historia falla, el reel no se toca y se reintenta en las siguientes ejecuciones durante 6 horas. Se configura en `config/brand.yaml → historias` y `enlaces_cortos`.
+**Historias con enlace al tarificador:** cada reel se sube también a historias justo después de publicarse. La historia es el mismo reel con el **enlace corto** de su producto escrito arriba en todas las pantallas y en el botón del cierre, que dura un poco más para que dé tiempo a apuntarlo: `tecubrimos.com/salud`, `/vida` y `/decesos` llevan al tarificador de servibroker.es de cada producto (con UTM `utm_medium=historia` para ver lo que traen), `/baja` al formulario del seguro de baja laboral, `/precio` al formulario «Pide tu precio» (reels de marca) y `/hipoteca` a la calculadora (los reels que la anuncian). Debajo del botón pone «Escríbelo en el navegador o respóndenos «SALUD»»: quien responde a la historia te escribe por mensaje directo, y ahí el enlace sí se puede tocar. La API de Instagram no deja a ninguna aplicación poner la **pegatina de enlace** en las historias (Meta lo dice en su documentación), por eso el enlace va escrito. Si quieres la pegatina en alguna, súbela tú desde el móvil (el vídeo está en `tecubrimos.com/media/<id>/historia.mp4`). Si la subida de la historia falla, el reel no se toca y se reintenta en las siguientes ejecuciones durante 6 horas. Se configura en `config/brand.yaml → historias` y `enlaces_cortos`.
 
 **Pausar todo** (luto, crisis, vacaciones): `config/schedule.yaml → pausa_total: true`.
 **Ritmo:** se alternan estática y vídeo: imagen o carrusel lunes, miércoles y viernes a las 13:30; reel con vídeo real martes y jueves a las 20:30 y sábados a las 11:00. Si un festivo de `pausas` cae en medio, ese día no sale nada y pueden coincidir dos del mismo tipo seguidas.
@@ -174,7 +174,7 @@ Todas admiten `fondo: claro | arena | suave | oscuro | color`. En los textos, `*
 ## Páginas de producto y formulario «Pide tu precio»
 
 La web tiene una página por producto, pensada para salir en Google y para captar peticiones de precio:
-**tecubrimos.com/seguro-de-salud/**, **/seguro-de-vida/** y **/seguro-de-decesos/**, más **/presupuesto/** (el formulario solo, sin indexar). Su texto está en `content/productos/*.md` (cabecera con título, descripción, puntos, preguntas frecuentes y fuentes; el formato está en `src/tecubrimos/productos.py`).
+**tecubrimos.com/seguro-de-salud/**, **/seguro-de-vida/**, **/seguro-de-decesos/** y **/seguro-de-baja-laboral/**, más **/presupuesto/** (el formulario solo, sin indexar). Su texto está en `content/productos/*.md` (cabecera con título, descripción, puntos, preguntas frecuentes y fuentes; el formato está en `src/tecubrimos/productos.py`).
 
 Cada página tiene arriba el botón **«Calcula tu precio online»**, que lleva al tarificador de servibroker.es de ese producto (`portal` en `config/brand.yaml`, con UTM para saber que viene de Te Cubrimos), el botón de WhatsApp y la lista de aseguradoras (`empresa.aseguradoras`). Debajo va el formulario «¿Prefieres que te llamemos?» (nombre, teléfono, edad, código postal, personas o capital, cuándo llamar, consentimiento de protección de datos), para quien no quiere rellenar el tarificador.
 
@@ -185,6 +185,8 @@ Cada página tiene arriba el botón **«Calcula tu precio online»**, que lleva 
 | `formulario.endpoint` con la dirección de un servicio de formularios (por ejemplo, Formspree) o de tu CRM | La solicitud se envía sola y el cliente ve «¡Gracias!». Pon también `formulario.proveedor` para el aviso de protección de datos. |
 | Sin `endpoint`, con `empresa.whatsapp_e164` (como está ahora: 971 88 11 59) | Se abre WhatsApp con los datos escritos, dirigido a ese número; también puede elegir enviarlo por email. |
 | Sin `endpoint` ni WhatsApp | Se abre el correo del cliente con los datos escritos, dirigido a `formulario.email`. |
+
+**Seguro de baja laboral (ILT):** **tecubrimos.com/seguro-de-baja-laboral/**, sobre todo para autónomos (producto `baja` en `config/brand.yaml`, color azul). servibroker.es no tiene tarificador de este seguro, así que todos sus botones llevan a su formulario, que pide además la profesión y cuánto querría cobrar por día de baja (también en «Pide tu precio», que tiene la opción «Baja laboral»). Sale en la portada con un aviso bajo las tarjetas (`portada:` en su archivo), en el menú en pantallas anchas, en el pie y en las ofertas de enero. En Instagram tiene su color y su pastilla «Baja laboral», y su enlace corto es tecubrimos.com/baja.
 
 **Páginas para casos concretos:** además de la principal de cada producto, hay páginas para búsquedas concretas (`/seguro-de-salud-autonomos/`, `/seguro-de-salud-empresas/`, `/seguro-de-vida-hipoteca/`). Son archivos de `content/productos/` con `principal: false` y `caso: "Para autónomos"`; la página principal las enlaza sola en «Según tu caso». La página de la correduría y sus oficinas está en `content/paginas/`.
 

@@ -44,8 +44,12 @@ def site_links(brand: dict) -> dict:
     }
 
 
-def _calculadora(brand: dict, producto: str, contenido: str) -> str:
-    """Enlace al tarificador online del producto (portal), con UTM para medir de dónde viene."""
+def _calculadora(brand: dict, producto: str, contenido: str) -> str | None:
+    """Enlace al tarificador online del producto (portal), con UTM para medir de dónde viene.
+    None si el producto no tiene tarificador online (la baja laboral): entonces se pide precio con el
+    formulario de su página."""
+    if producto not in (brand.get("portal") or {}):
+        return None
     return portal_url(brand, producto, content=contenido, medium="web",
                       source=brand.get("utm", {}).get("campaign_prefix", "web"))
 
@@ -277,6 +281,7 @@ def build_site(settings: Settings, out: Path, today=None) -> Path:
     ofertas = ofertas_portada(settings, today, paginas_web)
     html = env.get_template("index.html.j2").render(
         **common, root="", seccion="inicio", ultimas=articulos[:3], avisos=avisos, ofertas=ofertas,
+        avisos_productos=[pr for pr in productos if pr.portada],
         schema={"@context": "https://schema.org", "@graph": [org]})
     (out / "index.html").write_text(html, encoding="utf-8")
 
@@ -336,10 +341,12 @@ def build_site(settings: Settings, out: Path, today=None) -> Path:
         page = plantilla.render(**common, root="../", seccion=pr.producto, p=pr, url=url, schema=schema,
                                 guias=guias, producto=pr.producto, calculadora=calculadora, padre=padre,
                                 subpaginas=casos(productos, pr.producto) if pr.principal else [],
-                                titulo_form="¿Prefieres que <em>te llamemos</em>?",
+                                titulo_form=("¿Prefieres que <em>te llamemos</em>?" if calculadora
+                                             else "Pide tu precio <em>sin compromiso</em>"),
                                 lead_form="Déjanos tus datos y te llamamos con precios de varias aseguradoras. "
                                           "Es gratis y sin compromiso.",
-                                sticky_href=calculadora, sticky_portal=pr.producto, sticky_label="Calcula tu precio")
+                                sticky_href=calculadora or "#precio", sticky_portal=pr.producto if calculadora else None,
+                                sticky_label="Calcula tu precio" if calculadora else "Pide tu precio")
         (out / pr.slug).mkdir(parents=True, exist_ok=True)
         (out / pr.slug / "index.html").write_text(page, encoding="utf-8")
 
@@ -347,7 +354,8 @@ def build_site(settings: Settings, out: Path, today=None) -> Path:
     (out / "presupuesto").mkdir(parents=True, exist_ok=True)
     (out / "presupuesto" / "index.html").write_text(env.get_template("presupuesto.html.j2").render(
         **common, root="../", seccion="presupuesto", url=f"{base}/presupuesto/", productos=productos,
-        calculadoras={pr.producto: _calculadora(brand, pr.producto, "presupuesto") for pr in productos},
+        calculadoras={pr.producto: _calculadora(brand, pr.producto, "presupuesto") for pr in productos
+                      if _calculadora(brand, pr.producto, "presupuesto")},
         producto="", sticky_href="#precio"), encoding="utf-8")
 
     # Páginas institucionales (quiénes somos y oficinas)

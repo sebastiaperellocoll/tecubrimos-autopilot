@@ -8,7 +8,7 @@ from .content import Post
 MAX_CAPTION = 2200
 MAX_HASHTAGS_IG = 5   # límite de Instagram desde diciembre de 2025
 
-CTA_EMOJI = {"salud": "🩺", "vida": "🧡", "decesos": "🕊️", "marca": "👋"}
+CTA_EMOJI = {"salud": "🩺", "vida": "🧡", "decesos": "🕊️", "baja": "💼", "marca": "👋"}
 
 
 def hashtags_for(post: Post, hashtag_sets: dict, limit: int = 8) -> list[str]:

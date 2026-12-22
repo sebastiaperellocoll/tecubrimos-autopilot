@@ -17,6 +17,14 @@ ofertas:
     nota: "Según las bases y la vigencia de cada aseguradora."
     hasta: 2026-12-31
 
+  - id: baja-laboral-autonomos
+    etiqueta: "Autónomos · baja laboral"
+    titulo: "¿Y si mañana te pones de baja?"
+    texto: "Los 3 primeros días no cobras nada y después, solo una parte de tu base. Te buscamos un seguro que te pague cada día."
+    boton: "Pide tu precio"
+    enlace: "seguro-de-baja-laboral/?desde=oferta-baja#precio"
+    desde: 2026-12-30
+
   - id: revision-gratis
     etiqueta: "Gratis y sin compromiso"
     titulo: "Te revisamos tus seguros"

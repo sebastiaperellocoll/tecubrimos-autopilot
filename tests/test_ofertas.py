@@ -5,7 +5,7 @@ import pytest
 
 from tecubrimos.build import build_site, ofertas_portada
 
-PAGINAS = {"presupuesto", "calculadora-bonificacion-hipoteca", "seguro-de-salud"}
+PAGINAS = {"presupuesto", "calculadora-bonificacion-hipoteca", "seguro-de-salud", "seguro-de-baja-laboral"}
 
 
 def _escribir(settings, texto):
@@ -45,4 +45,7 @@ def test_la_portada_ensena_las_ofertas(settings, tmp_path):
     assert 'data-hasta="2026-12-31T23:59:59+01:00"' in portada
     out2 = tmp_path / "dist2"
     build_site(settings, out2, today=date(2027, 1, 2))
-    assert (out2 / "index.html").read_text(encoding="utf-8").count('class="oferta"') == 2
+    portada2 = (out2 / "index.html").read_text(encoding="utf-8")
+    # En enero ya no está la promoción de salud y ha entrado la de la baja laboral (desde el 30/12), la primera.
+    assert portada2.count('class="oferta"') == 3
+    assert portada2.index('data-oferta="baja-laboral-autonomos"') < portada2.index('data-oferta="revision-gratis"')

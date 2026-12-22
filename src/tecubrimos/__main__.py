@@ -277,7 +277,7 @@ def cmd_musica(args) -> int:
         tareas = [(f"«{q.strip()}»", q.strip(), False) for q in args.buscar.split(",") if q.strip()]
     else:
         tareas = []
-        for producto in ([args.producto] if args.producto else ["salud", "vida", "decesos", "marca"]):
+        for producto in ([args.producto] if args.producto else ["salud", "vida", "decesos", "baja", "marca"]):
             _, query, tendencias = music_query(Post(id="prueba", titulo="", producto=producto, formato="reel",
                                                     slides=[], gancho="", cuerpo=""), s.brand)
             tareas.append((producto, query, tendencias))
@@ -445,7 +445,7 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(func=cmd_publish_due)
 
     p = sub.add_parser("musica", help="muestra la música que se pondría a los reels (solo lectura)")
-    p.add_argument("--producto", choices=["salud", "vida", "decesos", "marca"])
+    p.add_argument("--producto", choices=["salud", "vida", "decesos", "baja", "marca"])
     p.add_argument("--buscar", help="busca otra palabra en lugar de la configurada")
     p.add_argument("--n", type=int, default=8, help="cuántas canciones mostrar")
     p.set_defaults(func=cmd_musica)

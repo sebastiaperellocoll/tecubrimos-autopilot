@@ -27,7 +27,8 @@ def _escribe(folder, nombre="seguro-de-salud.md", *, producto="salud", descripci
 
 def test_real_product_pages_are_valid(settings):
     productos = load_productos(productos_dir(settings))
-    assert [p.slug for p in productos if p.principal] == ["seguro-de-salud", "seguro-de-vida", "seguro-de-decesos"]
+    assert [p.slug for p in productos if p.principal] == [
+        "seguro-de-salud", "seguro-de-vida", "seguro-de-decesos", "seguro-de-baja-laboral"]
     assert {p.slug for p in productos if not p.principal} >= {
         "seguro-de-salud-autonomos", "seguro-de-salud-empresas", "seguro-de-vida-hipoteca"}
     otras = otras_paginas(settings)
@@ -82,7 +83,14 @@ def test_build_site_renders_product_pages_and_form(settings, tmp_path):
             assert f'› {p.caso}</p>' in page
         assert 'id="pide-precio"' in page and f'<input type="hidden" name="producto" value="{p.producto}">' in page
         assert 'data-email="info@servibroker.es"' in page and 'name="privacidad"' in page
-        assert f"utm_content=pagina-{p.slug}" in page and f'data-portal="{p.producto}"' in page
+        if p.producto == "baja":
+            # Sin tarificador online: todos los botones llevan a su formulario, con los campos de la baja.
+            assert "utm_content=" not in page and "data-portal=" not in page and "Calcula tu precio online" not in page
+            assert 'href="#precio">Pide tu precio' in page and 'name="profesion"' in page and 'name="subsidio"' in page
+            assert 'name="personas"' not in page and 'name="capital"' not in page
+        else:
+            assert f"utm_content=pagina-{p.slug}" in page and f'data-portal="{p.producto}"' in page
+            assert 'name="profesion"' not in page
         assert 'data-whatsapp="34971881159"' in page and "https://wa.me/34971881159?text=" in page
         tipos = []
         for bloque in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S):
@@ -96,10 +104,15 @@ def test_build_site_renders_product_pages_and_form(settings, tmp_path):
     assert "/presupuesto/" not in sitemap
     # Un botón por producto (no uno por página: autónomos, empresas e hipoteca son del mismo producto)
     assert re.findall(r'class="btn btn-ghost" data-portal="(\w+)"', general) == ["salud", "vida", "decesos"]
+    assert re.findall(r'name="producto" value="(\w+)"', general) == ["salud", "vida", "decesos", "baja"]
+    assert 'data-solo="baja"' in general and "Seguro de baja laboral" in general
     assert "Salud para autónomos" in general and "Vida para tu hipoteca" in general
 
     portada = (out / "index.html").read_text(encoding="utf-8")
     assert 'href="seguro-de-salud/"' in portada and 'href="presupuesto/"' in portada
+    # La baja laboral: aviso bajo las tarjetas y en el menú (que en pantallas medianas se oculta)
+    assert 'class="banner-calc banner-baja" href="seguro-de-baja-laboral/"' in portada
+    assert 'class="menu-link menu-prod menu-baja" href="seguro-de-baja-laboral/"' in portada
     assert 'data-portal="salud"' in portada and "AXA, Adeslas" in portada and "Sanitas y Zurich" in portada
     assert "google-site-verification" not in portada
 

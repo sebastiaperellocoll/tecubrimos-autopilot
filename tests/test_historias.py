@@ -73,6 +73,17 @@ def test_cada_producto_lleva_a_su_tarificador(settings):
         assert f"«{producto.upper()}»" in info["pista"]
 
 
+def test_baja_laboral_lleva_a_su_formulario(settings, tmp_path):
+    from tecubrimos.build import build_site
+
+    info = story_link(_post(settings, "reel-baja-autonomo"), settings.brand)
+    assert info["texto"] == "tecubrimos.com/baja" and "«BAJA»" in info["pista"]
+    assert info["destino"] == "/seguro-de-baja-laboral/?desde=historia#precio"
+    build_site(settings, tmp_path / "dist")
+    assert 'url=/seguro-de-baja-laboral/?desde=historia#precio"' in (
+        tmp_path / "dist" / "baja" / "index.html").read_text(encoding="utf-8")
+
+
 def test_marca_y_calculadora(settings):
     marca = story_link(_post(settings, "reel-te-cubrimos"), settings.brand)
     assert marca["texto"] == "tecubrimos.com/precio" and marca["destino"] == "/presupuesto/?desde=historia#precio"

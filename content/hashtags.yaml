@@ -6,6 +6,7 @@ siempre: ["#tecubrimos"]
 salud: ["#segurodesalud", "#seguromedico", "#saludprivada", "#sanidad"]
 vida: ["#segurodevida", "#finanzaspersonales", "#educacionfinanciera", "#protegeatufamilia"]
 decesos: ["#segurodedecesos", "#decesos", "#familia", "#tranquilidad"]
+baja: ["#autonomos", "#bajalaboral", "#incapacidadtemporal", "#emprendedores"]
 marca: ["#correduriadeseguros", "#corredordeseguros", "#asesordeseguros", "#seguros"]
 
 listas: ["#listasdeespera", "#sanidadpublica", "#segurodesalud", "#sanidad"]
