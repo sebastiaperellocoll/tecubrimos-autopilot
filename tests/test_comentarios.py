@@ -118,7 +118,7 @@ def test_manda_el_enlace_a_quien_comenta_precio(settings):
     assert [m[0] for m in ig.mensajes] == ["C1"]
     assert "seguro-de-baja-laboral/?desde=mensaje-reel-baja-autonomo#precio" in ig.mensajes[0][1]
     assert ig.respuestas == [("C1", settings.brand["comentarios"]["respuesta_publica"])]
-    assert any("@lucia" in line for line in lineas) and any("funciona" in line for line in lineas)
+    assert any("@lucia" in line for line in lineas) and any("está listo" in line for line in lineas)
     est = EstadoComentarios.load(estado_path(settings))
     assert est.operativo and est.envio == "ok"
     assert {k: v["resultado"] for k, v in est.atendidos.items()} == {

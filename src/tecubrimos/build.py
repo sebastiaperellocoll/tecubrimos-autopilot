@@ -19,7 +19,7 @@ from xml.sax.saxutils import escape as xml_escape
 from .articles import Article, load_articles, published, related, today_madrid, validate_articles
 from .config import Settings, load_yaml
 from .content import Post, load_posts, validate_posts
-from .links import portal_url, short_links
+from .links import portal_url, short_links, story_link
 from .productos import (PAGINAS_FIJAS, Producto, casos, load_paginas, load_productos, principales,
                         validate_paginas, validate_productos)
 from .render import Renderer
@@ -565,7 +565,7 @@ def _digest(post: Post, settings: Settings, catalog: dict | None = None) -> str:
     h.update((Path(__file__).parent / "render.py").read_bytes())
     if post.formato == "reel":
         h.update((Path(__file__).parent / "video.py").read_bytes())
-        h.update((Path(__file__).parent / "links.py").read_bytes())   # enlace de la versión para historias
+        h.update(json.dumps(story_link(post, settings.brand) or {}, sort_keys=True).encode())   # su historia
         clip_ids = [str(s.data["clip"]) for s in post.slides if s.data.get("clip")]
         if clip_ids:
             catalog = catalog if catalog is not None else load_clips(settings)

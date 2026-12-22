@@ -319,7 +319,9 @@ def _cuenta_comentarios(s, client) -> None:
         else:
             print("  ✓ El token puede leer comentarios y contestar por mensaje.")
     est = EstadoComentarios.load(estado_path(s))
-    estado = "funciona" if est.operativo else "aún no comprobado" if est.comprobado is None else "no funciona"
+    estado = ("funciona: ya ha salido algún mensaje" if est.operativo and est.envio == "ok"
+              else "listo, aún no ha salido ningún mensaje" if est.operativo
+              else "aún no comprobado" if est.comprobado is None else "no funciona")
     print(f"  Comenta PRECIO → enlace por mensaje: {estado}" + (f" ({est.aviso})" if est.aviso else ""))
 
 

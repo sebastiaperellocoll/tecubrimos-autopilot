@@ -220,7 +220,7 @@ def responder(settings: Settings, now: datetime, *, client: InstagramClient | No
         est.aviso = None
     est.save(now)
     if est.operativo and not antes:
-        lines.append("Contestar comentarios por mensaje funciona: la invitación a comentar «PRECIO» sale desde "
+        lines.append("Contestar comentarios por mensaje está listo: la invitación a comentar «PRECIO» sale desde "
                      "la próxima publicación.")
     if enviados == 0 and not lines:
         lines.append("Comentarios revisados: ninguno nuevo pide el enlace.")
