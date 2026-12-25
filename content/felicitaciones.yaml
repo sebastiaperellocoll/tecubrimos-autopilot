@@ -30,11 +30,11 @@ felicitaciones:
     hashtags: ["#FelizAñoNuevo", "#Feliz{año}", "#AñoNuevo"]
     diapositivas:
       - plantilla: portada
-        clip: paseo-amanecer
+        clip: fuegos-artificiales
         etiqueta: "{fecha}"
         titulo: "¡Feliz *{año}*!"
       - plantilla: texto
-        clip: familia-reencuentro
+        clip: paseo-amanecer
         titulo: "Gracias por un año más a nuestro lado."
         cuerpo: "A los que confiáis en nosotros, a los que nos seguís y a los que estáis por llegar."
       - plantilla: felicitacion
@@ -62,7 +62,7 @@ felicitaciones:
         etiqueta: "{fecha}"
         titulo: "¡Feliz *Noche de Reyes*!"
       - plantilla: texto
-        clip: navidad-familia-salon
+        clip: arbol-navidad-luces
         titulo: "Salud, calma y mucha ilusión."
         cuerpo: "Es lo que les hemos pedido para vosotros y para los vuestros."
       - plantilla: felicitacion

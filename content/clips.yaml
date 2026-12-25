@@ -464,3 +464,19 @@ clips:
     inicio: 0
     descripcion: Manos abriendo una caja de regalo envuelta en papel kraft con lazo (vertical; sin caras). Hacia el segundo 6 se abre la caja y se lee «Thank you» en una tarjeta, así que se usa desde el principio y como mucho 5,5 s.
     productos: [salud, marca]
+
+  # ── Fiestas (content/felicitaciones.yaml) ──────────────────
+  fuegos-artificiales:
+    pexels: 19732710
+    autor: daniel Iakobovszky
+    pagina: https://www.pexels.com/video/fireworks-19732710/
+    inicio: 1
+    descripcion: Fuegos artificiales dorados en el cielo de noche (vertical, 22 s); abajo asoman unas luces de árbol.
+    productos: [marca]
+
+  arbol-navidad-luces:
+    pexels: 35084696
+    pagina: https://www.pexels.com/video/festive-christmas-tree-with-glowing-lights-35084696/
+    inicio: 0
+    descripcion: Ramas de un árbol de Navidad con luces cálidas y una bola roja, primer plano (vertical; sin personas).
+    productos: [marca]
