@@ -8,7 +8,7 @@ from __future__ import annotations
 import hashlib
 import json
 import shutil
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import quote_plus, urlparse
 
@@ -549,6 +549,11 @@ p {{ font-size:26px; margin:0; color:rgba(251,245,236,.82); }}
     return out / "assets" / "og.jpg"
 
 
+# Plantillas que solo cuentan en la huella de las piezas que las usan: las demás no dependen de ellas, y
+# así añadirlas o retocarlas no obliga a rehacer todas las piezas.
+PLANTILLAS_PROPIAS = {"felicitacion.html.j2"}
+
+
 def _digest(post: Post, settings: Settings, catalog: dict | None = None) -> str:
     """Huella del contenido + plantillas: si no cambia, no hace falta volver a renderizar.
 
@@ -559,7 +564,10 @@ def _digest(post: Post, settings: Settings, catalog: dict | None = None) -> str:
 
     h = hashlib.sha256()
     h.update(json.dumps(post.raw, sort_keys=True, ensure_ascii=False, default=str).encode())
+    usadas = {f"{s.template}.html.j2" for s in post.slides}
     for f in sorted(settings.templates_dir.glob("*")):
+        if f.name in PLANTILLAS_PROPIAS and f.name not in usadas:
+            continue
         h.update(f.read_bytes())
     h.update((settings.root / "config" / "brand.yaml").read_bytes())
     h.update((Path(__file__).parent / "render.py").read_bytes())
@@ -580,12 +588,18 @@ def build_media(settings: Settings, out: Path, only: list[str] | None = None, li
                 make_video: bool = True, cache_dir: Path | None = None) -> dict:
     from .clips import load_clips, validate_clips
 
-    posts = load_posts(settings.content_file)
+    from . import felicitaciones
+
+    # La cola y las felicitaciones de los próximos meses (sus vídeos quedan hechos mucho antes del día;
+    # las de hace más de 2 días ya no hacen falta).
+    hoy = felicitaciones.hoy_madrid()
+    posts = load_posts(settings.content_file) + [
+        p for p in felicitaciones.proximas(settings.content_file, hoy) if p.fecha_fija >= hoy - timedelta(days=2)]
     hashtags = load_yaml(settings.hashtags_file)
     catalog = load_clips(settings)
     errors = validate_posts(posts, hashtags, clips=catalog) + validate_clips(catalog)
     if errors:
-        raise ValueError("Hay errores en content/posts.yaml:\n  - " + "\n  - ".join(errors))
+        raise ValueError("Hay errores en content/posts.yaml o content/felicitaciones.yaml:\n  - " + "\n  - ".join(errors))
     if only:
         posts = [p for p in posts if p.id in set(only)]
     if limit:

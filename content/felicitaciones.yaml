@@ -1,0 +1,251 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  FELICITACIONES DE LAS FIESTAS
+#  Cada fiesta se felicita todos los años, ese mismo día y a su hora, con un reel corto (vídeo real y
+#  música) que también sube a historias, sin enlace: no vende nada, solo felicita a clientes,
+#  seguidores y a quienes aún no os conocen. Ese día no sale ninguna otra pieza de la cola; la cola
+#  sigue al día siguiente. Los vídeos se generan solos con meses de antelación.
+#
+#  fecha:   "MM-DD" (fija) · {mes: 5, domingo: 1} (primer domingo de mayo; -1 = el último) ·
+#           {pascua: -3} (días desde el domingo de Pascua: -3 es el Jueves Santo)
+#  hora:    entre las 08:00 y las 22:30 (cuando el publicador está en marcha)
+#  textos:  {año} se cambia por el año (Año Nuevo) y {fecha} por el día («25 de diciembre»)
+#  por_año: cambios de un año concreto, p. ej. {2027: {hora: "13:00"}}, o {2027: false} para saltarla
+#  activa: false   para dejar de felicitar una fiesta
+#  Diapositivas: las mismas plantillas que en posts.yaml, más «felicitacion» (cierre con título, deseo,
+#  firma y un adorno: motivo estrellas, corazones, confeti o flores).
+#  Las pausas de config/schedule.yaml también cuentan: un día en pausa no sale ni la felicitación.
+# ─────────────────────────────────────────────────────────────────────────────
+ajustes:
+  hora: "12:00"
+  solo: true                 # ese día solo sale la felicitación
+  musica_respaldo: vida      # si la búsqueda de música no da nada, una de las canciones fijas de «vida»
+
+felicitaciones:
+
+  - clave: ano-nuevo
+    nombre: Año Nuevo
+    fecha: "01-01"
+    hora: "12:30"
+    musica: "celebration"
+    hashtags: ["#FelizAñoNuevo", "#Feliz{año}", "#AñoNuevo"]
+    diapositivas:
+      - plantilla: portada
+        clip: paseo-amanecer
+        etiqueta: "{fecha}"
+        titulo: "¡Feliz *{año}*!"
+      - plantilla: texto
+        clip: familia-reencuentro
+        titulo: "Gracias por un año más a nuestro lado."
+        cuerpo: "A los que confiáis en nosotros, a los que nos seguís y a los que estáis por llegar."
+      - plantilla: felicitacion
+        fondo: oscuro
+        motivo: confeti
+        titulo: "Que {año} venga con *salud* y calma."
+        texto: "Seguimos aquí para lo que necesitéis."
+    texto:
+      gancho: "¡Feliz {año}! 🎉 Gracias por un año más a nuestro lado."
+      cuerpo: |
+        Empezamos el año dando las gracias: a quienes ya confiáis en nosotros, a quienes nos seguís cada semana y a quienes aún no nos conocéis, pero lo haréis pronto.
+
+        Os deseamos un {año} con salud, con calma y con muchos buenos momentos junto a los vuestros. Nosotros seguimos aquí para lo que necesitéis. 🧡
+
+        El equipo de Te Cubrimos
+
+  - clave: reyes
+    nombre: Noche de Reyes
+    fecha: "01-05"
+    musica: "magical"
+    hashtags: ["#NocheDeReyes", "#ReyesMagos", "#FelicesReyes"]
+    diapositivas:
+      - plantilla: portada
+        clip: regalo-caja
+        etiqueta: "{fecha}"
+        titulo: "¡Feliz *Noche de Reyes*!"
+      - plantilla: texto
+        clip: navidad-familia-salon
+        titulo: "Salud, calma y mucha ilusión."
+        cuerpo: "Es lo que les hemos pedido para vosotros y para los vuestros."
+      - plantilla: felicitacion
+        fondo: oscuro
+        motivo: estrellas
+        titulo: "Que os traigan *todo* lo que habéis pedido."
+        texto: "Gracias por dejarnos cuidaros un año más."
+    texto:
+      gancho: "¡Feliz Noche de Reyes! 👑✨ Que os traigan todo lo que habéis pedido."
+      cuerpo: |
+        Esta noche los Reyes Magos recorren todas las casas. Nosotros también les hemos escrito nuestra carta, y en ella os hemos pedido salud, calma y mucha ilusión para el año que empieza.
+
+        A quienes confiáis en nosotros, a quienes nos seguís y a quienes nos conoceréis pronto: ¡felices Reyes! Que mañana haya sorpresas para todos. 🎁
+
+        El equipo de Te Cubrimos
+
+  - clave: san-valentin
+    nombre: San Valentín
+    fecha: "02-14"
+    musica: "romantic piano"
+    hashtags: ["#SanValentin", "#14DeFebrero", "#Amor"]
+    diapositivas:
+      - plantilla: portada
+        clip: manos-mayores
+        etiqueta: "{fecha}"
+        titulo: "Feliz *San Valentín*."
+      - plantilla: texto
+        clip: pareja-abrazo
+        titulo: "Por los que nos cuidan cada día."
+        cuerpo: "Y por los que cuidamos nosotros. Hoy es un buen día para decirles lo mucho que importan."
+      - plantilla: felicitacion
+        fondo: oscuro
+        motivo: corazones
+        titulo: "Que hoy no falte *un abrazo*."
+        texto: "Ni hoy ni ningún otro día del año."
+    texto:
+      gancho: "Feliz San Valentín 💛 Por los que nos cuidan cada día."
+      cuerpo: |
+        Hoy celebramos el cariño en todas sus formas: la pareja, la familia, los amigos de siempre… y todas esas personas que nos cuidan sin hacer ruido.
+
+        A quienes confiáis en nosotros, a quienes nos seguís y a quienes aún no nos conocéis: feliz San Valentín. Que hoy no falte un abrazo. 💌
+
+        El equipo de Te Cubrimos
+
+  - clave: dia-del-padre
+    nombre: Día del Padre
+    fecha: "03-19"
+    musica: "acoustic"
+    hashtags: ["#DiaDelPadre", "#FelizDiaDelPadre", "#19DeMarzo"]
+    diapositivas:
+      - plantilla: portada
+        clip: padre-hombros-calle
+        etiqueta: "{fecha}"
+        titulo: "Feliz día, *papá*."
+      - plantilla: texto
+        clip: padre-hombros-casa
+        titulo: "Por los que nos enseñaron a caminar."
+        cuerpo: "Y siguen ahí, aunque ya caminemos solos."
+      - plantilla: felicitacion
+        fondo: oscuro
+        motivo: estrellas
+        titulo: "¡Feliz *Día del Padre*!"
+        texto: "Un abrazo enorme para todos los padres."
+    texto:
+      gancho: "¡Feliz Día del Padre! 💙 Por los que nos enseñaron a caminar."
+      cuerpo: |
+        Hoy es su día: el de los padres que nos llevaban a hombros, nos enseñaron a montar en bici y todavía nos preguntan si hemos llegado bien.
+
+        A todos los padres que confiáis en nosotros, que nos seguís o que nos conoceréis pronto: ¡felicidades! Y a los demás: hoy toca llamada o abrazo. 🤗
+
+        El equipo de Te Cubrimos
+
+  - clave: semana-santa
+    nombre: Semana Santa
+    fecha: {pascua: -3}      # Jueves Santo
+    musica: "acoustic"
+    hashtags: ["#SemanaSanta", "#Vacaciones", "#Descanso"]
+    diapositivas:
+      - plantilla: portada
+        clip: mar-atardecer
+        etiqueta: "Semana Santa"
+        titulo: "Días para *desconectar*."
+      - plantilla: texto
+        clip: paseo-bosque
+        titulo: "Descansad, disfrutad y volved con calma."
+        cuerpo: "Si os toca carretera, id sin prisas: lo importante es llegar bien."
+      - plantilla: felicitacion
+        fondo: oscuro
+        motivo: flores
+        titulo: "¡Feliz *Semana Santa*!"
+        texto: "Os esperamos a la vuelta para lo que necesitéis."
+    texto:
+      gancho: "¡Feliz Semana Santa! 🌿 Días para desconectar."
+      cuerpo: |
+        Llegan unos días para descansar, estar con la familia o escaparse a algún sitio bonito.
+
+        A quienes confiáis en nosotros, a quienes nos seguís y a quienes aún no nos conocéis: disfrutad mucho y, si os toca carretera, id sin prisas. Lo importante es llegar bien. 🚗
+
+        El equipo de Te Cubrimos
+
+  - clave: dia-de-la-madre
+    nombre: Día de la Madre
+    fecha: {mes: 5, domingo: 1}   # primer domingo de mayo
+    musica: "acoustic"
+    hashtags: ["#DiaDeLaMadre", "#FelizDiaDeLaMadre", "#Mama"]
+    diapositivas:
+      - plantilla: portada
+        clip: madre-hija-abrazo
+        etiqueta: "{fecha}"
+        titulo: "Feliz día, *mamá*."
+      - plantilla: texto
+        clip: familia-cocina
+        titulo: "Por las que siempre están."
+        cuerpo: "Las que lo dan todo sin pedir nada a cambio."
+      - plantilla: felicitacion
+        fondo: oscuro
+        motivo: flores
+        titulo: "¡Feliz *Día de la Madre*!"
+        texto: "Hoy y siempre, gracias por cuidar de todos."
+    texto:
+      gancho: "¡Feliz Día de la Madre! 🌷 Por las que siempre están."
+      cuerpo: |
+        Hoy celebramos a las madres: las que nos cuidaron, las que nos siguen cuidando y las que lo dan todo sin pedir nada a cambio.
+
+        A todas las madres que confiáis en nosotros, que nos seguís o que nos conoceréis pronto: ¡felicidades! Hoy toca abrazo largo. 💐
+
+        El equipo de Te Cubrimos
+
+  - clave: dia-de-los-abuelos
+    nombre: Día de los Abuelos
+    fecha: "07-26"
+    musica: "piano"
+    hashtags: ["#DiaDeLosAbuelos", "#Abuelos", "#26DeJulio"]
+    diapositivas:
+      - plantilla: portada
+        clip: abuelo-ajedrez
+        etiqueta: "{fecha}"
+        titulo: "Feliz día, *abuelos*."
+      - plantilla: texto
+        clip: abuela-punto
+        titulo: "Por todo lo que nos enseñan."
+        cuerpo: "Con paciencia, con cariño y con las mejores historias."
+      - plantilla: felicitacion
+        fondo: oscuro
+        motivo: estrellas
+        titulo: "¡Feliz *Día de los Abuelos*!"
+        texto: "Gracias por ser el corazón de tantas familias."
+    texto:
+      gancho: "¡Feliz Día de los Abuelos! 🧡 Por todo lo que nos enseñan."
+      cuerpo: |
+        Hoy, día de San Joaquín y Santa Ana, celebramos a los abuelos y abuelas: los que nos enseñaron a jugar al ajedrez, a hacer punto, a tener paciencia… y tantas cosas más.
+
+        A los abuelos que confiáis en nosotros, que nos seguís o que nos conoceréis pronto: ¡felicidades! Y a los nietos: hoy toca visita o llamada. 📞
+
+        El equipo de Te Cubrimos
+
+  - clave: navidad
+    nombre: Navidad
+    fecha: "12-25"
+    hora: "11:00"
+    por_año:
+      2026: {hora: "22:15"}   # este año se montó el mismo día de Navidad, por la noche
+    musica: "christmas"
+    hashtags: ["#FelizNavidad", "#Navidad", "#FelicesFiestas"]
+    diapositivas:
+      - plantilla: portada
+        clip: navidad-familia-mesa
+        etiqueta: "{fecha}"
+        titulo: "¡Feliz *Navidad*!"
+      - plantilla: texto
+        clip: navidad-familia-salon
+        titulo: "Gracias por confiar en nosotros."
+        cuerpo: "A los que ya nos dejáis cuidaros, a los que nos seguís y a los que estáis por llegar."
+      - plantilla: felicitacion
+        fondo: oscuro
+        motivo: estrellas
+        titulo: "Felices *fiestas*."
+        texto: "Que estos días vengan con calma, buena mesa y la gente que queréis."
+    texto:
+      gancho: "¡Feliz Navidad! 🎄✨ Gracias por confiar en nosotros un año más."
+      cuerpo: |
+        Hoy queremos felicitaros a todos: a nuestros clientes, que nos dejáis cuidar de lo que más queréis; a quienes nos seguís cada semana; y a quienes aún no nos conocéis, pero lo haréis pronto.
+
+        Que estos días vengan con calma, con buena mesa y con la gente que queréis cerca. ¡Felices fiestas! 🧡
+
+        El equipo de Te Cubrimos

@@ -29,11 +29,10 @@ franjas:
     formatos: [reel]
 
 # No publicar en estos días (festivos, luto, campañas en pausa…). Formato AAAA-MM-DD.
+# Ojo: un día en pausa tampoco sale la felicitación de la fiesta (content/felicitaciones.yaml).
+# Los días de felicitación no hace falta pausarlos: ese día solo sale la felicitación.
 pausas:
-  - "2026-12-24"
-  - "2026-12-25"
   - "2026-12-31"
-  - "2027-01-01"
   - "2027-01-06"
 
 # Si es true, el sistema no publica nada (interruptor de emergencia).

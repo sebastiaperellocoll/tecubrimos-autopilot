@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import Any
 
 from .config import Settings
-from .content import load_posts
+from .felicitaciones import todas as todas_las_piezas
 from .instagram import InstagramClient, InstagramError
 from .links import enlace_directo
 from .state import State
@@ -137,7 +137,7 @@ def responder(settings: Settings, now: datetime, *, client: InstagramClient | No
             recientes.append(rec)
     if not recientes:
         return []
-    posts = {p.id: p for p in load_posts(settings.content_file)}
+    posts = {p.id: p for p in todas_las_piezas(settings.content_file, now.date())}
     if client is None:
         from .publisher import make_client
 

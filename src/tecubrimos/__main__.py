@@ -22,6 +22,7 @@ from pathlib import Path
 from .captions import build_caption, caption_problems
 from .config import load_settings, load_yaml
 from .content import load_posts, validate_posts
+from .felicitaciones import todas as todas_las_piezas
 from .links import bio_link, portal_url
 from .publisher import preflight, publish_due, publish_now, wait_for_slot
 from .scheduler import tz
@@ -36,10 +37,14 @@ def cmd_check(args) -> int:
     s = _settings(args)
     from .clips import load_clips, validate_clips
 
-    posts = load_posts(s.content_file)
+    from . import felicitaciones
+
+    posts = todas_las_piezas(s.content_file)
     hashtags = load_yaml(s.hashtags_file)
     catalog = load_clips(s)
     errors = validate_posts(posts, hashtags, clips=catalog) + validate_clips(catalog)
+    errors += felicitaciones.validar(felicitaciones.cargar(felicitaciones.archivo(s.content_file)))
+    fiestas = [p for p in posts if p.es_felicitacion and p.fecha_fija >= felicitaciones.hoy_madrid()]
     for p in posts:
         cap = build_caption(p, s.brand, hashtags, comentarios=True)   # la versión más larga
         errors += [f"[{p.id}] {e}" for e in caption_problems(cap)]
@@ -85,7 +90,9 @@ def cmd_check(args) -> int:
         errors.append(str(exc))
         form = {}
     warn = preflight(s, need_credentials=False)
-    print(f"Publicaciones en cola: {len(posts)}")
+    print(f"Publicaciones en cola: {len(posts) - len([p for p in posts if p.es_felicitacion])}")
+    print("Próximas felicitaciones: " + (", ".join(
+        f"{p.raw['felicitacion']} ({p.fecha_fija:%d/%m/%Y} {p.hora_fija})" for p in fiestas) or "ninguna"))
     ya = published(articulos)
     print(f"Noticias de la web: {len(ya)} publicadas, {len(articulos) - len(ya)} programadas")
     print(f"Páginas de producto: {', '.join('/' + p.url_path for p in productos) or 'ninguna'}")
@@ -150,7 +157,7 @@ def cmd_clips(args) -> int:
     elif args.todos:
         ids = list(catalog)
     else:
-        ids = used_clip_ids(load_posts(s.content_file))
+        ids = used_clip_ids(todas_las_piezas(s.content_file))
     if not ids:
         print("Ningún reel usa vídeos de fondo todavía.")
         return 1 if errors else 0
@@ -172,7 +179,7 @@ def cmd_preview(args) -> int:
     from .preview import calendar_rows, grid_preview, write_calendar
 
     s = _settings(args)
-    posts = load_posts(s.content_file)
+    posts = todas_las_piezas(s.content_file)
     state = State.load(s.state_file)
     start = date.fromisoformat(args.start) if args.start else datetime.now(tz(s.schedule)).date()
     rows = calendar_rows(posts, state.published_ids(), start, s.schedule, days=args.days)
@@ -192,7 +199,7 @@ def cmd_preview(args) -> int:
 
 def cmd_caption(args) -> int:
     s = _settings(args)
-    posts = {p.id: p for p in load_posts(s.content_file)}
+    posts = {p.id: p for p in todas_las_piezas(s.content_file)}
     if args.post_id not in posts:
         print(f"No existe «{args.post_id}»", file=sys.stderr)
         return 1

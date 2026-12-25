@@ -14,7 +14,7 @@ from .config import Settings, load_yaml
 from .content import Post, load_posts, validate_posts
 from .instagram import InstagramClient, InstagramError
 from .links import story_link
-from .scheduler import Slot, next_post, open_slot, tz, upcoming_slot
+from .scheduler import Slot, fixed_slots, next_post, open_slot, open_slots, tz, upcoming_slots
 from .state import State
 
 MAX_FAILURES_PER_POST = 3
@@ -100,12 +100,17 @@ def make_client(settings: Settings, resolve_user: bool = True) -> InstagramClien
     return client
 
 
-def _load(settings: Settings) -> tuple[list[Post], dict]:
-    posts = load_posts(settings.content_file)
+def _load(settings: Settings, hoy=None) -> tuple[list[Post], dict]:
+    """Piezas de la cola más las felicitaciones de estos días (content/felicitaciones.yaml), y hashtags."""
+    from . import felicitaciones
+
+    posts = felicitaciones.todas(settings.content_file, hoy)
     hashtags = load_yaml(settings.hashtags_file)
     errors = validate_posts(posts, hashtags)
+    errors += felicitaciones.validar(felicitaciones.cargar(felicitaciones.archivo(settings.content_file)), hoy)
     if errors:
-        raise ValueError("Hay errores en content/posts.yaml:\n  - " + "\n  - ".join(errors))
+        raise ValueError("Hay errores en content/posts.yaml o content/felicitaciones.yaml:\n  - "
+                         + "\n  - ".join(errors))
     return posts, hashtags
 
 
@@ -120,14 +125,17 @@ def music_query(post: Post, brand: dict) -> tuple[bool, str | None, bool]:
     return (True, query or None, tendencias)
 
 
-# Canciones que no encajan con una correduría (cumpleaños, Navidad, fiesta, letras de amor…).
+# Canciones que no encajan nunca con una correduría…
 _MUSICA_DESCARTADA = re.compile(
-    r"birthday|cumplea|christmas|navidad|xmas|holiday|santa|halloween|wedding|boda|love|amor|disco|party|fiesta|"
-    r"la la|mariachi|bells|kids|baby|reggaet|trap|sexy|explicit|drunk|beer|vodka", re.I)
+    r"birthday|cumplea|halloween|wedding|boda|disco|la la|mariachi|kids|baby|reggaet|trap|sexy|explicit|"
+    r"drunk|beer|vodka", re.I)
+# …y las de fiesta (Navidad, amor…), que solo valen en las felicitaciones.
+_MUSICA_DE_FIESTA = re.compile(r"christmas|navidad|xmas|holiday|santa|love|amor|party|fiesta|bells", re.I)
 
 
-def music_ok(track: dict) -> bool:
-    return not _MUSICA_DESCARTADA.search(f"{track.get('title') or ''} {track.get('display_artist') or ''}")
+def music_ok(track: dict, fiesta: bool = False) -> bool:
+    texto = f"{track.get('title') or ''} {track.get('display_artist') or ''}"
+    return not _MUSICA_DESCARTADA.search(texto) and (fiesta or not _MUSICA_DE_FIESTA.search(texto))
 
 
 def pick_music(client, post: Post, brand: dict) -> tuple[str | None, str | None]:
@@ -135,18 +143,26 @@ def pick_music(client, post: Post, brand: dict) -> tuple[str | None, str | None]
     activa, query, tendencias = music_query(post, brand)
     if not activa or not str(getattr(client, "host", "")).endswith("facebook.com"):
         return (None, None)
-    fijas = [str(x) for x in (((brand.get("instagram") or {}).get("musica_reels") or {}).get("fijas") or {})
-             .get(post.producto) or []] if not post.raw.get("musica") else []
+    todas_fijas = (((brand.get("instagram") or {}).get("musica_reels") or {}).get("fijas") or {})
+    fijas = [str(x) for x in todas_fijas.get(post.producto) or []] if not post.raw.get("musica") else []
     if fijas:
         elegida = fijas[int(hashlib.sha1(post.id.encode()).hexdigest(), 16) % len(fijas)]
         return (elegida, f"canción fija de {post.producto} ({elegida})")
+    fiesta = post.es_felicitacion
+    # Felicitaciones: si la búsqueda no da nada, una de las canciones fijas de «musica_respaldo» (p. ej. vida)
+    respaldo = [str(x) for x in todas_fijas.get(str(post.raw.get("musica_respaldo") or "")) or []]
     try:
-        tracks = [t for t in (client.search_audio(query) if query else []) if music_ok(t)]
-        if not tracks and tendencias:
-            tracks = [t for t in client.search_audio(None) if music_ok(t)]
+        tracks = [t for t in (client.search_audio(query) if query else []) if music_ok(t, fiesta)]
+        if not tracks and tendencias and not respaldo:
+            tracks = [t for t in client.search_audio(None) if music_ok(t, fiesta)]
     except (InstagramError, requests.RequestException) as exc:
-        print(f"Aviso: no se pudo buscar música ({exc}); el reel sale sin música.")
-        return (None, None)
+        tracks = []
+        if not respaldo:
+            print(f"Aviso: no se pudo buscar música ({exc}); el reel sale sin música.")
+            return (None, None)
+    if not tracks and respaldo:
+        elegida = respaldo[int(hashlib.sha1(post.id.encode()).hexdigest(), 16) % len(respaldo)]
+        return (elegida, f"canción fija de {post.raw['musica_respaldo']} ({elegida})")
     if not tracks:
         return (None, None)
     # Elección estable por pieza entre las primeras opciones, para no repetir siempre la misma canción.
@@ -220,6 +236,8 @@ def publish_story_for(settings: Settings, post: Post, state: State, *, client: I
         return (f"Aviso: la historia de «{post.id}» no se pudo subir ({exc}); "
                 + ("se reintenta en la próxima ejecución." if quedan > 0 else "no se reintenta más."))
     state.record_story(post.id, res.media_id, info["texto"], now)
+    if not info["texto"]:
+        return f"Historia (la misma felicitación, sin enlace) subida ({res.media_id})."
     return f"Historia con el enlace {info['texto']} subida ({res.media_id})."
 
 
@@ -262,7 +280,7 @@ def retry_stories(settings: Settings, now: datetime, *, client: InstagramClient 
     if not recientes:
         return []   # lo normal: nada pendiente (ni se leen las piezas ni se llama a Instagram)
     try:
-        posts, _ = _load(settings)
+        posts, _ = _load(settings, now.date())
     except ValueError as exc:
         return [f"Aviso: no se pudieron reintentar las historias pendientes ({exc})."]
     pending = [p for p in pending_stories(settings, state, posts, now) if p.id not in skip]
@@ -289,12 +307,23 @@ def wait_for_slot(settings: Settings, now: datetime | None = None, max_minutes: 
     """
     schedule = settings.schedule
     now = (now or datetime.now(tz(schedule))).astimezone(tz(schedule))
-    if open_slot(now, schedule) is not None:
-        return None
-    slot = upcoming_slot(now, schedule, max_minutes)
-    if slot is None or State.load(settings.state_file).slot_done(slot.key):
+    fijas = _fijas(settings, now)
+    state = State.load(settings.state_file)
+    if any(not state.slot_done(s.key) for s in open_slots(now, schedule, fijas)):
+        return None   # hay una franja abierta sin cubrir: a publicar ya
+    slot = next((s for s in upcoming_slots(now, schedule, max_minutes, fijas) if not state.slot_done(s.key)), None)
+    if slot is None:
         return None
     return ((slot.start - now).total_seconds(), slot)
+
+
+def _fijas(settings: Settings, now: datetime) -> dict:
+    """Franjas reservadas de las felicitaciones (vacío si el contenido tiene errores: ya saldrán al publicar)."""
+    try:
+        posts, _ = _load(settings, now.date())
+    except (ValueError, OSError):
+        return {}
+    return fixed_slots(posts, settings.schedule)
 
 
 def publish_due(settings: Settings, now: datetime | None = None, *, dry_run: bool = False,
@@ -314,17 +343,29 @@ def publish_due(settings: Settings, now: datetime | None = None, *, dry_run: boo
 def _publish_slot(settings: Settings, now: datetime, *, dry_run: bool, client: InstagramClient | None,
                   http: Any) -> Outcome:
     schedule = settings.schedule
-    slot: Slot | None = open_slot(now, schedule)
-    if slot is None:
+    try:
+        posts, hashtags = _load(settings, now.date())
+    except ValueError:
+        if open_slot(now, schedule) is None:   # sin franja abierta no hace falta el contenido (ni fallar)
+            return Outcome("idle", f"{now:%Y-%m-%d %H:%M}: no hay ninguna franja abierta ahora.")
+        raise
+    abiertas = open_slots(now, schedule, fixed_slots(posts, schedule))
+    if not abiertas:
         return Outcome("idle", f"{now:%Y-%m-%d %H:%M}: no hay ninguna franja abierta ahora.")
     state = State.load(settings.state_file)
-    if state.slot_done(slot.key):
-        return Outcome("idle", f"La franja {slot.key} ya está cubierta.")
-    posts, hashtags = _load(settings)
     done = state.published_ids()
     # Saltamos piezas que han fallado demasiadas veces (quedan en state para revisarlas)
     blocked = {p.id for p in posts if state.recent_failures(p.id) >= MAX_FAILURES_PER_POST}
-    post = next_post(posts, done | blocked, slot.start.date(), slot.formats)
+    # Primero las franjas reservadas (felicitaciones) cuya pieza aún no ha salido; luego las normales
+    pendientes = [s for s in abiertas if not state.slot_done(s.key)
+                  and not (s.post_id and (s.post_id in done or s.post_id in blocked))]
+    if not pendientes:
+        return Outcome("idle", f"La franja {abiertas[-1].key} ya está cubierta.")
+    slot = sorted(pendientes, key=lambda s: (s.post_id is None, s.start))[0]
+    if slot.post_id:
+        post = next((p for p in posts if p.id == slot.post_id), None)
+    else:
+        post = next_post(posts, done | blocked, slot.start.date(), slot.formats)
     if post is None:
         return Outcome("idle", "La cola está vacía o no hay piezas permitidas para hoy. Añade publicaciones en content/posts.yaml.")
     problems = preflight(settings, need_credentials=not dry_run, need_base_url=not dry_run)
@@ -358,6 +399,8 @@ def _story_note(settings: Settings, post: Post) -> str:
         info = story_link(post, settings.brand)
     except ValueError as exc:
         return f" (la historia fallaría: {exc})"
+    if info and not info["texto"]:
+        return " y la subiría también a historias (sin enlace)"
     return f" y la subiría a historias con el enlace {info['texto']}" if info else ""
 
 

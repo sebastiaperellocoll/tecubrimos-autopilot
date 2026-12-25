@@ -1,0 +1,92 @@
+{% extends "base.html.j2" %}
+{# Cierre de las felicitaciones de las fiestas: título grande, un deseo corto y la firma, con un adorno
+   festivo opcional (motivo: estrellas, corazones, confeti o flores) que queda detrás del texto, en las
+   zonas libres de arriba y de abajo. Sus estilos van aquí para no tocar post.css (ver build.PLANTILLAS_PROPIAS). #}
+{% block main %}
+    <style>
+      .tpl-felicitacion .main { justify-content: center; }
+      .tpl-felicitacion .title { font-size: 132px; line-height: 1; }
+      .fmt-vertical.tpl-felicitacion .title { font-size: 150px; }
+      .fmt-vertical.bg-video.tpl-felicitacion .title { font-size: 132px; }
+      .fel-texto {
+        margin-top: 40px; font-size: 46px; line-height: 1.3; font-weight: 420;
+        color: var(--fg-2); text-wrap: pretty;
+      }
+      .bg-video .fel-texto { text-shadow: 0 2px 30px rgba(28,36,49,0.45); }
+      .fel-firma {
+        margin-top: 68px; display: flex; align-items: center; gap: 24px;
+        font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 42px; color: var(--fg);
+        font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+      }
+      .fel-firma::before {
+        content: ""; flex: 0 0 auto; width: 84px; height: 7px; border-radius: 4px;
+        background: linear-gradient(90deg, var(--ochre), var(--ember));
+      }
+      /* Fijo a la pantalla entera pero dentro de .main (z-index -1): detrás del texto y por encima del fondo */
+      .fel-motivo { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+      .fel-motivo svg { width: 100%; height: 100%; display: block; }
+    </style>
+    {% if s.motivo %}
+    {% set colores = {"o": "#F2B14C", "e": "#E2643A", "c": "#FBF5EC"} %}
+    <div class="fel-motivo" aria-hidden="true">
+      <svg viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <path id="fel-estrella" d="M0,-1 C0.1,-0.1 0.1,-0.1 1,0 C0.1,0.1 0.1,0.1 0,1 C-0.1,0.1 -0.1,0.1 -1,0 C-0.1,-0.1 -0.1,-0.1 0,-1Z"/>
+          <path id="fel-corazon" d="M0,0.85 C0,0.85 -0.9,0.2 -0.9,-0.36 C-0.9,-0.64 -0.68,-0.85 -0.42,-0.85 C-0.24,-0.85 -0.09,-0.75 0,-0.61 C0.09,-0.75 0.24,-0.85 0.42,-0.85 C0.68,-0.85 0.9,-0.64 0.9,-0.36 C0.9,0.2 0,0.85 0,0.85Z"/>
+          <g id="fel-flor">
+            {% for a in [0, 72, 144, 216, 288] %}<ellipse cx="0" cy="-0.5" rx="0.3" ry="0.5" transform="rotate({{ a }})"/>{% endfor %}
+          </g>
+        </defs>
+        {% if s.motivo == "estrellas" %}
+          {# x, y, tamaño, color, opacidad #}
+          {% for x, y, r, c, a in [
+              (842, 455, 64, "o", 1), (962, 560, 30, "c", 0.9), (730, 590, 20, "o", 0.85), (1000, 410, 16, "c", 0.7),
+              (640, 450, 12, "c", 0.6), (905, 700, 14, "o", 0.7),
+              (900, 1420, 44, "o", 0.95), (790, 1495, 18, "c", 0.8), (1000, 1340, 22, "c", 0.75), (640, 1460, 12, "o", 0.6),
+              (170, 455, 26, "o", 0.75), (285, 520, 12, "c", 0.6)] %}
+            <use href="#fel-estrella" transform="translate({{ x }} {{ y }}) scale({{ r }})" fill="{{ colores[c] }}" opacity="{{ a }}"/>
+          {% endfor %}
+          {% for x, y, r, c in [(780, 520, 5, "c"), (1010, 640, 4, "o"), (690, 410, 4, "o"), (850, 1520, 5, "c"),
+                                 (960, 1500, 4, "o"), (230, 410, 4, "c"), (560, 1525, 3, "c")] %}
+            <circle cx="{{ x }}" cy="{{ y }}" r="{{ r }}" fill="{{ colores[c] }}" opacity=".8"/>
+          {% endfor %}
+        {% elif s.motivo == "corazones" %}
+          {% for x, y, r, c, a, g in [
+              (850, 470, 62, "e", 0.95, -12), (975, 590, 28, "o", 0.9, 14), (735, 590, 18, "c", 0.75, -8),
+              (995, 420, 14, "c", 0.6, 10), (900, 1425, 40, "o", 0.9, 10), (790, 1500, 18, "e", 0.8, -14),
+              (1000, 1350, 16, "c", 0.7, 6), (180, 460, 22, "o", 0.75, -10), (290, 525, 11, "c", 0.6, 12)] %}
+            <use href="#fel-corazon" transform="translate({{ x }} {{ y }}) rotate({{ g }}) scale({{ r }})" fill="{{ colores[c] }}" opacity="{{ a }}"/>
+          {% endfor %}
+        {% elif s.motivo == "confeti" %}
+          {% for x, y, w, h, c, g in [
+              (820, 430, 30, 12, "o", 25), (930, 500, 24, 10, "e", -30), (720, 560, 22, 9, "c", 60),
+              (1005, 610, 26, 10, "o", -65), (870, 640, 18, 8, "c", 15), (650, 440, 16, 7, "e", -20),
+              (990, 420, 18, 8, "c", 40), (890, 1400, 28, 11, "e", -25), (780, 1480, 22, 9, "o", 35),
+              (1000, 1500, 20, 8, "c", -50), (660, 1520, 16, 7, "o", 70), (180, 440, 22, 9, "o", -35),
+              (290, 510, 16, 7, "e", 20)] %}
+            <rect x="{{ x - w / 2 }}" y="{{ y - h / 2 }}" width="{{ w }}" height="{{ h }}" rx="3" fill="{{ colores[c] }}" transform="rotate({{ g }} {{ x }} {{ y }})"/>
+          {% endfor %}
+          {% for x, y, r, c in [(770, 470, 8, "e"), (960, 560, 7, "c"), (840, 590, 6, "o"), (1010, 470, 5, "e"),
+                                 (950, 1450, 8, "o"), (840, 1530, 6, "c"), (720, 1430, 5, "e"), (240, 470, 6, "c")] %}
+            <circle cx="{{ x }}" cy="{{ y }}" r="{{ r }}" fill="{{ colores[c] }}"/>
+          {% endfor %}
+          <use href="#fel-estrella" transform="translate(880 520) scale(34)" fill="#F2B14C"/>
+        {% elif s.motivo == "flores" %}
+          {% for x, y, r, c, a, g in [
+              (850, 470, 60, "c", 0.9, 10), (970, 590, 30, "o", 0.85, -20), (735, 585, 20, "c", 0.7, 30),
+              (900, 1425, 42, "c", 0.85, -12), (790, 1500, 18, "o", 0.8, 25), (1000, 1350, 16, "c", 0.7, 0),
+              (180, 460, 24, "o", 0.7, 15)] %}
+            <g transform="translate({{ x }} {{ y }}) rotate({{ g }}) scale({{ r }})" opacity="{{ a }}">
+              <use href="#fel-flor" fill="{{ colores[c] }}"/>
+              <circle r="0.24" fill="{{ colores['e'] if c == 'o' else colores['o'] }}"/>
+            </g>
+          {% endfor %}
+        {% endif %}
+      </svg>
+    </div>
+    {% endif %}
+    {% if s.etiqueta %}<div class="kicker"><span class="ember-dot"></span>{{ s.etiqueta }}</div>{% endif %}
+    <h2 class="title" data-fit>{{ s.titulo|rich }}</h2>
+    {% if s.texto %}<p class="fel-texto" data-fit>{{ s.texto|rich }}</p>{% endif %}
+    {% if s.firma is not false %}<p class="fel-firma">{{ s.firma or "El equipo de Te Cubrimos" }}</p>{% endif %}
+{% endblock %}

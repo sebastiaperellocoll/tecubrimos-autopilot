@@ -36,12 +36,12 @@ def test_upcoming_slot_for_early_runs(settings):
     # viernes por la mañana: la de las 13:30
     slot = upcoming_slot(datetime(2026, 12, 11, 11, 30, tzinfo=MAD), sch, 140)
     assert slot and slot.key == "2026-12-11T13:30"
-    # festivo: no hay nada que esperar
-    assert upcoming_slot(datetime(2026, 12, 25, 12, 0, tzinfo=MAD), sch, 140) is None
+    # día en pausa (Nochevieja, jueves de reel): no hay nada que esperar
+    assert upcoming_slot(datetime(2026, 12, 31, 19, 0, tzinfo=MAD), sch, 140) is None
 
 
 def test_paused_days(settings):
-    assert open_slot(datetime(2026, 12, 25, 13, 40, tzinfo=MAD), settings.schedule) is None
+    assert open_slot(datetime(2026, 12, 31, 20, 40, tzinfo=MAD), settings.schedule) is None
 
 
 def test_saturday_only_reels(settings):

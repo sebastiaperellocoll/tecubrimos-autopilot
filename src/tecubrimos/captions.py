@@ -12,8 +12,12 @@ CTA_EMOJI = {"salud": "🩺", "vida": "🧡", "decesos": "🕊️", "baja": "�
 
 
 def hashtags_for(post: Post, hashtag_sets: dict, limit: int = 8) -> list[str]:
-    key = post.hashtags or post.producto
-    tags = list(hashtag_sets.get(key) or hashtag_sets.get(post.producto) or [])
+    propias = post.raw.get("etiquetas")   # las felicitaciones traen las suyas (#FelizNavidad…)
+    if isinstance(propias, list) and propias:
+        tags = [str(t) for t in propias]
+    else:
+        key = post.hashtags or post.producto
+        tags = list(hashtag_sets.get(key) or hashtag_sets.get(post.producto) or [])
     tags += list(hashtag_sets.get("siempre") or [])
     clean: list[str] = []
     for t in tags:
@@ -57,7 +61,8 @@ def build_caption(post: Post, brand: dict, hashtag_sets: dict, comentarios: bool
     compartir = str(post.raw.get("compartir") or "").strip()
     if compartir:
         parts += ["", f"📩 {compartir}"]
-    parts += [""] + cta_lines(post, brand, comentarios)
+    if not post.raw.get("felicitacion"):   # una felicitación no vende nada: sin llamada a la acción
+        parts += [""] + cta_lines(post, brand, comentarios)
     if post.fuentes:
         parts += ["", "Fuentes: " + "; ".join(post.fuentes) + "."]
     tags = hashtags_for(post, hashtag_sets, limit)

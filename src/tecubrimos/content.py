@@ -11,7 +11,7 @@ from .config import load_yaml
 
 PRODUCTS = ("salud", "vida", "decesos", "baja", "marca")
 FORMATS = ("imagen", "carrusel", "reel", "historia")
-TEMPLATES = ("portada", "dato", "lista", "mito", "frase", "compara", "texto", "cta")
+TEMPLATES = ("portada", "dato", "lista", "mito", "frase", "compara", "texto", "cta", "felicitacion")
 BACKGROUNDS = ("claro", "arena", "suave", "oscuro", "color")
 
 # Campos obligatorios por plantilla
@@ -24,7 +24,11 @@ REQUIRED = {
     "compara": ["titulo", "izquierda", "derecha"],
     "texto": [],
     "cta": [],
+    "felicitacion": ["titulo"],
 }
+
+# Adornos de la plantilla «felicitacion»
+MOTIVOS = ("estrellas", "corazones", "confeti", "flores")
 
 # Diapositivas permitidas por formato (mín, máx)
 SLIDE_LIMITS = {
@@ -36,6 +40,8 @@ SLIDE_LIMITS = {
 
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{2,60}$")
 MD_RE = re.compile(r"^(\d{2})-(\d{2})$")
+MD_FULL_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+HORA_RE = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 
 
 @dataclass
@@ -75,6 +81,23 @@ class Post:
     def allowed_on(self, day: date) -> bool:
         """¿Se puede publicar este día según su ventana desde/hasta?"""
         return window_contains(self.desde, self.hasta, day)
+
+    @property
+    def fecha_fija(self) -> date | None:
+        """Día fijo de publicación («fecha: AAAA-MM-DD», con «hora»): las felicitaciones de las fiestas."""
+        try:
+            return date.fromisoformat(str(self.raw["fecha"])) if self.raw.get("fecha") else None
+        except ValueError:
+            return None
+
+    @property
+    def hora_fija(self) -> str | None:
+        hora = str(self.raw.get("hora") or "").strip()
+        return hora if HORA_RE.match(hora) else None
+
+    @property
+    def es_felicitacion(self) -> bool:
+        return bool(self.raw.get("felicitacion"))
 
     def expired_on(self, day: date) -> bool:
         """La ventana (con fecha completa) ya pasó: nunca se publicará."""
@@ -186,6 +209,17 @@ def validate_posts(posts: list[Post], hashtag_sets: dict | None = None, clips: d
                     _parse_bound(bound)
                 except ValueError:
                     errors.append(f"{tag} fecha no válida: {bound} (usa AAAA-MM-DD o MM-DD)")
+        if p.raw.get("fecha") or p.raw.get("hora"):
+            if p.fecha_fija is None or not MD_FULL_RE.match(str(p.raw.get("fecha"))):
+                errors.append(f"{tag} «fecha» (día fijo) debe ser AAAA-MM-DD")
+            if p.hora_fija is None:
+                errors.append(f"{tag} «hora» (con «fecha») debe ser HH:MM, p. ej. 12:00")
+            if p.desde or p.hasta:
+                errors.append(f"{tag} una pieza con día fijo («fecha») no lleva «desde» ni «hasta»")
+        etiquetas = p.raw.get("etiquetas")
+        if etiquetas is not None and (not isinstance(etiquetas, list) or not all(
+                isinstance(t, str) and re.fullmatch(r"#?\w+", t.strip()) for t in etiquetas)):
+            errors.append(f"{tag} «etiquetas» debe ser una lista de hashtags (#Navidad…)")
         historia = p.raw.get("historia")
         if historia is not None and historia is not False:
             if not isinstance(historia, dict) or set(historia) - {"enlace", "pista"} or not all(
@@ -209,6 +243,8 @@ def validate_posts(posts: list[Post], hashtag_sets: dict | None = None, clips: d
                     errors.append(f"{stag}: «clip» (vídeo de fondo) solo se usa en reels")
                 elif clips is not None and str(cid) not in clips:
                     errors.append(f"{stag}: el clip «{cid}» no está en content/clips.yaml")
+            if s.template == "felicitacion" and s.data.get("motivo") and s.data["motivo"] not in MOTIVOS:
+                errors.append(f"{stag}: motivo '{s.data['motivo']}' no válido ({', '.join(MOTIVOS)})")
             if s.template == "lista" and len(s.data.get("puntos") or []) > 6:
                 errors.append(f"{stag}: máximo 6 puntos por lista")
             if s.template == "compara":

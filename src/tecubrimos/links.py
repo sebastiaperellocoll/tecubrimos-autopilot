@@ -87,6 +87,9 @@ def story_link(post, brand: dict) -> dict | None:
     propia = post.raw.get("historia")
     if not cfg.get("activa") or propia is False or post.formato not in (cfg.get("formatos") or ["reel"]):
         return None
+    if post.raw.get("felicitacion"):
+        # Las felicitaciones van a historias tal cual, sin enlace: no anuncian ningún producto.
+        return {"ruta": None, "texto": None, "destino": None, "palabra": None, "pista": None}
     propia = propia if isinstance(propia, dict) else {}
     ruta = ruta_enlace(post, brand)
     enlaces = short_links(brand)
