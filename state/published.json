@@ -114,6 +114,19 @@
         "enlace": null,
         "published_at": "2026-12-25T22:15:05+01:00"
       }
+    },
+    {
+      "post_id": "reel-propositos-2027",
+      "slot": "2026-12-26T11:00",
+      "media_id": "17982164058176544",
+      "permalink": "https://www.instagram.com/reel/DhaFoodOFHI/",
+      "formato": "reel",
+      "published_at": "2026-12-26T11:00:05+01:00",
+      "historia": {
+        "media_id": "17948140524397003",
+        "enlace": "tecubrimos.com/salud",
+        "published_at": "2026-12-26T11:00:05+01:00"
+      }
     }
   ],
   "failures": []
