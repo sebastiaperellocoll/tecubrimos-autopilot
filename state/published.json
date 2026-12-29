@@ -135,6 +135,19 @@
       "permalink": "https://www.instagram.com/p/DhfgYsopScE/",
       "formato": "imagen",
       "published_at": "2026-12-28T13:30:05+01:00"
+    },
+    {
+      "post_id": "viral-hipoteca-para",
+      "slot": "2026-12-29T20:30",
+      "media_id": "18106409399429741",
+      "permalink": "https://www.instagram.com/reel/Dhi1QKEhUUA/",
+      "formato": "reel",
+      "published_at": "2026-12-29T20:30:05+01:00",
+      "historia": {
+        "media_id": "17920516953571110",
+        "enlace": "tecubrimos.com/hipoteca",
+        "published_at": "2026-12-29T20:30:05+01:00"
+      }
     }
   ],
   "failures": []
