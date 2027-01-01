@@ -1,6 +1,6 @@
 # Datos verificados que se pueden usar en las publicaciones (y los únicos números que
 # el redactor automático con IA tiene permitido usar). Revísalos cada 6 meses.
-# Última revisión: 2026-12-10
+# Última revisión: 2027-01-01
 datos:
   - id: espera_quirurgica_espana
     dato: "124 días de espera media para una operación no urgente en España; 897.259 pacientes; el 20,9 % lleva más de 6 meses."
@@ -11,9 +11,9 @@ datos:
     fuente: "Ministerio de Sanidad, SISLE-SNS, datos a 30/06/2026"
     url: "https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/docs/NOTA_RESUMEN_SISLE_JUN26.pdf"
   - id: asegurados_salud_espana
-    dato: "12,8 millones de personas tienen seguro de salud en España."
-    fuente: "UNESPA, Memoria Social del Seguro 2025 (junio 2026)"
-    url: "https://www.elespanol.com/observatorio-seguros/20260611/capitales-asegurados-espana-superan-billones-veces-pib-espanol/1003744282532_0.html"
+    dato: "14,7 millones de personas tenían seguro de salud en España a septiembre de 2026, sumando todas las modalidades (un 3,7 % más que al cierre de 2025); 12,5 millones en la modalidad de asistencia sanitaria."
+    fuente: "ICEA, «El Seguro de Salud. Estadística a septiembre. Año 2026» (Redacción Médica, 25/11/2026)"
+    url: "https://www.redaccionmedica.com/empresas/sanidad-privada/20261125/el-seguro-de-salud-alcanza-las-millones-personas-un-mas/366595_0.html"
   - id: asegurados_decesos_espana
     dato: "21,8 millones de personas (44,3 % de la población) tenían seguro de decesos al cierre de 2025; un año antes eran 22,3 millones (45,6 %)."
     fuente: "UNESPA, datos de 2025 difundidos el 26/10/2026 (Demócrata); datos de 2024: nota de prensa de 23/10/2025"
