@@ -169,6 +169,19 @@
         "enlace": null,
         "published_at": "2027-01-01T12:30:06+01:00"
       }
+    },
+    {
+      "post_id": "viral-subida-salud",
+      "slot": "2027-01-02T11:00",
+      "media_id": "18026506031728008",
+      "permalink": "https://www.instagram.com/reel/DhsHUE4AT7C/",
+      "formato": "reel",
+      "published_at": "2027-01-02T11:00:05+01:00",
+      "historia": {
+        "media_id": "17990698404066634",
+        "enlace": "tecubrimos.com/salud",
+        "published_at": "2027-01-02T11:00:05+01:00"
+      }
     }
   ],
   "failures": []
